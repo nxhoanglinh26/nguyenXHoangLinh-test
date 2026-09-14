@@ -1,0 +1,138 @@
+.carousel {
+  @include media-breakpoint-up(xl) {
+    xo-carousel {
+      position: relative;
+    }
+    .caro-item {
+      width: 100%;
+      .caro-item__top {
+        width: 100%;
+        aspect-ratio: 353/240;
+        background: red;
+        overflow: hidden;
+        border-radius: rem(24px);
+      }
+      .caro-item__bot {
+        margin-top: rem(18px);
+        padding-left: rem(16px);
+        padding-right: rem(24px);
+      }
+
+      .para {
+        color: rgba(0, 67, 12, 0.92);
+        font-weight: 800;
+      }
+      .sub-title {
+        margin-top: rem(8px);
+      }
+    }
+
+    .caro__btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      position: absolute;
+      top: 25%;
+      left: 0;
+      z-index: 10;
+
+      xo-carousel-prev,
+      xo-carousel-next {
+        position: relative;
+        width: rem(72px);
+        aspect-ratio: 72/80;
+        .caro__bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: -1;
+          filter: drop-shadow(3px 5px 0px #00350f);
+        }
+
+        button {
+          background-color: transparent;
+          outline: none;
+          border: none;
+          aspect-ratio: 1/1;
+          width: 100%;
+          height: 100%;
+
+          //   position: relative;
+          svg {
+            width: rem(16px);
+            height: rem(16px);
+          }
+        }
+      }
+
+      xo-carousel-prev {
+        transform: translateX(-50%);
+      }
+
+      xo-carousel-next {
+        transform: translateX(50%);
+      }
+    }
+  }
+}
+
+.carousel-2 {
+  width: 100%;
+  // aspect-ratio: 1472/746;
+  margin-top: rem(20px);
+  margin-bottom: rem(82px);
+
+  xo-carousel-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  xo-carousel-slide[xo-center] {
+    .carousel-item {
+    }
+    .carousel-item__img {
+      width: rem(450px);
+      aspect-ratio: 450/420;
+      transform: scale(0.9);
+     
+    }
+  }
+
+  .carousel-item {
+    display: flex;
+    justify-content: center;
+  }
+
+  .carousel-item__img {
+    transform: scale(0.7);
+    width: rem(244px);
+    aspect-ratio: 244/250;
+    transform-origin: center center;
+    transition: all 0.45s ease;
+    
+  }
+}
+
+.carousel-title {
+  .carousel-item {
+    text-align: center;
+    .para {
+      color: rgba(0, 67, 12, 0.72);
+      margin-bottom: rem(16px);
+    }
+
+    a {
+      margin-top: rem(38px);
+      margin-bottom: rem(60px); //tawng 1 chuts dder fix cai shadow
+      display: inline-flex;
+    }
+  }
+}
+
+xo-carousel {
+  .carousel-item {
+    color: red;
+  }
+}

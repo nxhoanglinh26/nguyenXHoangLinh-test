@@ -1,0 +1,22 @@
+.container {
+  @include media-breakpoint-down(sm) {
+    padding-left: rem(16px);
+    padding-right: rem(16px);
+  }
+
+  @include media-breakpoint-up(md) {
+    padding-left: rem(20px);
+    padding-right: rem(20px);
+    max-width: 100%;
+  }
+
+  @include media-breakpoint-up(xl) {
+    padding-left: rem(224px);
+    padding-right: rem(224px);
+    max-width: 100%;
+  }
+
+  @include media-breakpoint-up(xxl) {
+    max-width: 75.6%;
+  }
+}

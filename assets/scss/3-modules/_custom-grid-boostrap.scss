@@ -1,0 +1,70 @@
+// .container {
+//     padding: 0 rem(23px);
+
+//     @include media-breakpoint-up(md) {
+//         max-width: 90%;
+//         padding: 0 rem(20px);
+//     }
+
+//     @include media-breakpoint-up(xl) {
+//         max-width: 97%;
+//         padding: 0 rem(20px);
+//     }
+// }
+
+.row {
+  margin-left: rem(-4px);
+  margin-right: rem(-4px);
+
+  [class*="col-"] {
+    padding-left: rem(4px);
+    padding-right: rem(4px);
+  }
+
+  @include media-breakpoint-up(md) {
+    margin-left: rem(-7px);
+    margin-right: rem(-7px);
+
+    [class*="col-"] {
+      padding-left: rem(7px);
+      padding-right: rem(7px);
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    margin-left: rem(-10px);
+    margin-right: rem(-10px);
+
+    [class*="col-"] {
+      padding-left: rem(10px);
+      padding-right: rem(10px);
+    }
+
+    .col-xl-cs-5 {
+      flex: 0 0 20%;
+      max-width: 20%;
+    }
+  }
+}
+
+.row--0 {
+  margin-left: 0;
+  margin-right: 0;
+  [class*="col-"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.fancybox__iframe {
+  // width: 80%;
+
+  @include media-breakpoint-up(md) {
+    max-width: 80%;
+    margin: auto;
+  }
+
+  @include media-breakpoint-up(xl) {
+    max-width: 80%;
+  }
+}

@@ -1,0 +1,125 @@
+html {
+  @media (min-width: 390px) and (max-width: 767px) {
+    font-size: 4.1vw;
+  }
+
+  @media (min-width: 769px) and (max-width: 1199px) {
+    font-size: 1.9vw;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1800px) {
+    font-size: 0.87vw;
+  }
+
+  @media (min-width: 2000px) {
+    font-size: 0.8vw;
+  }
+}
+
+body {
+  color: var(--bs-body-color);
+  opacity: 0;
+  visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  letter-spacing: 0.01em;
+  background-color: var(--bs-body-bg);
+
+  &.body-fix-scroll {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  @include media-breakpoint-down(xl) {
+    font-size: rem(16px);
+  }
+
+  @include media-breakpoint-down(md) {
+    font-size: rem(14px);
+  }
+}
+
+.body-load-done {
+  opacity: 1;
+  visibility: visible;
+}
+
+section,
+.section {
+  position: relative;
+  // z-index: 2;
+  // padding: rem(60px) 0;
+
+  // @include media-breakpoint-up(md) {
+  //   padding: rem(90px) 0;
+  // }
+
+  // @include media-breakpoint-up(xl) {
+  //   padding: rem(120px) 0;
+  // }
+}
+
+::selection {
+  background: var(--color-hover);
+
+  color: #fff;
+}
+
+
+
+img::selection {
+  background: transparent;
+}
+
+img::-moz-selection {
+  background: transparent;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+svg{
+  width: 100%;
+  // height: 100%;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+
+a {
+  transition: all 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  a {
+    color: inherit;
+  }
+}
+
+.page-wrapper,
+.page-content {
+  overflow: clip;
+  display: flow-root;
+  // pointer-events: none;
+}
+
+i {
+  vertical-align: middle;
+}
+
+.fancybox__backdrop {
+  background-color: #000;
+  opacity: 0.8;
+}

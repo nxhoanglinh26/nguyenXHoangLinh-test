@@ -1,0 +1,73 @@
+.wavy-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  transform: translateY(-98%); // Đang có đường line
+  z-index: 10; //nhẹ cắt nhưng khi zôm lên không thấy
+  // Xem trên các màn hình khác rồi có thể giảm độ chuyển
+  width: 100%;
+  aspect-ratio: 1920/95;
+ svg{
+  height: 100%;
+ }
+}
+
+.wavy-top--2 {
+  width: 100%;
+  transform: translateY(-97%);
+  aspect-ratio: auto;
+  z-index: 0;
+  aspect-ratio: 1920/438;
+  svg{
+    height: auto;
+  }
+}
+
+.wavy-top--3 {
+  width: 100%;
+  transform: translateY(-95%);
+  aspect-ratio: auto;
+  z-index: 1;
+  aspect-ratio: 1920/27;
+  svg{
+    height: 100%;
+    path{
+      // fill: red;
+    }
+  }
+}
+
+.wavy-top--4 {
+  width: 100%;
+  transform: translateY(-96%);
+  aspect-ratio: auto;
+  z-index: 1;
+  aspect-ratio: 1920/86;
+  svg{
+    height: 100%;
+    path{
+      // fill: red;
+    }
+  }
+}
+
+.wavy-bot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateY(99%); // Đang có đường line
+  z-index: 10; //nhẹ cắt nhưng khi zôm lên không thấy
+  // Xem trên các màn hình khác rồi có thể giảm độ chuyển
+  width: 100%;
+  svg {
+    height: 100%;
+    path {
+      //   fill: red;
+    }
+  }
+}
+
+.wavy-bot--2{
+  transform: translateY(40%); 
+}

@@ -1,0 +1,61 @@
+// This is the single file output by sass. It is intended to ONLY @import other files.
+
+// 1 - TOOLS
+@import '1-tools/fonts';
+@import '1-tools/vars';
+@import '1-tools/rem';
+@import '1-tools/mixin';
+@import '1-tools/bootstrap-5.3.2/scss/bootstrap.scss';
+@import '1-tools/ptz';
+@import '1-tools/root';
+
+
+// 2 - BASICS
+@import '2-basics/body-element';
+@import '2-basics/example-buttons';
+@import '2-basics/form';
+@import '2-basics/section';
+@import '2-basics/container';
+@import '2-basics/typo';
+@import '2-basics/a-link';
+
+
+
+// 3 - Modules
+@import '3-modules/loading';
+@import '3-modules/animate';
+@import '3-modules/custom-grid-boostrap';
+@import '3-modules/lazyloading';
+@import '3-modules/compoment';
+@import '3-modules/footer';
+@import '3-modules/carousel';
+@import '3-modules/title';
+@import '3-modules/description';
+@import '3-modules/video';
+@import '3-modules/button';
+@import '3-modules/product';
+@import '3-modules/line';
+@import '3-modules/language';
+@import '3-modules/newItem';
+@import '3-modules/pagiantion';
+@import '3-modules/filter';
+@import '3-modules/view-sw';
+@import '3-modules/check-box';
+@import '3-modules/banner';
+@import '3-modules/text';
+@import '3-modules/input';
+@import '3-modules/menu-list';
+@import '3-modules/teamplate-wavy';
+@import '3-modules/card-cont';
+@import '3-modules/marquee';
+@import '3-modules/collapse';
+
+
+
+// 4 - pages
+@import '4-pages/header';
+@import '4-pages/footer';
+@import '4-pages/section';
+@import '4-pages/preload';
+@import '4-pages/lanhdao';
+///check

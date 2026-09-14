@@ -1,0 +1,30 @@
+.--text-light {
+  color: var(--text-light) !important;
+}
+
+.--text-dark {
+  color: var(--text-dark) !important;
+}
+
+.--text-color{
+  color: var(--txt-color,#fff) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 400;
+    a {
+    color: inherit;
+  }
+}
+p{
+  padding-top: rem(4px) ;
+}
+
+
+

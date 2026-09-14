@@ -1,0 +1,31 @@
+.line {
+  width: 100%;
+  height: 1px;
+  background: var(--color, rgba(255, 255, 255, 0.32));
+}
+
+.line-vertical {
+  width: 1px;
+  height: 100%;
+  background: var(--color, rgba(0, 60, 40, 0.13));
+}
+
+.line-progress {
+  width: 100%;
+  position: relative;
+  height: rem(2px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+
+  .line-fill {
+    width: 0%;
+    position: absolute;
+    top: 50%;
+    height: rem(4px);
+
+    transform: translateY(-50%);
+
+    border-radius: rem(10px);
+    background: var(--yellow-pansy, #fba638);
+  }
+}

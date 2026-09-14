@@ -1,0 +1,212 @@
+.input {
+  position: relative;
+  @include media-breakpoint-up(xl) {
+    input {
+      width: 100%;
+      padding: rem(15px) rem(28px);
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+
+      border: 1px solid #000;
+      background: #fff;
+      box-shadow: rem(2px) rem(3px) 0px 0px #252525;
+
+      color: var(--Text, #00430c);
+      font-family: var(----bs-body-font-family);
+      font-size: rem(16px);
+      font-weight: 700;
+      line-height: 1.625; /* 162.5% */
+      letter-spacing: rem(-0.16px);
+    }
+    input::placeholder {
+      display: flex;
+      align-items: center;
+
+      color: var(--Text, #00430c);
+      font-family: var(----bs-body-font-family);
+      font-size: rem(16px);
+      font-weight: 700;
+      line-height: 1.625; /* 162.5% */
+      letter-spacing: rem(-0.16px);
+      opacity: 0.56;
+    }
+
+    input:focus {
+      // border: none;
+      outline: none;
+    }
+  }
+
+  .input-icon {
+    position: absolute;
+    right: 5%;
+    top: 28%;
+  }
+}
+.input--dropdown {
+  position: relative;
+  label {
+    position: absolute;
+    z-index: 10;
+    height: 100%;
+    width: 100%;
+  }
+
+  .input-icon:hover {
+    cursor: pointer;
+  }
+}
+
+.textarea {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  aspect-ratio: 606/115;
+  padding: rem(16px) rem(22px);
+
+  border-radius: rem(20px);
+  border: 1px solid #000;
+  background: #fff;
+  box-shadow: rem(2px) rem(3px) 0px 0px #252525;
+  textarea {
+    width: 95%;
+
+    align-items: center;
+    overflow: hidden;
+
+    resize: none;
+    height: auto;
+    min-height: rem(57.6px);
+    outline: none;
+    border: none;
+
+    color: var(--Text, #00430c);
+    font-family: var(----bs-body-font-family);
+    font-size: rem(16px);
+    font-weight: 700;
+    line-height: 1.625;
+    letter-spacing: rem(-0.16px);
+  }
+
+  textarea::placeholder {
+    // padding-top: rem(5px);
+    // padding-bottom: rem(10px);
+    color: var(--Text, #00430c);
+    font-family: var(----bs-body-font-family);
+    font-size: rem(16px);
+    font-weight: 700;
+    line-height: 1.625; /* 162.5% */
+    letter-spacing: rem(-0.16px);
+
+    display: flex;
+    align-items: center;
+
+    opacity: 0.56;
+  }
+
+  .textarea-icon {
+    position: absolute;
+    right: 5%;
+    bottom: 18%;
+  }
+}
+
+.textarea--high {
+  width: 100%;
+  aspect-ratio: 606/115;
+  padding: rem(16px) rem(22px);
+
+  border-radius: rem(20px);
+}
+
+.dropdown {
+  position: relative;
+  width: 100%;
+  padding: rem(15px) rem(28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 999px;
+
+  border: 1px solid #000;
+  background: #fff;
+  box-shadow: rem(2px) rem(3px) 0px 0px #252525;
+
+  .dropdown__top,
+  .drop__list {
+    width: 100%;
+  }
+
+  .dropdown__top {
+    color: var(--Text, #00430c);
+    font-family: var(----bs-body-font-family);
+    font-size: rem(16px);
+    font-weight: 700;
+    line-height: 1.625; /* 162.5% */
+    letter-spacing: rem(-0.16px);
+    opacity: 0.56;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .dropdown__top-svg {
+      width: rem(20px);
+      height: rem(20px);
+
+      margin-bottom: rem(4px);
+      svg {
+        transform: rotate(0deg);
+        transform-origin: center center;
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+    }
+  }
+
+  .dropdown__top-rotate {
+    .dropdown__top-svg {
+      svg{
+        transform: rotate(-180deg);
+        transition: all 0.3s ease;
+
+      }
+    }
+  }
+
+  .drop__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    padding: rem(15px) rem(28px);
+    margin-top: rem(42px);
+    z-index: 3;
+    background-color: #fff;
+
+    border-radius: rem(15px);
+    border: 1px solid #000;
+    background: #fff;
+    box-shadow: rem(2px) rem(3px) 0px 0px #252525;
+
+    opacity: 0;
+    pointer-events: none;
+
+    li {
+      height: 100%;
+      // padding: rem(15px) rem(28px);
+      color: var(--Text, #00430c);
+      font-family: var(----bs-body-font-family);
+      font-size: rem(16px);
+      font-weight: 700;
+      line-height: 1.625; /* 162.5% */
+      letter-spacing: rem(-0.16px);
+    }
+  }
+
+  .show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

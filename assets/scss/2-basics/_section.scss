@@ -1,0 +1,30 @@
+.section,
+section {
+  position: relative;
+  // z-index: 2;
+  background-color: var(--bs-body-bg, #fff);
+  overflow: hidden;
+}
+
+.section,
+section {
+  @include media-breakpoint-down(md) {
+    // padding-top: rem(49px);
+    // padding-bottom: rem(60px);
+  }
+
+  @include media-breakpoint-up(md) {
+    // padding-top: rem(90px);
+    // padding-bottom: rem(90px);
+  }
+
+  @include media-breakpoint-up(xl) {
+    // padding-top: rem(156px);
+    // padding-bottom: rem(156px);
+  }
+}
+.section-bg {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

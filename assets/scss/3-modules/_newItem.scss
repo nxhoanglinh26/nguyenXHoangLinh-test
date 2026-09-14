@@ -1,0 +1,47 @@
+.new-item {
+  .new-item__top {
+    width: 100%;
+    aspect-ratio: 353/240;
+    // background: red;
+    overflow: hidden;
+    border-radius: rem(24px);
+  }
+  .new-item__bot {
+    margin-top: rem(18px);
+    padding-left: rem(16px);
+    padding-right: rem(24px);
+  }
+
+  .para {
+    color: rgba(0, 67, 12, 0.92);
+    font-weight: 800;
+  }
+  .sub-title {
+    margin-top: rem(8px);
+  }
+}
+
+.new-read {
+  display: flex;
+
+  .new-read__left{
+    width: 56.27%;
+    aspect-ratio: 144/93;
+    border-radius: rem(15px);
+    overflow: hidden;
+  }
+
+  .new-read__right{
+    margin-top: rem(8px);
+    margin-right: rem(43px);
+    margin-left: rem(20px);
+
+  
+  }
+
+  .credit{
+    margin-top: rem(12px);
+  }
+
+
+}
