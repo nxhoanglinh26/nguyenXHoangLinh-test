@@ -1,0 +1,27 @@
+@font-face {
+    font-family: 'SVN-Helvetica Now Disp';
+    src: url('SVN-Helvetica.woff2') format('woff2'),
+        url('SVN-Helvetica.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Helvetica Now Disp';
+    src: url('SVN-Helvetica_1.woff2') format('woff2'),
+        url('SVN-Helvetica_1.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Helvetica Now Disp';
+    src: url('SVN-Helvetica_2.woff2') format('woff2'),
+        url('SVN-Helvetica_2.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

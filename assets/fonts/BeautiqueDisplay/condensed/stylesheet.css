@@ -1,0 +1,90 @@
+@font-face {
+    font-family: 'Beautique Display Condensed';
+    src: url('BeautiqueDisplay-Condensed.woff2') format('woff2'),
+        url('BeautiqueDisplay-Condensed.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedBlack.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedBlack.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedBlackItalic.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedBlackItalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Condensed';
+    src: url('BeautiqueDisplay-CondensedBold.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedBoldItalic.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedBoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Condensed';
+    src: url('BeautiqueDisplay-CondensedItalic.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedItalic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedLight.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedLightItalic.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedLightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedMedium.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display Cond';
+    src: url('BeautiqueDisplay-CondensedMediumItalic.woff2') format('woff2'),
+        url('BeautiqueDisplay-CondensedMediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+

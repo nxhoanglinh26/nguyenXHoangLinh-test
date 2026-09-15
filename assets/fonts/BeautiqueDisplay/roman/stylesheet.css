@@ -1,0 +1,45 @@
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('BeautiqueDisplay-Black.woff2') format('woff2'),
+        url('BeautiqueDisplay-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('BeautiqueDisplay-Bold.woff2') format('woff2'),
+        url('BeautiqueDisplay-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('BeautiqueDisplay-Light.woff2') format('woff2'),
+        url('BeautiqueDisplay-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('BeautiqueDisplay-Medium.woff2') format('woff2'),
+        url('BeautiqueDisplay-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Beautique Display';
+    src: url('BeautiqueDisplay-Regular.woff2') format('woff2'),
+        url('BeautiqueDisplay-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
