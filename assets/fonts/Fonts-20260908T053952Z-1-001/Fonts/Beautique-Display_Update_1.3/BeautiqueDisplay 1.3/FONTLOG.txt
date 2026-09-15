@@ -1,0 +1,108 @@
+(English Below)
+
+
+[BEAUTIQUE DISPLAY ] - FONTLOG
+=====================
+
+Version [V1.3]
+Release Date: [10/2025]
+
+-----------------------------------------------------------------------
+
+Bản cập nhật này tập trung vào việc khắc phục các lỗi về hiển thị và khoảng cách ký tự (kerning) để đảm bảo trải nghiệm sử dụng font được đồng nhất và tối ưu nhất trên mọi nền tảng. Tất cả các thay đổi quan trọng được liệt kê chi tiết bên dưới.
+
+DANH SÁCH THAY ĐỔI:
+
+### 🛠️ Fixed (Lỗi đã được sửa)
+- Bổ sung Ascender bao gồm dấu, fix lỗi metrics
+- Tinh chỉnh side bearing ký tự ":" tương tác với bộ số
+- Tăng độ dài thanh crossbar ký tự "đ"
+- Kiểm tra & điều chỉnh khoảng cách giữa các ký tự đặc biệt với các bộ chữ
+- Điều chỉnh kích thước ký tự "4" "7" "5" trong bộ số
+- Tinh chỉnh ký tự "b" "d" "p" "q"
+- Một số ký tự đặc biệt được tinh chỉnh thêm
+- Các ký tự tiền tệ được tinh chỉnh ngôn ngữ phù hợp hơn với tổng thể chung
+-  Điều chỉnh kích thước ký tự "B"
+- Đồng bộ dấu quote phiên bản italic
+- Sửa lỗi vị trí dấu cặp "f-i" italic
+- Điều chỉnh trục nghiêng ký tự "z" italic
+- Điều chỉnh ký tự "E" italic
+- Điều chỉnh lại trục nghiêng một số ký tự đặc biệt italic
+- Kerning lại toàn bộ chữ, bộ số, ký tự đặc biệt
+
+
+
+### ✨ Added (Tính năng/Bổ sung mới)
+- Bổ sung ligatures CA, CT
+- Bổ sung ký tự "‰", celsius "°C", vô cực "∞" 
+
+### ⚡ Improved (Cải tiến - nếu có)
+- Thiết kế ký tự "U" mới
+- Hiệu chỉnh form một số ký tự chữ
+- Điều chỉnh ngôn ngữ ký hiệu tiền tệ
+- Bổ sung một số ký tự đặc biệt
+- Kiểm tra & kerning lại toàn bộ ký tự
+
+-----------------------------------------------------------------------
+
+Cảm ơn bạn đã sử dụng Beautique Display!
+Mọi ý kiến phản hồi và đóng góp xin gửi về: info@beau.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------------------
+This update focuses on resolving display issues and kerning (character spacing) to ensure a consistent and optimal font experience across all platforms. All key changes are detailed in the list below.
+
+
+CHANGELOG:
+
+### 🛠️ Fixed 
+- Added Ascender to include diacritical marks, fixed metrics issues.
+- Adjusted the side bearing of the colon ":" for better interaction with numerals.
+- Extended the crossbar length of the Vietnamese character "đ".
+- Reviewed and adjusted spacing between special characters and letter sets.
+- Adjusted the proportions of numerals "4", "7", and "5".
+- Refined the design of characters "b", "d", "p", and "q".
+- Enhanced several special characters.
+- Optimized currency symbols for better visual harmony with the overall typeface.
+- Adjusted the size of the character "B".
+- Unified the quote styles in the italic version.
+- Fixed the positioning of the "f-i" ligature in italic.
+- Adjusted the italic axis (angle) of the character "z" in italic.
+- Refined the character "E" in italic.
+- Readjusted the italic axis for several special characters in the italic version.
+- Comprehensive kerning overhaul for all letters, numerals, and special characters.
+
+
+
+### ✨ Added
+- Added "CA" and "CT" ligatures.
+- Added the per mille "‰", degrees Celsius "°C", and infinity "∞" symbols.
+
+### ⚡ Improved 
+- Redesigned the character "U".
+- Refined the form of several letterforms.
+- Adjusted the stylistic treatment of currency symbols.
+- Added several new special characters.
+- Comprehensive review and kerning adjustment for all characters.
+
+-----------------------------------------------------------------------
+
+Thank you for using Beautique Display!
+Please send your feedback and contributions to: info@beau.com
+
+
