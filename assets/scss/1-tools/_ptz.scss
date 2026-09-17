@@ -30,7 +30,7 @@
 			@if (type-of(str-index($_property, ',')) == 'number') {
 				$_property: str-slice($_property, 1, str-index($_property, ',') - 1);
 			}
-			#{$_property}: map-get($	map, nth($keys, 1));
+			#{$_property}: map-get($map, nth($keys, 1));
 		}
 	} @else {
 		#{$property}: map-get($map, nth($keys, 1));
