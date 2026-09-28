@@ -1,4 +1,85 @@
 .page-home {
-    background-color: #0A0603;
-    //check
+  background-color: #0a0603;
+  //check
+
+  p {
+    margin: 0;
+    padding-bottom: rem(4px);
+  }
+}
+
+/////////////////////////////////////
+.sec-hero {
+  position: relative;
+
+  width: 100%;
+  //   aspect-ratio: 375/812;
+
+  .hero__bg {
+    position: absolute;
+    z-index: 0;
+  }
+
+  .hero-wrap {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    aspect-ratio: 375/812;
+
+    max-height: calc(100vh - rem(74px));
+    margin-top: rem(74px);
+    // overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    // align-items: center;
+
+    .hero-bottom {
+      align-self: flex-end;
+    }
+  }
+
+  .hero-title {
+    p {
+      font-family: "SVN-Helvetica Now";
+      font-size: rem(28px);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.28571; /* 128.571% */
+
+      background: linear-gradient(180deg, #fff 37.5%, #802103 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    .hero-wrap {
+      aspect-ratio: 1920/1080;
+      min-height: 100vh;
+      margin-top: 0px;
+    }
+
+    .hero-top {
+      padding-left: rem(478px);
+    }
+    .hero-bottom {
+      padding-right: rem(537px);
+    }
+
+    .hero-title {
+      p {
+        font-size: rem(68px);
+        line-height: 1.17647;
+
+        // background: linear-gradient(180deg, #fff 37.5%, #ad2300 100%);
+        // background-clip: text;
+        // -webkit-background-clip: text;
+        // -webkit-text-fill-color: transparent;
+      }
+    }
+  }
 }

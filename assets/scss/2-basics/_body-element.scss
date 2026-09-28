@@ -14,6 +14,9 @@ html {
   @media (min-width: 2000px) {
     font-size: 0.8vw;
   }
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -66,8 +69,6 @@ section,
   color: #fff;
 }
 
-
-
 img::selection {
   background: transparent;
 }
@@ -82,7 +83,7 @@ img {
   object-fit: cover;
 }
 
-svg{
+svg {
   width: 100%;
   // height: 100%;
 }
@@ -91,7 +92,6 @@ img {
   max-width: 100%;
   vertical-align: middle;
 }
-
 
 a {
   transition: all 0.3s ease;
