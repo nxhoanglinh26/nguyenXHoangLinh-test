@@ -83,3 +83,276 @@
     }
   }
 }
+
+// ==========================================================
+// About section  (Figma: desktop 285:1732 / mobile 623:317)
+// rem = px / 16 (theo cách template scale html font-size theo vw)
+// ==========================================================
+
+.about {
+  --about-bg: #0a0603;
+  --about-red: #cc2b00;
+  --about-text: rgba(255, 255, 255, 0.9);
+
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--about-bg);
+
+  // ---------- Background ----------
+  .about__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .about__wrap {
+    position: relative;
+    z-index: 1;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6.1875rem;
+    padding: 3.5rem 1.25rem 2.5rem;
+  }
+
+  .about__title {
+    margin: 0;
+    font-family: "BeautiqueDisplay", serif;
+    font-size: 3rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .about__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .about__texts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  // ---------- Paragraph ----------
+  .about__text {
+    position: relative;
+  }
+
+  .about__text-p {
+    margin: 0;
+    padding: 0;
+    text-indent: 6.875rem; // chừa chỗ cho label "Who I am."
+    font-family: "HelveticaNow20", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.75rem;
+    letter-spacing: -0.02em;
+    color: var(--about-text);
+    word-break: break-word;
+  }
+
+  // từ được tách bằng JS. Mặc định (không JS) = trạng thái trong Figma
+  .about__word {
+    display: inline;
+    &.is-dim {
+      opacity: 0.3;
+    }
+  }
+
+  .about__text--how {
+    .about__text-p {
+      color: #fff;
+    }
+    .about__word.is-dim {
+      opacity: 0.1;
+    }
+  }
+
+  // ---------- Label ----------
+  .about__label {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "HelveticaNow20", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: normal;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  .about__label--red {
+    color: var(--about-red);
+  }
+
+  .about__label-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: currentColor;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  // ---------- Button ----------
+  .about__btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem 1.375rem;
+    border-radius: 999px;
+    background-color: #fff;
+    color: #0a0603;
+    font-family: "HelveticaNow20", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .about__btn-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .about__btn:hover .about__btn-icon {
+    transform: translateX(0.25rem);
+  }
+
+  .about__btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  // ---------- Desktop ----------
+  @media (min-width: 1200px) {
+    min-height: 100vh;
+
+    // desktop: lớp shade phủ full khung, object-fit: cover
+
+    .about__wrap {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 11.0625rem;
+      padding: 5rem 27.9375rem 22.5rem 2rem;
+      padding-bottom: rem(510px);
+    }
+
+    .about__title {
+      flex: 0 0 37.8125rem;
+      width: 37.8125rem;
+      font-size: 6rem;
+      letter-spacing: -0.03em;
+    }
+
+    .about__content {
+      flex: 0 0 41.1875rem;
+      width: 41.1875rem;
+      padding-top: 2.75rem;
+      gap: 2.5rem;
+    }
+
+    .about__texts {
+      gap: 1.75rem;
+    }
+
+    .about__text-p {
+      font-size: 1.5rem;
+      line-height: 2.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .about__label {
+      top: 0.625rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .about__btn-icon {
+    transition: none;
+  }
+}
+
+.freatured {
+  .featured-item {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    z-index: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.top {
+      a {
+        align-self: center;
+          margin-top: rem(24px);
+      }
+    }
+  }
+
+  .featured-item__bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .featured-item__ct {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h2 {
+    color: rgba(255, 255, 255, 0.95);
+    text-align: center;
+    font-family: "Beautique Display";
+    font-size: rem(80px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: rem(-2.4px);
+  }
+
+  @include media-breakpoint-up(md) {
+    .featured-item {
+     
+    }
+
+    h2 {
+      color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      font-family: "Beautique Display";
+      font-size: rem(152px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: normal;
+      letter-spacing: rem(-6.08px);
+    }
+  }
+}

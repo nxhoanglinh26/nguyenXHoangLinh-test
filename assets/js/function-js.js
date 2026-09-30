@@ -212,24 +212,26 @@ if (window.SplitText) {
 if (window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 }
-if (window.lenis) {
-  const lenis = new Lenis({
-    duration: 1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    infinite: false,
-  });
+const lenis = new Lenis({
+  duration: 1,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  infinite: false,
+});
 
-  lenis.on("scroll", () => {
-    ScrollTrigger.update();
-  });
+lenis.on("scroll", () => {
+  //   ScrollTrigger.update();
+  //   ScrollTrigger.refresh();
+});
 
-  const update = (time) => {
-    lenis.raf(time * 1000);
-  };
-  gsap.ticker.add(update);
-  gsap.ticker.lagSmoothing(0);
-}
+const update = (time) => {
+  lenis.raf(time * 1000);
+};
+gsap.ticker.add(update);
+gsap.ticker.lagSmoothing(0);
 
+ScrollTrigger.config({
+  ignoreMobileResize: true,
+});
 // window.addEventListener("resize", () => {
 //   ScrollTrigger.refresh();
 // });
@@ -384,6 +386,108 @@ const marquee = () => {
   });
 };
 
+//
+
+const aboutJs = () =>{
+   const section = document.querySelector("[data-about]");
+  if (!section) return;
+ 
+  const paragraphs = Array.from(section.querySelectorAll("[data-about-p]"));
+  const content = section.querySelector("[data-about-content]");
+ 
+  // Tách text thành từng từ. Giữ class .is-dim của các đoạn <span data-dim> để khớp trạng thái trong Figma.
+  const splitWords = (p) => {
+    const words = [];
+    const walk = (node, dim) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            const span = document.createElement("span");
+            span.className = "about__word" + (dim ? " is-dim" : "");
+            span.textContent = part;
+            frag.appendChild(span);
+            words.push({ el: span, dim });
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child, dim || child.hasAttribute("data-dim"));
+        }
+      });
+    };
+    // đoạn "How I do": toàn bộ là dim
+    walk(p, p.hasAttribute("data-dim"));
+    return words;
+  };
+ 
+  const groups = paragraphs.map(splitWords);
+ 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+ 
+  gsap.registerPlugin(ScrollTrigger);
+ 
+  // Chỉ animate các từ đang dim (đoạn sáng sẵn giữ nguyên như Figma)
+  const dimWords = groups.map((g) => g.filter((w) => w.dim).map((w) => w.el));
+ 
+  const mm = gsap.matchMedia();
+ 
+  // ---------- Desktop ----------
+  mm.add("(min-width: 1200px)", () => {
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: section,
+        start: "top top",
+        end: "+=220%",
+        scrub: 0.6,
+        pin: true,
+        // markers:true,
+        anticipatePin: 1,
+      },
+    });
+ 
+    dimWords.forEach((words) => {
+      tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
+    });
+ 
+
+    tl.to(content.querySelector("[data-about-texts]"), {
+      opacity: 0,
+      yPercent: -8,
+      duration: 1.2,
+      delay: 0.6,
+    });
+ 
+    return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+  });
+ 
+  // ---------- Mobile / tablet ----------
+  mm.add("(max-width: 1199.98px)", () => {
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: content,
+        start: "top 75%",
+        end: "bottom bottom",
+        // markers:true,
+        scrub: 0.6,
+      },
+    });
+ 
+    dimWords.forEach((words) => {
+      tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
+    });
+ 
+    return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+  });
+}
+
 // DOM Ready
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -400,6 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Run your component initializers here
   }
    marquee()
+   aboutJs()
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");
