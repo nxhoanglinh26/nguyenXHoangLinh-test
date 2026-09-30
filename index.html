@@ -206,7 +206,7 @@
 
       <!-- End/Header -->
       <main class="page-content">
-        <section class="section sec-hero">
+        <section class="section sec-hero" id="home-banner">
           <div class="hero__bg">
             <div class="hero__bg-img">
               <div class="img-wrap lazyloading">
@@ -330,7 +330,7 @@
           </div>
         </section>
 
-        <section class="section about" data-about>
+        <section class="section about" id="about" data-about>
           <!-- Background -->
           <div class="about__bg" aria-hidden="true">
             <div class="about__bg-img">
@@ -415,7 +415,7 @@
           </div>
         </section>
 
-        <section class="section freatured">
+        <section class="section freatured" id="projects">
           <div class="freatured-wrap">
             <div class="featured-item top">
               <div class="featured-item__bg">
@@ -1229,7 +1229,69 @@
       <!-- End/Content -->
 
       <!-- Footer -->
-      <footer class="footer"></footer>
+      <footer class="footer">
+        <div class="footer__top">
+          <p class="footer__statement">
+            Let’s Craft Intuitive Extraordinary Digital Experiences Together.
+          </p>
+
+          <div class="footer__groups">
+            <section class="footer__group" aria-labelledby="footer-contact-title">
+              <h2 class="footer__group-title" id="footer-contact-title">
+                Contact Information
+              </h2>
+              <div class="footer__links">
+                <a href="mailto:nxhoanglinh@gmail.com">nxhoanglinh@gmail.com</a>
+                <a href="tel:+84971039001">+84 97 1039 001</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                  Linkedin
+                </a>
+              </div>
+            </section>
+
+            <nav class="footer__group" aria-labelledby="footer-navigation-title">
+              <h2 class="footer__group-title" id="footer-navigation-title">
+                Website Navigation
+              </h2>
+              <ul class="footer__links">
+                <li><a href="#home-banner">Homepage</a></li>
+                <li><a href="#projects">Project</a></li>
+                <li><a href="#about">About</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <img
+          class="footer__logo"
+          src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="footer__bottom">
+          <div class="line footer__divider" aria-hidden="true"></div>
+          <div class="footer__legal">
+            <div class="footer__copyright">
+              <span>Created by Ng X Hoang Linh</span>
+              <svg
+                class="footer__diamond"
+                xmlns="http://www.w3.org/2000/svg"
+                width="8"
+                height="8"
+                viewBox="0 0 8 8"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" fill-opacity="0.9" />
+              </svg>
+              <span>All Rights Reserved</span>
+            </div>
+            <p class="footer__location">Based in Hanoi, Vietnam</p>
+          </div>
+        </div>
+      </footer>
       <!-- End/Footer -->
     </div>
 

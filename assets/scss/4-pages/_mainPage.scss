@@ -534,7 +534,7 @@
     position: sticky;
     top: 0;
     height: 100svh;
-    min-height: 36rem;
+    min-height: rem(576px);
     overflow: hidden;
     isolation: isolate;
   }
@@ -574,7 +574,7 @@
       margin: 0;
       color: rgba(255, 255, 255, 0.95);
       font-family: "Beautique Display", serif;
-      font-size: 3rem;
+      font-size: rem(48px);
       font-style: italic;
       font-weight: 400;
       line-height: 1;
@@ -593,14 +593,14 @@
   }
 
   .achive-meta {
-    right: 1.25rem;
-    bottom: 2rem;
-    left: 1.25rem;
+    right: rem(20px);
+    bottom: rem(32px);
+    left: rem(20px);
     display: flex;
     justify-content: space-between;
     color: rgba(255, 255, 255, 0.6);
     font-family: "SVN-Helvetica Now", sans-serif;
-    font-size: 0.75rem;
+    font-size: rem(12px);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -608,14 +608,14 @@
   @include media-breakpoint-up(md) {
     .achive-heading {
       h2 {
-        font-size: 6rem;
+        font-size: rem(96px);
       }
     }
 
     .achive-meta {
-      right: 2rem;
-      bottom: 2.5rem;
-      left: 2rem;
+      right: rem(32px);
+      bottom: rem(40px);
+      left: rem(32px);
     }
   }
 }

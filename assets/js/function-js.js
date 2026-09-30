@@ -702,10 +702,15 @@ const achiveJS = () => {
     const spiralProgress = clampValue(horizontalProgress / PR);
     const zoomIn = easeValue(clampValue(spiralProgress / 0.22));
     const zoomOut = easeValue(clampValue((spiralProgress - 0.6) / 0.35));
-    camera.position.z =
+    const cameraDistance =
       CAM_NEAR +
       (CAM_FAR - CAM_NEAR) * (1 - zoomIn) +
       (CAM_END - CAM_NEAR) * zoomOut;
+    const mobileZoomProgress = clampValue((spiralProgress - 0.28) / 0.44);
+    const mobileZoomEnvelope = Math.sin(Math.PI * mobileZoomProgress);
+    camera.position.z =
+      cameraDistance *
+      (window.innerWidth <= 767 ? 1 + 0.59 * mobileZoomEnvelope : 1);
 
     if (headingOne && headingTwo) {
       const revealProgress = clampValue(
@@ -714,17 +719,13 @@ const achiveJS = () => {
       );
       const ribbonLead = clampValue((horizontalProgress - 0.01) / 0.08);
       const exitProgress = clampValue(
-        (horizontalProgress - 0.04) / 0.58,
+        (horizontalProgress - 0.04) / 0.38,
       );
-      const fadeOutProgress = easeValue(
-        clampValue((horizontalProgress - 0.54) / 0.08),
-      );
-      const headingOpacity =
-        revealProgress * ribbonLead * (1 - fadeOutProgress);
+      const headingOpacity = revealProgress * ribbonLead;
       headingOne.style.opacity = headingOpacity;
       headingTwo.style.opacity = headingOpacity;
-      headingOne.style.transform = `translateX(${-5 + 80 * exitProgress}vw)`;
-      headingTwo.style.transform = `translateX(${69 - 75 * exitProgress}vw)`;
+      headingOne.style.transform = `translateX(calc(-50% + ${50 * exitProgress}vw))`;
+      headingTwo.style.transform = `translateX(calc(-50% + ${100 - 50 * exitProgress}vw))`;
     }
     const lift = Y_LIFT * (1 - easeValue(clampValue(spiralProgress / 0.3)));
 
