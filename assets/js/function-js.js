@@ -248,8 +248,6 @@ if (window.device) {
 
 // lenis.scrollTo(0);
 
-
-
 const ww = window.innerWidth;
 const wh = window.innerHeight;
 
@@ -304,7 +302,6 @@ const headerBehavior = () => {
 
   // return { destroy: destroyH };
 };
-
 
 const marquee = () => {
   const wrap = document.querySelector(".basic-marquee");
@@ -388,13 +385,13 @@ const marquee = () => {
 
 //
 
-const aboutJs = () =>{
-   const section = document.querySelector("[data-about]");
+const aboutJs = () => {
+  const section = document.querySelector("[data-about]");
   if (!section) return;
- 
+
   const paragraphs = Array.from(section.querySelectorAll("[data-about-p]"));
   const content = section.querySelector("[data-about-content]");
- 
+
   // Tách text thành từng từ. Giữ class .is-dim của các đoạn <span data-dim> để khớp trạng thái trong Figma.
   const splitWords = (p) => {
     const words = [];
@@ -424,19 +421,21 @@ const aboutJs = () =>{
     walk(p, p.hasAttribute("data-dim"));
     return words;
   };
- 
+
   const groups = paragraphs.map(splitWords);
- 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
- 
+
   gsap.registerPlugin(ScrollTrigger);
- 
+
   // Chỉ animate các từ đang dim (đoạn sáng sẵn giữ nguyên như Figma)
   const dimWords = groups.map((g) => g.filter((w) => w.dim).map((w) => w.el));
- 
+
   const mm = gsap.matchMedia();
- 
+
   // ---------- Desktop ----------
   mm.add("(min-width: 1200px)", () => {
     const tl = gsap.timeline({
@@ -451,11 +450,10 @@ const aboutJs = () =>{
         anticipatePin: 1,
       },
     });
- 
+
     dimWords.forEach((words) => {
       tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
     });
- 
 
     tl.to(content.querySelector("[data-about-texts]"), {
       opacity: 0,
@@ -463,10 +461,10 @@ const aboutJs = () =>{
       duration: 1.2,
       delay: 0.6,
     });
- 
+
     return () => tl.scrollTrigger && tl.scrollTrigger.kill();
   });
- 
+
   // ---------- Mobile / tablet ----------
   mm.add("(max-width: 1199.98px)", () => {
     const tl = gsap.timeline({
@@ -479,14 +477,72 @@ const aboutJs = () =>{
         scrub: 0.6,
       },
     });
- 
+
     dimWords.forEach((words) => {
       tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
     });
- 
+
     return () => tl.scrollTrigger && tl.scrollTrigger.kill();
   });
-}
+};
+
+const freatureJS = () => {
+  const wrap = document.querySelector(".freatured-wrap");
+
+  if (!wrap) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true }); // tránh nhảy layout khi thanh địa chỉ mobile co giãn
+
+  const SIDE = 14; // % lề mỗi bên lúc mới xuất hiện
+  const RADIUS = 0; // px bo góc
+
+  const items = gsap.utils.toArray(".featured-item");
+
+  // item sau luôn nằm trên item trước
+  items.forEach((item, i) => {
+    item.style.zIndex = i + 1;
+  });
+
+  // 1) PIN: item i đứng yên cho đến khi item i+1 chạm đỉnh màn hình
+  items.forEach((item, i) => {
+    const next = items[i + 1];
+    if (!next) return; // item cuối không cần pin
+
+    ScrollTrigger.create({
+      trigger: item,
+      start: "top top",
+      endTrigger: next,
+      end: "top top",
+      pin: true,
+      pinSpacing: false, // quan trọng: giữ nguyên flow để item sau trồi lên đè
+      anticipatePin: 1, // giảm giật lúc bắt đầu pin
+    });
+  });
+
+  // 2) CLIP-PATH: item mới mở rộng dần từ lề SIDE% ra 100%
+  items.forEach((item) => {
+    if (item.classList.contains("top")) return; // item "Featured Work" không cần
+
+    gsap.fromTo(
+      item,
+      { clipPath: `inset(0% ${SIDE}% 0% ${SIDE}% round ${RADIUS}px)` },
+      {
+        clipPath: "inset(0% 0% 0% 0% round 0px)",
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: item,
+          start: "top bottom",
+          end: "top top",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      },
+    );
+  });
+
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+};
 
 // DOM Ready
 
@@ -499,12 +555,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (loading) {
     // pre_load();
     // Run your component initializers here
-   
   } else {
     // Run your component initializers here
   }
-   marquee()
-   aboutJs()
+  marquee();
+  aboutJs();
+  freatureJS();
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");

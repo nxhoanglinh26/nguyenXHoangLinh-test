@@ -3,7 +3,7 @@ section {
   position: relative;
   // z-index: 2;
   background-color: var(--bs-body-bg, #fff);
-  overflow: hidden;
+  overflow: clip;
 }
 
 .section,
