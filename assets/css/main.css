@@ -13578,4 +13578,22 @@ xo-carousel .carousel-item {
   }
 }
 
+.business .business__title {
+  color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  font-family: "Beautique Display";
+  font-size: 3.5rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.14286; /* 114.286% */
+  letter-spacing: -0.105rem;
+}
+@media (min-width: 768px) {
+  .business .business__title {
+    font-size: 7rem;
+    line-height: 1.28571; /* 114.286% */
+    letter-spacing: -0.28rem;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */
