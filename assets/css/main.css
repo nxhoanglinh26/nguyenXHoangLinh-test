@@ -13722,6 +13722,89 @@ xo-carousel .carousel-item {
   }
 }
 
+.achive {
+  position: relative;
+  height: 520vh;
+  overflow: visible;
+  background: #0a0603;
+  color: #fff;
+}
+.achive .achive-wrap {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.achive .achive-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.achive .achive-heading,
+.achive .achive-meta {
+  position: absolute;
+  pointer-events: none;
+}
+.achive .achive-heading {
+  z-index: 1;
+}
+.achive .achive-meta {
+  z-index: 3;
+}
+.achive .achive-heading {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.achive .achive-heading h2 {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: "Beautique Display", serif;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform;
+}
+.achive .achive-heading h2:first-of-type {
+  top: 27vh;
+}
+.achive .achive-heading h2:last-of-type {
+  top: 52vh;
+}
+.achive .achive-meta {
+  right: 1.25rem;
+  bottom: 2rem;
+  left: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "SVN-Helvetica Now", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .achive .achive-heading h2 {
+    font-size: 6rem;
+  }
+  .achive .achive-meta {
+    right: 2rem;
+    bottom: 2.5rem;
+    left: 2rem;
+  }
+}
+
 .business-area .area-title {
   display: flex;
   align-items: center;

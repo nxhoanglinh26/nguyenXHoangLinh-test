@@ -544,6 +544,333 @@ const freatureJS = () => {
   window.addEventListener("load", () => ScrollTrigger.refresh());
 };
 
+const achiveJS = () => {
+  const section = document.querySelector(".achive");
+  const canvas = section?.querySelector(".achive-canvas");
+  if (!section || !canvas || !window.THREE || !window.gsap) return;
+
+  const CW = 4.5;
+  const CH = 3;
+  const R = 8;
+  const PITCH = 1.6;
+  const STEP = 0.6;
+  const COUNT = 6;
+  const NG = 6;
+  const SEG = 64;
+  const SEG_Y = 32;
+  const T0 = 8;
+  const T = 19.5;
+  const PG = 0.55;
+  const PR = 0.74;
+  const GX = 4.3;
+  const GY = 3.1;
+  const GS = 0.88;
+  const CAM_FAR = 27;
+  const CAM_NEAR = 9.5;
+  const CAM_END = 18;
+  const Y_LIFT = 2.8;
+  const TRANSITION_LIFT = 1.25;
+  const SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
+  const DELAY = [0.05, 0.07, 0.09, 0.12, 0.18, 0.25];
+  const DUR = 0.5;
+  const clampValue = (value) => Math.min(1, Math.max(0, value));
+  const easeValue = (value) =>
+    value < 0.5
+      ? 4 * value * value * value
+      : 1 - Math.pow(-2 * value + 2, 3) / 2;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = CAM_FAR;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2(9, 9);
+  const cards = [];
+  const meshes = [];
+  const headingOne = section.querySelector(".achive-heading h2:first-of-type");
+  const headingTwo = section.querySelector(".achive-heading h2:last-of-type");
+  const imagePaths = [1, 2, 3, 4, 5].map((index) =>
+    `assets/img/featured-${index}.png`,
+  );
+  let target = 0;
+  let current = 0;
+  let hovered = -1;
+  let mouseX = -100;
+  let mouseY = -100;
+  let cursorX = -100;
+  let cursorY = -100;
+  let columns = 3;
+  let rows = 2;
+  let fit = 1;
+
+  const vertexShader = `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `;
+  const fragmentShader = `
+    uniform sampler2D map;
+    uniform vec2 uSize;
+    uniform float uRadius, uAlpha;
+    uniform float uHover;
+    varying vec2 vUv;
+    void main() {
+      vec2 p = (vUv - 0.5) * uSize;
+      vec2 q = abs(p) - uSize * 0.5 + uRadius;
+      float distanceToCorner = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - uRadius;
+      float alpha = 1.0 - smoothstep(-0.02, 0.02, distanceToCorner);
+      if (alpha <= 0.0) discard;
+      vec2 uv = (vUv - 0.5) * (1.0 - 0.08 * uHover) + 0.5;
+      vec4 color = texture2D(map, uv);
+      color.rgb *= 1.0 + 0.05 * uHover;
+      gl_FragColor = vec4(color.rgb, color.a * alpha * uAlpha);
+    }
+  `;
+
+  const makeMaterial = (texture) =>
+    new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      transparent: true,
+      side: THREE.DoubleSide,
+      uniforms: {
+        map: { value: texture },
+        uSize: { value: new THREE.Vector2(CW, CH) },
+        uRadius: { value: 0.22 },
+        uHover: { value: 0 },
+        uAlpha: { value: 1 },
+      },
+    });
+
+  const textureLoader = new THREE.TextureLoader();
+  for (let index = 0; index < COUNT; index += 1) {
+    const geometry = new THREE.PlaneGeometry(CW, CH, SEG, SEG_Y);
+    const texture = textureLoader.load(imagePaths[index % imagePaths.length]);
+    texture.encoding = THREE.sRGBEncoding;
+    const mesh = new THREE.Mesh(geometry, makeMaterial(texture));
+    mesh.frustumCulled = false;
+    mesh.userData.index = index;
+    scene.add(mesh);
+    meshes.push(mesh);
+    cards.push({
+      mesh,
+      base: Float32Array.from(geometry.attributes.position.array),
+      height: 0,
+    });
+  }
+
+  const resize = () => {
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    columns = camera.aspect < 0.9 ? 2 : 3;
+    rows = Math.ceil(NG / columns);
+    fit = Math.min(
+      1.6,
+      (camera.aspect * 14.9 * 0.88) / (GX * columns),
+      (14.9 * 0.68) / (GY * rows),
+    );
+  };
+
+  const readProgress = () => {
+    const rect = section.getBoundingClientRect();
+    const triggerOffset = window.innerHeight * 0.85;
+    const travelDistance =
+      section.offsetHeight - window.innerHeight + triggerOffset;
+    target = clampValue(
+      (triggerOffset - rect.top) / Math.max(1, travelDistance),
+    );
+    return rect;
+  };
+
+  const update = (delta) => {
+    const sectionRect = readProgress();
+    const motionTime = performance.now() * 0.001;
+    current += (target - current) * (1 - Math.exp(-4.5 * delta));
+    const horizontalProgress = current;
+    const gridProgress = clampValue(
+      (horizontalProgress - PG) / (1 - PG),
+    );
+    const spiralProgress = clampValue(horizontalProgress / PR);
+    const zoomIn = easeValue(clampValue(spiralProgress / 0.22));
+    const zoomOut = easeValue(clampValue((spiralProgress - 0.6) / 0.35));
+    camera.position.z =
+      CAM_NEAR +
+      (CAM_FAR - CAM_NEAR) * (1 - zoomIn) +
+      (CAM_END - CAM_NEAR) * zoomOut;
+
+    if (headingOne && headingTwo) {
+      const revealProgress = clampValue(
+        (window.innerHeight * 0.7 - sectionRect.top) /
+          (window.innerHeight * 0.7),
+      );
+      const ribbonLead = clampValue((horizontalProgress - 0.01) / 0.08);
+      const exitProgress = clampValue(
+        (horizontalProgress - 0.04) / 0.58,
+      );
+      const fadeOutProgress = easeValue(
+        clampValue((horizontalProgress - 0.54) / 0.08),
+      );
+      const headingOpacity =
+        revealProgress * ribbonLead * (1 - fadeOutProgress);
+      headingOne.style.opacity = headingOpacity;
+      headingTwo.style.opacity = headingOpacity;
+      headingOne.style.transform = `translateX(${-5 + 80 * exitProgress}vw)`;
+      headingTwo.style.transform = `translateX(${69 - 75 * exitProgress}vw)`;
+    }
+    const lift = Y_LIFT * (1 - easeValue(clampValue(spiralProgress / 0.3)));
+
+    for (let index = 0; index < COUNT; index += 1) {
+      const card = cards[index];
+      const geometry = card.mesh.geometry;
+      const positions = geometry.attributes.position.array;
+      const slot = SLOT[index];
+      const isGridCard = slot !== undefined;
+      let gridX = 0;
+      let gridY = 0;
+      let verticalDirection = 1;
+      let startX = 0;
+      let startY = 0;
+      let delay = 9;
+      let cardDuration = DUR;
+      const gridScale = GS * fit;
+
+      if (isGridCard) {
+        const column = slot % columns;
+        const row = Math.floor(slot / columns);
+        const centeredColumn = column - (columns - 1) / 2;
+        gridX = centeredColumn * GX * fit;
+        gridY = ((rows - 1) / 2 - row) * GY * fit;
+        verticalDirection = row < rows / 2 ? 1 : -1;
+        startX =
+          centeredColumn === 0
+            ? slot % 2 === 0
+              ? -6
+              : 6
+            : Math.sign(centeredColumn) * 9;
+        startY = verticalDirection * (centeredColumn === 0 ? 9 : 6);
+        delay = DELAY[slot];
+        cardDuration = DUR - (COUNT - 1 - slot) * 0.02;
+      }
+
+      const isInGrid = isGridCard && gridProgress > delay;
+      const cardProgress = easeValue(
+        clampValue((gridProgress - delay) / cardDuration),
+      );
+      const transitionLift =
+        TRANSITION_LIFT * Math.sin(Math.PI * cardProgress);
+      card.mesh.visible = isGridCard || gridProgress <= 0;
+      if (!card.mesh.visible) continue;
+
+      for (let vertex = 0; vertex < card.base.length; vertex += 3) {
+        const localX = card.base[vertex];
+        const localY = card.base[vertex + 1];
+        const normalizedX = localX / CW + 0.5;
+        const normalizedY = localY / CH + 0.5;
+        let x;
+        let y;
+        let z;
+
+        if (!isInGrid) {
+          const angle = T0 - spiralProgress * T + index * STEP + localX / R;
+          x = R * Math.sin(angle);
+          y = localY - angle * PITCH + lift;
+          z = R * Math.cos(angle) - R;
+        } else {
+          const remaining = 1 - cardProgress;
+          const waveEnvelope =
+            Math.pow(remaining, 0.85) * (0.135 + 0.225 * cardProgress);
+          const localGridX = localX * gridScale;
+          const localGridY = localY * gridScale;
+          const waveTime =
+            motionTime * 2.2 + gridProgress * 18 + index * 2.1;
+          const waveX =
+            waveEnvelope *
+            (Math.sin(waveTime + normalizedX * 6 + normalizedY * 4) * 0.24 +
+              Math.cos(
+                waveTime * 0.73 + normalizedX * 12 - normalizedY * 8,
+              ) * 0.1);
+          const waveY =
+            waveEnvelope *
+            (Math.cos(
+              waveTime * 0.91 + normalizedX * 7 + normalizedY * 6,
+            ) * 0.55 +
+              Math.sin(
+                waveTime * 0.61 + normalizedX * 10 - normalizedY * 9,
+              ) * 0.22);
+          const waveZ =
+            waveEnvelope *
+            (Math.sin(waveTime * 0.82 + normalizedX * 8 + normalizedY * 5) *
+              0.4 +
+              Math.cos(
+                waveTime * 0.57 + normalizedX * 13 - normalizedY * 7,
+              ) * 0.14);
+          x =
+            gridX +
+            localGridX +
+            startX * remaining +
+            waveX;
+          y =
+            gridY +
+            localGridY +
+            startY * remaining +
+            waveY +
+            transitionLift;
+          z = -remaining * 1.5 + waveZ;
+        }
+
+        positions[vertex] = x;
+        positions[vertex + 1] = y;
+        positions[vertex + 2] = z + card.height * 0.9;
+      }
+      card.mesh.material.uniforms.uAlpha.value = 1;
+      geometry.attributes.position.needsUpdate = true;
+      geometry.computeBoundingSphere();
+    }
+
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster
+      .intersectObjects(meshes)
+      .filter((hit) => hit.object.visible && hit.point.z > -R);
+    hovered = hits.length ? hits[0].object.userData.index : -1;
+    const progressLabel = section.querySelector(".achive-progress");
+    if (progressLabel) {
+      progressLabel.textContent = `${String(
+        Math.min(NG, Math.floor(gridProgress * NG) + 1),
+      ).padStart(2, "0")} / 06`;
+    }
+    for (const card of cards) {
+      card.height +=
+        ((card.mesh.userData.index === hovered ? 1 : 0) - card.height) *
+        (1 - Math.exp(-9 * delta));
+      card.mesh.material.uniforms.uHover.value = card.height;
+    }
+    renderer.render(scene, camera);
+  };
+
+  window.addEventListener("pointermove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    pointer.set(
+      (mouseX / window.innerWidth) * 2 - 1,
+      -(mouseY / window.innerHeight) * 2 + 1,
+    );
+  });
+  window.addEventListener("resize", resize);
+  resize();
+  gsap.ticker.add((time, deltaTime) => {
+    update(Math.min(deltaTime / 1000, 0.05));
+  });
+};
+
 // DOM Ready
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -561,6 +888,7 @@ document.addEventListener("DOMContentLoaded", () => {
   marquee();
   aboutJs();
   freatureJS();
+  achiveJS();
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");
