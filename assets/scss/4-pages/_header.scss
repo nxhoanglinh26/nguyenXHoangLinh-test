@@ -80,8 +80,11 @@
       padding-bottom: rem(9px);
       display: inline-flex;
       height: 100%;
+      width: rem(176px);
+      aspect-ratio: 176/22;
       svg {
         height: 100%;
+        height: rem(22px);
         overflow: visible;
       }
     }
