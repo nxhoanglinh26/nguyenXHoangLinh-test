@@ -1,5 +1,7 @@
 .footer {
 	position: relative;
+	margin-top: -100svh;
+	z-index: 10;
 	min-height: max(100svh, rem(615px));
 	overflow: hidden;
 	color: #fff;
