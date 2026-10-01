@@ -581,18 +581,13 @@
     display: block;
   }
 
-  .achive-heading,
-  .achive-meta {
+  .achive-heading {
     position: absolute;
     pointer-events: none;
   }
 
   .achive-heading {
     z-index: 1;
-  }
-
-  .achive-meta {
-    z-index: 3;
   }
 
   .achive-heading {
@@ -602,53 +597,74 @@
 
     h2 {
       position: absolute;
-      left: 0;
+
+  .achive-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: rem(56px);
+    left: calc(50% + (100vw - 100%) / 2);
+    width: calc(100vw - #{rem(40px)});
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: "SVN-Helvetica Now", sans-serif;
+    font-size: rem(14px);
+    font-weight: 400;
+    line-height: rem(24px);
+    letter-spacing: -0.02em;
+    text-align: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+      left: calc(50% + (100vw - 100%) / 2);
+      width: calc(100vw - #{rem(40px)});
       max-width: none;
       margin: 0;
       color: rgba(255, 255, 255, 0.95);
       font-family: "Beautique Display", serif;
-      font-size: rem(48px);
+      font-size: rem(64px);
       font-style: italic;
       font-weight: 400;
-      line-height: 1;
+      line-height: rem(72px);
+      text-align: center;
       white-space: nowrap;
       opacity: 0;
+      transform: translateX(-50%);
       will-change: transform;
     }
 
     h2:first-of-type {
-      top: 27vh;
+      top: 28.45vh;
     }
 
     h2:last-of-type {
-      top: 52vh;
+      top: calc(28.45vh + #{rem(82px)});
     }
-  }
-
-  .achive-meta {
-    right: rem(20px);
-    bottom: rem(32px);
-    left: rem(20px);
-    display: flex;
-    justify-content: space-between;
-    color: rgba(255, 255, 255, 0.6);
-    font-family: "SVN-Helvetica Now", sans-serif;
-    font-size: rem(12px);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   @include media-breakpoint-up(md) {
     .achive-heading {
       h2 {
-        font-size: rem(96px);
+        width: rem(760px);
+        font-size: rem(152px);
+        line-height: rem(168px);
+      }
+
+      h2:first-of-type {
+        top: 33.52vh;
+      }
+
+      h2:last-of-type {
+        top: calc(33.52vh + #{rem(188px)});
       }
     }
 
-    .achive-meta {
-      right: rem(32px);
-      bottom: rem(40px);
-      left: rem(32px);
+    .achive-caption {
+      bottom: rem(60px);
+      width: rem(522px);
+      font-size: rem(16px);
+      letter-spacing: 0;
     }
   }
 }

@@ -670,28 +670,48 @@ const achiveJS = () => {
   const canvas = section?.querySelector(".achive-canvas");
   if (!section || !canvas || !window.THREE || !window.gsap) return;
 
-  const CW = 4.5;
-  const CH = 3;
+  // Kích thước cơ bản của từng card trong không gian 3D.
+  const CW = 4.2;
+  const CH = 2.36;
+  const RIBBON_CARD_SCALE = 1.1;
+
+  // Spiral motion: R tạo quỹ đạo xoắn, PITCH/STEP xác định khoảng cách và độ dày của đường xoắn.
   const R = 8;
-  const PITCH = 1.6;
-  const STEP = 0.6;
+  const PITCH = 1.5;
+  const STEP = 0.58;
+
+  // Số lượng card và số lượng item hiển thị ở grid mode.
   const COUNT = 9;
   const NG = 9;
+
+  // Độ mịn geometry của mesh: ảnh card sẽ trơn hơn khi SEG và SEG_Y cao.
   const SEG = 64;
   const SEG_Y = 32;
-  const T0 = 8;
+
+  // PG: khi nào bắt đầu chuyển từ spiral sang grid; PR: điểm tiến độ spiral gần đạt trạng thái cuối.
+  const T0 = 8.2;
   const T = 19.5;
   const PG = 0.55;
   const PR = 0.74;
-  const GX = 4.3;
-  const GY = 3.1;
-  const GS = 0.88;
+
+  // Grid layout: GX/GY là khoảng cách giữa các cột/hàng, GS là scale tổng của grid.
+  const GX = 3.9;
+  const GY = 2.28;
+  const GS = 0.9;
+
+  // Camera: điều khiển mức zoom và khoảng cách từ thẻ đến góc nhìn.
   const CAM_FAR = 27;
   const CAM_NEAR = 9.5;
   const CAM_END = 18;
+
+  // Lift: nâng card lên trong quá trình hoán chuyển.
   const Y_LIFT = 2.8;
   const TRANSITION_LIFT = 1.25;
+
+  // Slot mapping: gán index card vào vị trí cụ thể trong grid 3x3.
   const SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8 };
+
+  // Delay / duration: mỗi card xuất hiện theo nhịp, tạo hiệu ứng stagger.
   const DELAY = [0.05, 0.07, 0.09, 0.12, 0.15, 0.18, 0.21, 0.23, 0.25];
   const DUR = 0.5;
 
@@ -730,6 +750,7 @@ const achiveJS = () => {
   const meshes = [];
   const headingOne = section.querySelector(".achive-heading h2:first-of-type");
   const headingTwo = section.querySelector(".achive-heading h2:last-of-type");
+  const archiveCaption = section.querySelector(".achive-caption");
   const imagePaths = [1, 2, 3, 4, 5,6,7,8,9].map((index) =>
     `assets/img/rotate/achive-${index}.png`,
   );
@@ -779,7 +800,7 @@ const achiveJS = () => {
       uniforms: {
         map: { value: texture },
         uSize: { value: new THREE.Vector2(CW, CH) },
-        uRadius: { value: 0.22 },
+        uRadius: { value: 0 },
         uHover: { value: 0 },
         uAlpha: { value: 1 },
       },
@@ -809,9 +830,9 @@ const achiveJS = () => {
     columns = camera.aspect < 0.9 ? 2 : 3;
     rows = Math.ceil(NG / columns);
     fit = Math.min(
-      1.6,
-      (camera.aspect * 14.9 * 0.88) / (GX * columns),
-      (14.9 * 0.68) / (GY * rows),
+      1.55,
+      (camera.aspect * 14.9 * 0.9) / (GX * columns),
+      (14.9 * 0.76) / (GY * rows),
     );
   };
 
@@ -856,11 +877,16 @@ const achiveJS = () => {
       const exitProgress = clampValue(
         (horizontalProgress - 0.04) / 0.38,
       );
+      const headingSettle = 1 - gridProgress;
       const headingOpacity = revealProgress * ribbonLead;
       headingOne.style.opacity = headingOpacity;
       headingTwo.style.opacity = headingOpacity;
-      headingOne.style.transform = `translateX(calc(-50% + ${50 * exitProgress}vw))`;
-      headingTwo.style.transform = `translateX(calc(-50% + ${100 - 50 * exitProgress}vw))`;
+      headingOne.style.transform = `translateX(calc(-50% + ${-50 * (1 - exitProgress) * headingSettle}vw))`;
+      headingTwo.style.transform = `translateX(calc(-50% + ${50 * (1 - exitProgress) * headingSettle}vw))`;
+      if (archiveCaption) {
+        archiveCaption.style.opacity =
+          revealProgress * clampValue((exitProgress - 0.5) / 0.25);
+      }
     }
     const lift = Y_LIFT * (1 - easeValue(clampValue(spiralProgress / 0.3)));
 
@@ -896,6 +922,11 @@ const achiveJS = () => {
         delay = DELAY[slot];
         cardDuration = DUR - (COUNT - 1 - slot) * 0.02;
       }
+      const mobileGridOffset =
+        window.innerWidth <= 767
+          ? 1.8 - camera.position.z * 2 * Math.tan(Math.PI / 8) * 0.08
+          : 0;
+      gridY += mobileGridOffset;
 
       const isInGrid = isGridCard && gridProgress > delay;
       const cardProgress = easeValue(
@@ -916,9 +947,11 @@ const achiveJS = () => {
         let z;
 
         if (!isInGrid) {
-          const angle = T0 - spiralProgress * T + index * STEP + localX / R;
+          const ribbonX = localX * RIBBON_CARD_SCALE;
+          const ribbonY = localY * RIBBON_CARD_SCALE;
+          const angle = T0 - spiralProgress * T + index * STEP + ribbonX / R;
           x = R * Math.sin(angle);
-          y = localY - angle * PITCH + lift;
+          y = ribbonY - angle * PITCH + lift;
           z = R * Math.cos(angle) - R;
         } else {
           const remaining = 1 - cardProgress;
@@ -977,12 +1010,6 @@ const achiveJS = () => {
       .intersectObjects(meshes)
       .filter((hit) => hit.object.visible && hit.point.z > -R);
     hovered = hits.length ? hits[0].object.userData.index : -1;
-    const progressLabel = section.querySelector(".achive-progress");
-    if (progressLabel) {
-      progressLabel.textContent = `${String(
-        Math.min(NG, Math.floor(gridProgress * NG) + 1),
-      ).padStart(2, "0")} / ${String(NG).padStart(2, "0")}`;
-    }
     for (const card of cards) {
       card.height +=
         ((card.mesh.userData.index === hovered ? 1 : 0) - card.height) *
