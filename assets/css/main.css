@@ -11493,6 +11493,16 @@ xo-carousel .carousel-item {
   color: #fff;
   background: #0a0603;
 }
+.footer__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  pointer-events: none;
+}
 .footer__top {
   position: relative;
   z-index: 1;
@@ -11518,6 +11528,7 @@ xo-carousel .carousel-item {
 }
 .footer__group {
   min-width: 0;
+  background-color: transparent;
 }
 .footer__group-title {
   margin: 0 0 0.75rem;
@@ -11552,7 +11563,7 @@ xo-carousel .carousel-item {
 }
 .footer__logo {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   bottom: 5.4375rem;
   left: 1.25rem;
   display: block;

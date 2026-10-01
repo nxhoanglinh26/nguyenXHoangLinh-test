@@ -675,8 +675,8 @@ const achiveJS = () => {
   const R = 8;
   const PITCH = 1.6;
   const STEP = 0.6;
-  const COUNT = 6;
-  const NG = 6;
+  const COUNT = 9;
+  const NG = 9;
   const SEG = 64;
   const SEG_Y = 32;
   const T0 = 8;
@@ -691,9 +691,23 @@ const achiveJS = () => {
   const CAM_END = 18;
   const Y_LIFT = 2.8;
   const TRANSITION_LIFT = 1.25;
-  const SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
-  const DELAY = [0.05, 0.07, 0.09, 0.12, 0.21, 0.25];
+  const SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8 };
+  const DELAY = [0.05, 0.07, 0.09, 0.12, 0.15, 0.18, 0.21, 0.23, 0.25];
   const DUR = 0.5;
+
+  // Link cho từng thẻ theo thứ tự index 0 → 8
+  // Thay các URL bên dưới bằng đường dẫn thực tế
+  const CARD_LINKS = [
+    "project-1.html",
+    "project-2.html",
+    "project-3.html",
+    "project-4.html",
+    "project-5.html",
+    "project-6.html",
+    "project-7.html",
+    "project-8.html",
+    "project-9.html",
+  ];
   const clampValue = (value) => Math.min(1, Math.max(0, value));
   const easeValue = (value) =>
     value < 0.5
@@ -716,8 +730,8 @@ const achiveJS = () => {
   const meshes = [];
   const headingOne = section.querySelector(".achive-heading h2:first-of-type");
   const headingTwo = section.querySelector(".achive-heading h2:last-of-type");
-  const imagePaths = [1, 2, 3, 4, 5].map((index) =>
-    `assets/img/featured-${index}.png`,
+  const imagePaths = [1, 2, 3, 4, 5,6,7,8,9].map((index) =>
+    `assets/img/rotate/achive-${index}.png`,
   );
   let target = 0;
   let current = 0;
@@ -967,7 +981,7 @@ const achiveJS = () => {
     if (progressLabel) {
       progressLabel.textContent = `${String(
         Math.min(NG, Math.floor(gridProgress * NG) + 1),
-      ).padStart(2, "0")} / 06`;
+      ).padStart(2, "0")} / ${String(NG).padStart(2, "0")}`;
     }
     for (const card of cards) {
       card.height +=
@@ -985,6 +999,16 @@ const achiveJS = () => {
       (mouseX / window.innerWidth) * 2 - 1,
       -(mouseY / window.innerHeight) * 2 + 1,
     );
+    // Đổi cursor thành pointer khi hover bất kỳ thẻ nào (cả dải lụa lẫn lưới)
+    canvas.style.cursor = hovered !== -1 ? "pointer" : "default";
+  });
+
+  // Click: mở link tab mới khi hover thẻ — hoạt động ở cả dải lụa lẫn Grid Mode
+  canvas.addEventListener("pointerup", (event) => {
+    if (event.button !== 0) return; // chỉ chuột trái
+    if (hovered === -1) return;     // không hover thẻ nào
+    const url = CARD_LINKS[hovered];
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
   });
   window.addEventListener("resize", resize);
   resize();
