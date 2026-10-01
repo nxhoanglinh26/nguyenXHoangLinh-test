@@ -391,6 +391,7 @@ const aboutJs = () => {
 
   const paragraphs = Array.from(section.querySelectorAll("[data-about-p]"));
   const content = section.querySelector("[data-about-content]");
+  const bgImg = section.querySelector(".about__bg-img");
 
   // Tách text thành từng từ. Giữ class .is-dim của các đoạn <span data-dim> để khớp trạng thái trong Figma.
   const splitWords = (p) => {
@@ -438,12 +439,32 @@ const aboutJs = () => {
 
   // ---------- Desktop ----------
   mm.add("(min-width: 1200px)", () => {
+    const title = section.querySelector(".about__title");
+    const p1 = section.querySelector(".about__text--who");
+    const p2 = section.querySelector(".about__text--how");
+    const btn = section.querySelector(".about__btn");
+
+    // Parallax background image chạy mượt mà theo đúng tiến trình pin của section
+    let bgTween;
+    if (bgImg) {
+      bgTween = gsap.to(bgImg, {
+        yPercent: -18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=260%",
+          scrub: 0.6,
+        },
+      });
+    }
+
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=220%",
+        end: "+=260%",
         scrub: 0.6,
         pin: true,
         // markers:true,
@@ -451,22 +472,137 @@ const aboutJs = () => {
       },
     });
 
-    dimWords.forEach((words) => {
-      tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
-    });
+    // 1. FADE IN: Title và Paragraph 1 xuất hiện khi bắt đầu vào section
+    if (title) {
+      tl.fromTo(
+        title,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+      );
+    }
 
-    tl.to(content.querySelector("[data-about-texts]"), {
-      opacity: 0,
-      yPercent: -8,
-      duration: 1.2,
-      delay: 0.6,
-    });
+    if (p1) {
+      tl.fromTo(
+        p1,
+        { opacity: 0, y: 25 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+        "<+=0.2",
+      );
+    }
 
-    return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+    // 2. READING: Paragraph 1 sáng dần từng từ
+    if (dimWords[0] && dimWords[0].length) {
+      tl.to(dimWords[0], {
+        opacity: 1,
+        stagger: 0.08,
+        duration: 1,
+      });
+    }
+
+    // 3. FADE IN & READING: Khi Paragraph 1 đọc được tầm một nửa, Paragraph 2 bắt đầu hiện lên và sáng dần
+    if (p2) {
+      tl.fromTo(
+        p2,
+        { opacity: 0, y: 25 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+        "-=50%",
+      );
+    }
+
+    if (dimWords[1] && dimWords[1].length) {
+      tl.to(
+        dimWords[1],
+        {
+          opacity: 1,
+          stagger: 0.08,
+          duration: 1,
+        },
+        "<+=0.2",
+      );
+    }
+
+    // 4. FADE IN NÚT: Nút xuất hiện SAU Paragraph 2
+    if (btn) {
+      tl.fromTo(
+        btn,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+        "-=30%",
+      );
+    }
+
+    // 4. FADE OUT TUẦN TỰ:
+    // Paragraph 1 ẩn trước
+    if (p1) {
+      tl.to(p1, {
+        opacity: 0,
+        yPercent: -8,
+        duration: 0.8,
+        delay: 0.5,
+      });
+    }
+
+    // Lần lượt đến Paragraph 2
+    if (p2) {
+      tl.to(
+        p2,
+        {
+          opacity: 0,
+          yPercent: -8,
+          duration: 0.8,
+        },
+        "+=0.2",
+      );
+    }
+
+    // Cuối cùng là nút (và title cùng mờ dần để hoàn thành section)
+    if (btn) {
+      tl.to(
+        btn,
+        {
+          opacity: 0,
+          yPercent: -8,
+          duration: 0.8,
+        },
+        "+=0.2",
+      );
+    }
+
+    if (title) {
+      tl.to(
+        title,
+        {
+          opacity: 0,
+          yPercent: -8,
+          duration: 0.8,
+        },
+        "<",
+      );
+    }
+
+    return () => {
+      if (bgTween && bgTween.scrollTrigger) bgTween.scrollTrigger.kill();
+      tl.scrollTrigger && tl.scrollTrigger.kill();
+    };
   });
 
   // ---------- Mobile / tablet ----------
   mm.add("(max-width: 1199.98px)", () => {
+    // Parallax background khi cuộn qua section trên mobile
+    let bgTween;
+    if (bgImg) {
+      bgTween = gsap.to(bgImg, {
+        yPercent: -12,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+    }
+
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
@@ -478,11 +614,18 @@ const aboutJs = () => {
       },
     });
 
-    dimWords.forEach((words) => {
-      tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
-    });
+    if (dimWords[0] && dimWords[0].length) {
+      tl.to(dimWords[0], { opacity: 1, stagger: 0.08, duration: 1 });
+    }
 
-    return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+    if (dimWords[1] && dimWords[1].length) {
+      tl.to(dimWords[1], { opacity: 1, stagger: 0.08, duration: 1 }, "-=50%");
+    }
+
+    return () => {
+      if (bgTween && bgTween.scrollTrigger) bgTween.scrollTrigger.kill();
+      tl.scrollTrigger && tl.scrollTrigger.kill();
+    };
   });
 };
 
@@ -571,7 +714,7 @@ const achiveJS = () => {
   const Y_LIFT = 2.8;
   const TRANSITION_LIFT = 1.25;
   const SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
-  const DELAY = [0.05, 0.07, 0.09, 0.12, 0.18, 0.25];
+  const DELAY = [0.05, 0.07, 0.09, 0.12, 0.21, 0.25];
   const DUR = 0.5;
   const clampValue = (value) => Math.min(1, Math.max(0, value));
   const easeValue = (value) =>
