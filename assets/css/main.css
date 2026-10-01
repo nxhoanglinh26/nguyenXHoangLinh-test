@@ -13998,6 +13998,12 @@ xo-carousel .carousel-item {
   transform: translateX(-50%);
   will-change: transform;
 }
+.achive .achive-heading h2:first-of-type {
+  top: 28.45vh;
+}
+.achive .achive-heading h2:last-of-type {
+  top: calc(28.45vh + 5.125rem);
+}
 .achive .achive-caption {
   position: absolute;
   z-index: 3;
@@ -14016,12 +14022,6 @@ xo-carousel .carousel-item {
   transform: translateX(-50%);
   opacity: 0;
   pointer-events: none;
-}
-.achive .achive-heading h2:first-of-type {
-  top: 28.45vh;
-}
-.achive .achive-heading h2:last-of-type {
-  top: calc(28.45vh + 5.125rem);
 }
 @media (min-width: 768px) {
   .achive .achive-heading h2 {
@@ -14239,6 +14239,251 @@ xo-carousel .carousel-item {
   .business-area .area-colap .line {
     margin-top: 1.25rem;
     margin-bottom: 1.75rem;
+  }
+}
+
+.page-projects {
+  min-width: 20rem;
+  color: #fff;
+  background: #0a0603;
+}
+.page-projects .page-wrapper {
+  overflow: hidden;
+  background: #0a0603;
+}
+.page-projects .header {
+  z-index: 100;
+}
+.page-projects .header .container {
+  padding: 0 1.25rem;
+  padding-top: 3.125rem;
+}
+.page-projects .header__logo {
+  display: block;
+  height: 1.25rem;
+  padding: 0;
+}
+.page-projects .header__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.page-projects .header__menu-list {
+  display: none;
+}
+.page-projects .project-menu {
+  position: relative;
+}
+.page-projects .project-menu summary.header__menu-btn {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.page-projects .project-menu summary.header__menu-btn::-webkit-details-marker {
+  display: none;
+}
+.page-projects .project-menu .project-menu__panel {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  display: flex;
+  min-width: 11rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #0a0603;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.2);
+}
+.page-projects .project-menu .project-menu__panel a {
+  color: #fff;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.page-projects .header__menu-list a:focus-visible,
+.page-projects .project-menu summary:focus-visible,
+.page-projects .project-menu__panel a:focus-visible,
+.page-projects .project-card__art:focus-visible {
+  outline: 0.125rem solid #fff;
+  outline-offset: 0.25rem;
+}
+.page-projects .project-hero {
+  position: relative;
+  display: grid;
+  min-height: 38.25rem;
+  height: 38.25rem;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0603;
+}
+.page-projects .project-hero__media,
+.page-projects .project-hero__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.page-projects .project-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.page-projects .project-hero__shade {
+  background: linear-gradient(180deg, #0a0603 0%, rgba(10, 6, 3, 0) 50%, rgba(10, 6, 3, 0) 75%, #0a0603 100%);
+}
+.page-projects .project-hero h1 {
+  width: calc(100% - 2.5rem);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: "BeautiqueDisplay", serif;
+  font-size: 5rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 5.5rem;
+  letter-spacing: -0.15rem;
+  text-align: center;
+}
+.page-projects .project-listing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+  background: #0a0603;
+}
+.page-projects .project-card {
+  min-width: 0;
+}
+.page-projects .project-card__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.92);
+  border-radius: 0.25rem;
+  background: #17120f;
+  isolation: isolate;
+}
+.page-projects .project-card__backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-projects .project-card__preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 48.06%;
+  height: auto;
+  aspect-ratio: 1.5;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.9);
+  border-radius: 0.25rem;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 0.125rem rgba(255, 255, 255, 0.06);
+}
+.page-projects .project-card h2 {
+  display: flex;
+  gap: 0;
+  margin: 0.875rem 0 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-family: "SVN-Helvetica Now", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.page-projects .project-card h2 span {
+  flex: 0 0 auto;
+}
+.page-projects .project-footer {
+  margin-top: 0;
+  min-height: 38.4375rem;
+}
+@media (min-width: 768px) {
+  .page-projects .header .container {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+  .page-projects .header__menu-list {
+    display: flex;
+  }
+  .page-projects .project-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+  }
+  .page-projects .project-nav-list a {
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "SVN-Helvetica Now", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .page-projects .project-nav-list a:hover {
+    opacity: 0.65;
+  }
+  .page-projects .project-menu {
+    display: none;
+  }
+  .page-projects .project-hero {
+    min-height: 45rem;
+    height: 45rem;
+  }
+  .page-projects .project-hero h1 {
+    width: auto;
+    font-size: 9.5rem;
+    line-height: normal;
+    letter-spacing: -0.38rem;
+    white-space: nowrap;
+  }
+  .page-projects .project-listing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 4rem;
+    padding: 5rem 2rem 8.75rem;
+  }
+  .page-projects .project-card__preview {
+    width: 50.98%;
+  }
+  .page-projects .project-card h2 {
+    gap: 0.375rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.2222;
+  }
+}
+@media (min-width: 1200px) {
+  .page-projects .project-listing {
+    column-gap: 1.25rem;
+    row-gap: 4rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+  .page-projects .project-footer {
+    min-height: 60.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-projects .project-nav a {
+    transition: none;
   }
 }
 
