@@ -13998,12 +13998,6 @@ xo-carousel .carousel-item {
   transform: translateX(-50%);
   will-change: transform;
 }
-.achive .achive-heading h2:first-of-type {
-  top: 28.45vh;
-}
-.achive .achive-heading h2:last-of-type {
-  top: calc(28.45vh + 5.125rem);
-}
 .achive .achive-caption {
   position: absolute;
   z-index: 3;
@@ -14022,6 +14016,12 @@ xo-carousel .carousel-item {
   transform: translateX(-50%);
   opacity: 0;
   pointer-events: none;
+}
+.achive .achive-heading h2:first-of-type {
+  top: 28.45vh;
+}
+.achive .achive-heading h2:last-of-type {
+  top: calc(28.45vh + 5.125rem);
 }
 @media (min-width: 768px) {
   .achive .achive-heading h2 {

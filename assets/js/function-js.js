@@ -885,7 +885,7 @@ const achiveJS = () => {
       headingTwo.style.transform = `translateX(calc(-50% + ${50 * (1 - exitProgress) * headingSettle}vw))`;
       if (archiveCaption) {
         archiveCaption.style.opacity =
-          revealProgress * clampValue((exitProgress - 0.5) / 0.25);
+          0.5 * revealProgress * clampValue((exitProgress - 0.5) / 0.25);
       }
     }
     const lift = Y_LIFT * (1 - easeValue(clampValue(spiralProgress / 0.3)));

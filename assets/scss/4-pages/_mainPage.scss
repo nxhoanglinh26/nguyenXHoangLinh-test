@@ -597,26 +597,6 @@
 
     h2 {
       position: absolute;
-
-  .achive-caption {
-    position: absolute;
-    z-index: 3;
-    bottom: rem(56px);
-    left: calc(50% + (100vw - 100%) / 2);
-    width: calc(100vw - #{rem(40px)});
-    margin: 0;
-    padding: 0;
-    color: #fff;
-    font-family: "SVN-Helvetica Now", sans-serif;
-    font-size: rem(14px);
-    font-weight: 400;
-    line-height: rem(24px);
-    letter-spacing: -0.02em;
-    text-align: center;
-    transform: translateX(-50%);
-    opacity: 0;
-    pointer-events: none;
-  }
       left: calc(50% + (100vw - 100%) / 2);
       width: calc(100vw - #{rem(40px)});
       max-width: none;
@@ -641,6 +621,26 @@
     h2:last-of-type {
       top: calc(28.45vh + #{rem(82px)});
     }
+  }
+
+  .achive-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: rem(56px);
+    left: calc(50% + (100vw - 100%) / 2);
+    width: calc(100vw - #{rem(40px)});
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: "SVN-Helvetica Now", sans-serif;
+    font-size: rem(14px);
+    font-weight: 400;
+    line-height: rem(24px);
+    letter-spacing: -0.02em;
+    text-align: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
   }
 
   @include media-breakpoint-up(md) {
