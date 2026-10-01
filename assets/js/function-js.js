@@ -588,21 +588,6 @@ const aboutJs = () => {
 
   // ---------- Mobile / tablet ----------
   mm.add("(max-width: 1199.98px)", () => {
-    // Parallax background khi cuộn qua section trên mobile
-    let bgTween;
-    if (bgImg) {
-      bgTween = gsap.to(bgImg, {
-        yPercent: -12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
-    }
-
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
@@ -614,18 +599,11 @@ const aboutJs = () => {
       },
     });
 
-    if (dimWords[0] && dimWords[0].length) {
-      tl.to(dimWords[0], { opacity: 1, stagger: 0.08, duration: 1 });
-    }
+    dimWords.forEach((words) => {
+      tl.to(words, { opacity: 1, stagger: 0.08, duration: 1 });
+    });
 
-    if (dimWords[1] && dimWords[1].length) {
-      tl.to(dimWords[1], { opacity: 1, stagger: 0.08, duration: 1 }, "-=50%");
-    }
-
-    return () => {
-      if (bgTween && bgTween.scrollTrigger) bgTween.scrollTrigger.kill();
-      tl.scrollTrigger && tl.scrollTrigger.kill();
-    };
+    return () => tl.scrollTrigger && tl.scrollTrigger.kill();
   });
 };
 
