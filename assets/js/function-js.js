@@ -340,7 +340,7 @@ const marquee = () => {
     console.log(allItems);
 
     const loop = horizontalLoop(allItems, {
-      speed: 0.8,
+      speed: 1.5,
       repeat: -1,
       paddingRight: 0,
     });
@@ -448,13 +448,13 @@ const aboutJs = () => {
     let bgTween;
     if (bgImg) {
       bgTween = gsap.to(bgImg, {
-        yPercent: -18,
+        yPercent: -35,
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
           end: "+=260%",
-          scrub: 0.6,
+          scrub: 1,
         },
       });
     }
@@ -1058,6 +1058,8 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     // Run your component initializers here
   }
+
+  headerBehavior()
   marquee();
   aboutJs();
   freatureJS();

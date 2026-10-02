@@ -52,7 +52,7 @@
       font-weight: 400;
       line-height: 1.28571; /* 128.571% */
 
-      background: linear-gradient(180deg, #fff 37.5%, #802103 100%);
+      background: linear-gradient(180deg, #fff 39.5%, #802103 106%);
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -70,7 +70,12 @@
       padding-left: rem(478px);
     }
     .hero-bottom {
+      margin-top: rem(16px);
       padding-right: rem(537px);
+    }
+
+    .hero-mid {
+      margin-top: rem(8px);
     }
 
     .hero-title {
@@ -209,12 +214,19 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: "HelveticaNow20", sans-serif;
-    font-size: 0.875rem;
+    // font-family: "HelveticaNow20", sans-serif;
+    // font-size: 0.875rem;
+    // font-weight: 500;
+    // line-height: normal;
+    // white-space: nowrap;
+    // color: #fff;
+
+    color: #cc2b00;
+    font-family: "SVN-Helvetica Now";
+    font-size: rem(16px);
+    font-style: normal;
     font-weight: 500;
     line-height: normal;
-    white-space: nowrap;
-    color: #fff;
   }
 
   .about__label--red {
@@ -279,7 +291,7 @@
     // desktop: giữ nguyên kích thước ảnh gốc để parallax
     .about__bg {
       .about__bg-img {
-        height: 125%;
+        height: 100%;
         min-height: rem(1289px);
         will-change: transform;
       }
@@ -313,9 +325,17 @@
     }
 
     .about__text-p {
-      font-size: 1.5rem;
-      line-height: 2.125rem;
-      letter-spacing: -0.02em;
+      // font-size: 1.5rem;
+      // line-height: 2.125rem;
+      // letter-spacing: -0.02em;
+
+      color: rgba(255, 255, 255, 0.9);
+      font-family: "SVN-Helvetica Now";
+      font-size: rem(24px);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.41667; /* 141.667% */
+      letter-spacing: rem(-0.48px);
     }
 
     .about__label {

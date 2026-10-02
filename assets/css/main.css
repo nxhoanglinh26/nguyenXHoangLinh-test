@@ -10981,8 +10981,7 @@ xo-carousel .carousel-item {
   list-style: none;
   margin: 0;
   padding: 0;
-  color: #00430C;
-  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .wavy-top {
@@ -11460,21 +11459,29 @@ xo-carousel .carousel-item {
     align-items: center;
     gap: 2.25rem;
   }
+  .header .header__menu .header__menu-list {
+    margin-right: 2rem;
+  }
   .header .header__menu .header__menu-list a:hover,
   .header .header__menu .header__menu-list .is-active {
-    color: var(--color-primary);
+    opacity: 1;
+    transition: all 0.2s ease;
   }
   .header .header__menu .header__menu-btn svg {
     overflow: visible;
   }
   .header .header__menu .menu-list {
     display: flex;
-    gap: 1.75rem;
-    font-family: var(--bs-heading-font-family);
+    gap: 2.25rem;
+    font-family: "SVN-Helvetica Now";
+    font-size: 1rem;
     font-style: normal;
-    font-weight: 700;
-    line-height: 1.46667; /* 146.667% */
-    letter-spacing: -0.009375rem;
+    font-weight: 500;
+    line-height: normal; /* 146.667% */
+  }
+  .header .header__menu .menu-list a {
+    opacity: 0.5;
+    transition: all 0.2s ease;
   }
 }
 
@@ -13535,7 +13542,7 @@ xo-carousel .carousel-item {
   font-style: normal;
   font-weight: 400;
   line-height: 1.28571; /* 128.571% */
-  background: linear-gradient(180deg, #fff 37.5%, #802103 100%);
+  background: linear-gradient(180deg, #fff 39.5%, #802103 106%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -13550,7 +13557,11 @@ xo-carousel .carousel-item {
     padding-left: 29.875rem;
   }
   .sec-hero .hero-bottom {
+    margin-top: 1rem;
     padding-right: 33.5625rem;
+  }
+  .sec-hero .hero-mid {
+    margin-top: 0.5rem;
   }
   .sec-hero .hero-title p {
     font-size: 4.25rem;
@@ -13656,12 +13667,12 @@ xo-carousel .carousel-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "HelveticaNow20", sans-serif;
-  font-size: 0.875rem;
+  color: #cc2b00;
+  font-family: "SVN-Helvetica Now";
+  font-size: 1rem;
+  font-style: normal;
   font-weight: 500;
   line-height: normal;
-  white-space: nowrap;
-  color: #fff;
 }
 .about .about__label--red {
   color: var(--about-red);
@@ -13715,7 +13726,7 @@ xo-carousel .carousel-item {
     overflow: hidden;
   }
   .about .about__bg .about__bg-img {
-    height: 125%;
+    height: 100%;
     min-height: 80.5625rem;
     will-change: transform;
   }
@@ -13743,9 +13754,13 @@ xo-carousel .carousel-item {
     gap: 1.75rem;
   }
   .about .about__text-p {
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "SVN-Helvetica Now";
     font-size: 1.5rem;
-    line-height: 2.125rem;
-    letter-spacing: -0.02em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.41667; /* 141.667% */
+    letter-spacing: -0.03rem;
   }
   .about .about__label {
     top: 0.625rem;

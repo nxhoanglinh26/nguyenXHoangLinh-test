@@ -94,9 +94,13 @@
       align-items: center;
       gap: rem(36px);
       .header__menu-list {
+        margin-right: rem(32px);
         a:hover,
         .is-active {
-          color: var(--color-primary);
+          // color: var(--color-primary);
+          // border-bottom: 1px solid white;
+          opacity: 1;
+          transition: all 0.2s ease;
         }
       }
       .header__menu-btn {
@@ -106,13 +110,18 @@
       }
       .menu-list {
         display: flex;
-        gap: rem(28px);
+        gap: rem(36px);
+        
 
-        font-family: var(--bs-heading-font-family);
+        font-family: "SVN-Helvetica Now";
+        font-size: rem(16px);
         font-style: normal;
-        font-weight: 700;
-        line-height: 1.46667; /* 146.667% */
-        letter-spacing: rem(-0.15px);
+        font-weight: 500;
+        line-height: normal; /* 146.667% */
+        a {
+          opacity: 0.5;
+          transition: all 0.2s ease;
+        }
       }
     }
   }
