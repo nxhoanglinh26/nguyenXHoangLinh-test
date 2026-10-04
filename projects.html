@@ -14,41 +14,33 @@
         <div class="header__fixHeight"></div>
         <div class="container">
           <div class="header__wrap">
-            <a href="index.html" aria-label="Ng X Hoang Linh, home">
-              <span class="header__logo">
+            <a href="index.html">
+              <h1 class="header__logo">
                 <img src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg" alt="Ng X Hoang Linh" />
-              </span>
+              </h1>
             </a>
 
             <div class="header__menu">
-              <nav class="header__menu-list" aria-label="Main navigation">
-                <ul class="menu-list project-nav-list">
+              <div class="header__menu-list d-none d-md-block">
+                <ul class="menu-list">
                   <li><a href="index.html">Home</a></li>
-                  <li><a href="#projects" aria-current="page">Projects</a></li>
+                  <li><a href="#projects" class="is-active" aria-current="page">Projects</a></li>
                   <li><a href="index.html#about">About</a></li>
                   <li><a href="#contact">Contact</a></li>
                 </ul>
-              </nav>
+              </div>
 
-              <details class="project-menu">
-                <summary class="header__menu-btn" aria-label="Open navigation menu">
-                  <span class="button-icon" aria-hidden="true">
-                    <span class="button-icon__btn">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M3 7H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-                        <path d="M3 12H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-                        <path d="M3 17H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-                      </svg>
-                    </span>
-                  </span>
-                </summary>
-                <nav class="project-menu__panel" aria-label="Mobile navigation">
-                  <a href="index.html">Home</a>
-                  <a href="#projects" aria-current="page">Projects</a>
-                  <a href="index.html#about">About</a>
-                  <a href="#contact">Contact</a>
-                </nav>
-              </details>
+              <div class="header__menu-btn d-md-none">
+                <div class="button-icon">
+                  <div class="button-icon__btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3 7H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M3 12H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M3 17H21" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -64,7 +56,7 @@
           <h1 id="project-hero-title">Featured Work</h1>
         </section>
 
-        <section class="project-listing" id="projects" aria-label="Selected projects">
+        <section class="project-listing" id="projects" aria-label="Selected projects" data-dark>
           <article class="project-card">
             <a class="project-card__art" href="https://stylist-theme-qgx80wjf.myshopify.com/" target="_blank" rel="noopener noreferrer" aria-label="View Stylist Hair Salon E-commerce Website">
               <img class="project-card__backdrop" src="assets/img/featured-bg-1.png" alt="" />
@@ -107,7 +99,7 @@
         </section>
       </main>
 
-      <footer class="footer project-footer" id="contact">
+      <footer class="footer project-footer" id="contact" data-dark>
         <video class="footer__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
           <source src="assets/img/footer/GettyImages-1172612333-enhanced.webm" type="video/webm" />
         </video>
@@ -150,5 +142,11 @@
         </div>
       </footer>
     </div>
+
+    <script src="assets/lib/lenis/lenis.min.js"></script>
+    <script src="assets/lib/greensock/GSAP.min.js"></script>
+    <script src="assets/lib/greensock/ScrollTrigger.min.js"></script>
+    <script src="assets/lib/headroom/headroom.js"></script>
+    <script src="assets/js/function-js.js"></script>
   </body>
 </html>

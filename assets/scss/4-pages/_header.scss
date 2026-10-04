@@ -4,24 +4,25 @@
   left: 0;
   // height: rem(98px);
   z-index: 100;
+  background-color: transparent;
+  transition: transform 0.4s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 
-  transition: all 0.4s ease;
+  &[data-dark] {
+    background-color: rgba(10, 6, 3, 0.62);
+    backdrop-filter: blur(rem(14px));
+    -webkit-backdrop-filter: blur(rem(14px));
+    box-shadow: 0 rem(4px) rem(24px) rgba(0, 0, 0, 0.18);
+  }
+
   h1 {
     font-size: 0%;
   }
 
   &.header--pin {
     transform: translateY(0);
-    transition: all 0.4s ease;
   }
   &.header--unpin {
     transform: translateY(-100%);
-    transition: all 0.4s ease;
-  }
-
-  &.header--top {
-  }
-  &.header--not-top {
   }
 
   .container {
@@ -47,8 +48,6 @@
   }
 
   .header__menu {
-    .header__menu-list {
-    }
     .menu-list {
       display: flex;
       gap: rem(28px);

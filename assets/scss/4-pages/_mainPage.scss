@@ -556,6 +556,7 @@
 
 .business {
   .business__title {
+    margin-top: rem(80px);
     color: rgba(255, 255, 255, 0.95);
     text-align: center;
     font-family: "Beautique Display";
@@ -568,6 +569,7 @@
 
   @include media-breakpoint-up(md) {
     .business__title {
+      margin-top: rem(120px);
       font-size: rem(112px);
 
       line-height: 1.28571; /* 114.286% */
@@ -690,6 +692,8 @@
 }
 
 .business-area {
+
+  padding: rem(56px) 0;
   .area-title {
     display: flex;
     align-items: center;
@@ -830,6 +834,7 @@
     // }
   }
   @include media-breakpoint-up(md) {
+      padding: rem(80px) 0;
     .area-title {
       p {
         color: #fff;

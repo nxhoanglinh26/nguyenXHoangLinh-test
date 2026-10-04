@@ -213,7 +213,7 @@ if (window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 }
 const lenis = new Lenis({
-  duration: 1,
+  duration: 1.5,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   infinite: false,
 });
@@ -254,30 +254,29 @@ const wh = window.innerHeight;
 // Hearder
 const headerBehavior = () => {
   const header = document.querySelector(".header");
+  if (!header) return;
 
   let headeroom;
-  if (header) {
-    headeroom = new Headroom(document.querySelector(".header"), {
-      tolerance: 4,
-      offset: 100,
-      classes: {
-        pinned: "header--pin",
-        unpinned: "header--unpin",
-      },
-      onPin: () => {
-        console.log("Header pinned");
-      },
-      onUnpin: () => {
-        console.log("Header unpinned");
-      },
-    });
-    headeroom.init();
-  }
+  headeroom = new Headroom(header, {
+    tolerance: 4,
+    offset: 100,
+    classes: {
+      pinned: "header--pin",
+      unpinned: "header--unpin",
+    },
+    onPin: () => {
+      console.log("Header pinned");
+    },
+    onUnpin: () => {
+      console.log("Header unpinned");
+    },
+  });
+  headeroom.init();
 
-  // Check nếu đang ở section đầu tiên (ví dụ #home-banner hoặc .sec-heroBanner)
   const firstSection = document.querySelector("#home-banner");
+  const darkSections = document.querySelectorAll("[data-dark]");
 
-  const checkFirstSectionInView = () => {
+  const syncHeaderState = () => {
     const rect = firstSection?.getBoundingClientRect();
 
     if (rect && rect.top <= 0 && rect.bottom > 0) {
@@ -285,11 +284,20 @@ const headerBehavior = () => {
     } else {
       header.classList.remove("header--top");
     }
+
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const isDarkSection = Array.from(darkSections).some((section) => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= headerBottom && bounds.bottom > headerBottom;
+    });
+
+    header.toggleAttribute("data-dark", isDarkSection);
   };
 
-  window.addEventListener("scroll", checkFirstSectionInView);
+  window.addEventListener("scroll", syncHeaderState, { passive: true });
+  window.addEventListener("resize", syncHeaderState);
 
-  checkFirstSectionInView();
+  syncHeaderState();
 
   // const destroyH = () => {
   //   if (headeroom) {
@@ -297,7 +305,7 @@ const headerBehavior = () => {
   //     console.log("Headroom destroyed");
   //   }
 
-  //   window.removeEventListener("scroll", checkFirstSectionInView);
+  //   window.removeEventListener("scroll", syncHeaderState);
   // };
 
   // return { destroy: destroyH };
