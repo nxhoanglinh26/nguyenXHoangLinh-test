@@ -24,35 +24,35 @@
    Beautique Display Roman
    ========================= */
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Regular.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Light.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Light.woff") format("woff");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Medium.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Bold.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Black.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/roman/BeautiqueDisplay-Black.woff") format("woff");
   font-weight: 900;
   font-style: normal;
@@ -62,35 +62,35 @@
    Beautique Display Italic
    ========================= */
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-Italic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-Italic.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-LightItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-LightItalic.woff") format("woff");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-MediumItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-MediumItalic.woff") format("woff");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-BoldItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-BoldItalic.woff") format("woff");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplay";
+  font-family: "Beautique Display";
   src: url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-BlackItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/Italic/BeautiqueDisplay-BlackItalic.woff") format("woff");
   font-weight: 900;
   font-style: italic;
@@ -103,35 +103,35 @@
    Beautique Display Condensed
    ========================= */
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-Condensed.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-Condensed.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedLight.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedLight.woff") format("woff");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedMedium.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedMedium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBold.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBlack.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBlack.woff") format("woff");
   font-weight: 900;
   font-style: normal;
@@ -141,35 +141,35 @@
    Condensed Italic
    ========================= */
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedItalic.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedLightItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedLightItalic.woff") format("woff");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedMediumItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedMediumItalic.woff") format("woff");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBoldItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBoldItalic.woff") format("woff");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "BeautiqueDisplayCondensed";
+  font-family: "Beautique Display Condensed";
   src: url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBlackItalic.woff2") format("woff2"), url("../fonts/BeautiqueDisplay/condensed/BeautiqueDisplay-CondensedBlackItalic.woff") format("woff");
   font-weight: 900;
   font-style: italic;
@@ -13620,7 +13620,7 @@ xo-carousel .carousel-item {
 }
 .about .about__title {
   margin: 0;
-  font-family: "BeautiqueDisplay", serif;
+  font-family: "Beautique Display", serif;
   font-size: 3rem;
   font-style: italic;
   font-weight: 400;
