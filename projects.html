@@ -3,12 +3,51 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("has-page-preloader");
+      window.__pagePreloaderFallback = window.setTimeout(() => {
+        if (document.body?.classList.contains("page-ready")) return;
+        const preloader = document.querySelector("[data-site-preloader]");
+        const imageReveal = preloader?.querySelector("[data-preloader-image]");
+        const brand = preloader?.querySelector("[data-preloader-brand]");
+        const percent = preloader?.querySelector("[data-preloader-percent]");
+
+        if (imageReveal) imageReveal.style.clipPath = "inset(0% 0% 0% 0%)";
+        if (brand) brand.style.opacity = "0";
+        if (percent) {
+          percent.textContent = "100%";
+          percent.setAttribute("aria-valuenow", "100");
+        }
+        document.querySelectorAll(".header, .project-hero h1").forEach((element) => {
+          element.style.removeProperty("opacity");
+          element.style.removeProperty("visibility");
+          element.style.removeProperty("transform");
+        });
+        if (preloader) {
+          preloader.dataset.complete = "true";
+          window.setTimeout(() => preloader.remove(), 500);
+        }
+        document.body?.classList.add("page-ready");
+      }, 20000);
+    </script>
     <meta name="format-detection" content="telephone=no" />
     <link rel="shortcut icon" href="assets/img/svg/logoPansy.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/img/featured.png" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/img/featured_des.png" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <title>Featured Work | Ng X Hoang Linh</title>
   </head>
   <body class="body-load-done page-projects" data-page="projects">
+    <div class="site-preloader" data-site-preloader role="status" aria-live="polite">
+      <div class="site-preloader__image" data-preloader-image aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/img/featured_des.png" />
+          <img src="assets/img/featured.png" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <img class="site-preloader__brand" data-preloader-brand src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg" alt="" aria-hidden="true" />
+      <p class="site-preloader__percent" data-preloader-percent role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</p>
+    </div>
     <div class="page-wrapper">
       <header class="header">
         <div class="header__fixHeight"></div>
@@ -50,7 +89,7 @@
         <section class="project-hero" aria-labelledby="project-hero-title">
           <picture class="project-hero__media" aria-hidden="true">
             <source media="(min-width: 768px)" srcset="assets/img/featured_des.png" />
-            <img src="assets/img/featured.png" alt="" />
+            <img src="assets/img/featured.png" alt="" fetchpriority="high" decoding="async" />
           </picture>
           <div class="project-hero__shade" aria-hidden="true"></div>
           <h1 id="project-hero-title">Featured Work</h1>
@@ -59,40 +98,40 @@
         <section class="project-listing" id="projects" aria-label="Selected projects" data-dark>
           <article class="project-card">
             <a class="project-card__art" href="https://stylist-theme-qgx80wjf.myshopify.com/" target="_blank" rel="noopener noreferrer" aria-label="View Stylist Hair Salon E-commerce Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-1.png" alt="" />
-              <img class="project-card__preview" src="assets/img/featured-1.png" alt="" />
+              <img class="project-card__backdrop" src="assets/img/featured-bg-1.png" alt="" loading="lazy" decoding="async" />
+              <img class="project-card__preview" src="assets/img/featured-1.png" alt="" loading="lazy" decoding="async" />
             </a>
             <h2><span>1.</span> Stylist Hair Salon E-commerce Website</h2>
           </article>
 
           <article class="project-card">
             <a class="project-card__art" href="https://beta.landbase.vn/" target="_blank" rel="noopener noreferrer" aria-label="View LandBase Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-2.png" alt="" />
-              <img class="project-card__preview" src="assets/img/featured-2.png" alt="" />
+              <img class="project-card__backdrop" src="assets/img/featured-bg-2.png" alt="" loading="lazy" decoding="async" />
+              <img class="project-card__preview" src="assets/img/featured-2.png" alt="" loading="lazy" decoding="async" />
             </a>
             <h2><span>2.</span> LandBase Website</h2>
           </article>
 
           <article class="project-card">
             <a class="project-card__art" href="https://occhio-store-newdemo.myshopify.com/" target="_blank" rel="noopener noreferrer" aria-label="View Occhio Lamp E-commerce Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-3.png" alt="" />
-              <img class="project-card__preview" src="assets/img/featured-3.png" alt="" />
+              <img class="project-card__backdrop" src="assets/img/featured-bg-3.png" alt="" loading="lazy" decoding="async" />
+              <img class="project-card__preview" src="assets/img/featured-3.png" alt="" loading="lazy" decoding="async" />
             </a>
             <h2><span>3.</span> Occhio Lamp E-commerce Website</h2>
           </article>
 
           <article class="project-card">
             <div class="project-card__art">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-4.png" alt="" />
-              <img class="project-card__preview" src="assets/img/featured-4.png" alt="" />
+              <img class="project-card__backdrop" src="assets/img/featured-bg-4.png" alt="" loading="lazy" decoding="async" />
+              <img class="project-card__preview" src="assets/img/featured-4.png" alt="" loading="lazy" decoding="async" />
             </div>
             <h2><span>4.</span> Marcellus Cognac E-commerce Website</h2>
           </article>
 
           <article class="project-card">
             <div class="project-card__art">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-5.png" alt="" />
-              <img class="project-card__preview" src="assets/img/featured-5.png" alt="" />
+              <img class="project-card__backdrop" src="assets/img/featured-bg-5.png" alt="" loading="lazy" decoding="async" />
+              <img class="project-card__preview" src="assets/img/featured-5.png" alt="" loading="lazy" decoding="async" />
             </div>
             <h2><span>5.</span> Mivo Pet Store E-commerce Website</h2>
           </article>

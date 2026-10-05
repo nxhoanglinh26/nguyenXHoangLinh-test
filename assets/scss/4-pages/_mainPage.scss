@@ -21,6 +21,20 @@
     z-index: 0;
     width: 100%;
     height: 100%;
+
+    .img-wrap,
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .hero-wrap {
@@ -124,8 +138,15 @@
       height: 100%;
 
       .img-wrap {
+        display: block;
         width: 100%;
         height: 100%;
+
+        picture {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
       }
 
       img {
@@ -395,8 +416,42 @@
     z-index: -1;
 
     .img-wrap {
+      display: block;
       width: 100%;
       height: 100%;
+
+      picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .item-ct-mid {
+    .img-wrap,
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-detail-group {
+      display: none;
     }
   }
 
@@ -463,9 +518,6 @@
         letter-spacing: rem(-0.48px);
       }
     }
-
-    :not(&.top) {
-    }
   }
 
   h2 {
@@ -524,9 +576,45 @@
       }
 
       .item-ct-mid {
+        display: flex;
+        flex-direction: column;
         width: rem(646px);
         aspect-ratio: 3/2;
         align-self: center;
+
+        .item-detail-group {
+          margin-top: rem(24px);
+          padding-left: rem(63.5px);
+          padding-right: rem(63.5px);
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: rem(4px) rem(8px);
+          opacity: 0.4;
+          .item-detail-item {
+            display: flex;
+            align-items: center;
+            gap: rem(8px);
+            p {
+              padding: 0;
+              color: #fff;
+              font-family: "SVN-Helvetica Now";
+              font-size: rem(16px);
+              font-style: normal;
+              font-weight: 500;
+              line-height: 1.5; /* 150% */
+            }
+            svg {
+              width: rem(8px);
+              height: rem(8px);
+            }
+
+            .item-detail-item {
+              margin-left: rem(8px);
+            }
+          }
+        }
       }
 
       .item-ct-bottom {
@@ -668,6 +756,7 @@
   @include media-breakpoint-up(md) {
     .achive-heading {
       h2 {
+        letter-spacing: rem(-6.08px);
         width: rem(760px);
         font-size: rem(152px);
         line-height: rem(168px);
@@ -692,7 +781,6 @@
 }
 
 .business-area {
-
   padding: rem(56px) 0;
   .area-title {
     display: flex;
@@ -834,7 +922,7 @@
     // }
   }
   @include media-breakpoint-up(md) {
-      padding: rem(80px) 0;
+    padding: rem(80px) 0;
     .area-title {
       p {
         color: #fff;
@@ -892,6 +980,7 @@
           display: flex;
           flex-direction: row;
           gap: rem(176px);
+          padding-bottom: rem(40px);
         }
 
         .block-title {
@@ -912,7 +1001,7 @@
           display: flex;
           flex-wrap: wrap;
           justify-content: flex-start;
-          gap: rem(12px);
+          gap: rem(20px) rem(12px);
 
           &.grid {
             max-width: rem(444px);

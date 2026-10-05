@@ -6,6 +6,37 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      document.documentElement.classList.add("has-page-preloader");
+      window.__pagePreloaderFallback = window.setTimeout(() => {
+        if (document.body?.classList.contains("page-ready")) return;
+        const preloader = document.querySelector("[data-site-preloader]");
+        const imageReveal = preloader?.querySelector("[data-preloader-image]");
+        const brand = preloader?.querySelector("[data-preloader-brand]");
+        const percent = preloader?.querySelector("[data-preloader-percent]");
+        const revealSelector =
+          document.body?.dataset.page === "home"
+            ? ".header, .sec-hero .hero-top, .sec-hero .hero-mid, .sec-hero .hero-bottom"
+            : ".header, .project-hero h1";
+
+        if (imageReveal) imageReveal.style.clipPath = "inset(0% 0% 0% 0%)";
+        if (brand) brand.style.opacity = "0";
+        if (percent) {
+          percent.textContent = "100%";
+          percent.setAttribute("aria-valuenow", "100");
+        }
+        document.querySelectorAll(revealSelector).forEach((element) => {
+          element.style.removeProperty("opacity");
+          element.style.removeProperty("visibility");
+          element.style.removeProperty("transform");
+        });
+        if (preloader) {
+          preloader.dataset.complete = "true";
+          window.setTimeout(() => preloader.remove(), 500);
+        }
+        document.body?.classList.add("page-ready");
+      }, 20000);
+    </script>
     <!-- Ngăn scale -->
     <!-- maximum-scale=1.0 -->
     <!-- user-scalable=no -->
@@ -14,6 +45,20 @@
       rel="shortcut icon"
       href="assets/img/svg/logoPansy.svg"
       type="favicon"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/hero-1.png"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/hero-1_des.png"
+      media="(min-width: 768px)"
+      fetchpriority="high"
     />
     <!-- CSS LIBRARY -->
     <script
@@ -47,6 +92,49 @@
     <title>Trang chủ</title>
   </head>
   <body data-page="home">
+    <div
+      class="site-preloader"
+      data-site-preloader
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        class="site-preloader__image"
+        data-preloader-image
+        aria-hidden="true"
+      >
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcset="assets/img/hero-1_des.png"
+          />
+          <img
+            src="assets/img/hero-1.png"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <img
+        class="site-preloader__brand"
+        data-preloader-brand
+        src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <p
+        class="site-preloader__percent"
+        data-preloader-percent
+        role="progressbar"
+        aria-label="Page loading progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        0%
+      </p>
+    </div>
     <div class="page-wrapper page-home">
       <!-- Loading -->
       <!-- <div class="loading">
@@ -146,16 +234,15 @@
             </a>
 
             <div class="header__menu">
-              <div class="header__menu-list d-none d-md-block " >
+              <div class="header__menu-list d-none d-md-block">
                 <ul class="menu-list">
                   <li><a href="index.html" class="is-active"> Home</a></li>
                   <li><a href="product.html">Project</a></li>
                   <li><a href="recipe.html">About</a></li>
                   <li><a href="new.html">Contact</a></li>
-  
                 </ul>
               </div>
-              <div class="header__menu-btn d-md-none ">
+              <div class="header__menu-btn d-md-none">
                 <div class="button-icon">
                   <!-- <div class="button-icon__bg">
                     <svg
@@ -210,12 +297,18 @@
           <div class="hero__bg">
             <div class="hero__bg-img">
               <div class="img-wrap lazyloading">
-                <img src="assets/img/hero-1.png" alt="" class="d-md-none" />
-                <img
-                  src="assets/img/hero-1_des.png"
-                  alt=""
-                  class="d-none d-md-block"
-                />
+                <picture>
+                  <source
+                    media="(min-width: 768px)"
+                    srcset="assets/img/hero-1_des.png"
+                  />
+                  <img
+                    src="assets/img/hero-1.png"
+                    alt=""
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -335,12 +428,18 @@
           <div class="about__bg" aria-hidden="true">
             <div class="about__bg-img">
               <div class="img-wrap lazyloading">
-                <img src="assets/img/about.png" alt="" class="d-md-none" />
-                <img
-                  src="assets/img/about_des.png"
-                  alt=""
-                  class="d-none d-md-block"
-                />
+                <picture>
+                  <source
+                    media="(min-width: 768px)"
+                    srcset="assets/img/about_des.png"
+                  />
+                  <img
+                    src="assets/img/about.png"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -387,7 +486,11 @@
                 </div>
               </div>
 
-              <a class="about__btn" target="_blank" href="https://drive.google.com/file/d/1rqVnP45r8X40oGQ8TtJIvcX3R0cyMKPh/view">
+              <a
+                class="about__btn"
+                target="_blank"
+                href="https://drive.google.com/file/d/1rqVnP45r8X40oGQ8TtJIvcX3R0cyMKPh/view"
+              >
                 <span>My Resume</span>
                 <span class="about__btn-icon" aria-hidden="true">
                   <svg
@@ -420,12 +523,18 @@
             <div class="featured-item top">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img src="assets/img/featured.png" alt="" class="d-md-none" />
-                  <img
-                    src="assets/img/featured_des.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured_des.png"
+                    />
+                    <img
+                      src="assets/img/featured.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
@@ -462,283 +571,373 @@
             <div class="featured-item">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img
-                    src="assets/img/featured-bg-1_mb.png"
-                    alt=""
-                    class="d-md-none"
-                  />
-                  <img
-                    src="assets/img/featured-bg-1.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured-bg-1.png"
+                    />
+                    <img
+                      src="assets/img/featured-bg-1_mb.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
               <div class="container">
-                <div class="featured-item__ct">
-                  <div class="item-ct-top">
-                    <small
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
-                      </svg>
-                      <p>Shopify E-commerce</p>
-                    </small>
-                    <h3>The Stylist</h3>
-                  </div>
-                  <div class="item-ct-mid">
-                    <div class="img-wrap lazyloading">
-                      <img
-                        src="assets/img/featured-1_mb.png"
-                        alt=""
-                        class="d-md-none"
-                      />
-                      <img
-                        src="assets/img/featured-1.png"
-                        alt=""
-                        class="d-none d-md-block"
-                      />
+                <a
+                  target="_blank"
+                  href="https://stylist-theme-qgx80wjf.myshopify.com/"
+                >
+                  <div class="featured-item__ct">
+                    <div class="item-ct-top">
+                      <small
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          fill="none"
+                        >
+                          <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                        </svg>
+                        <p>Shopify E-commerce</p>
+                      </small>
+                      <h3>The Stylist</h3>
+                    </div>
+                    <div class="item-ct-mid">
+                      <div class="img-wrap lazyloading">
+                        <picture>
+                          <source
+                            media="(min-width: 768px)"
+                            srcset="assets/img/featured-1.png"
+                          />
+                          <img
+                            src="assets/img/featured-1_mb.png"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                      <div class="item-detail-group">
+
+                        <div class="item-detail-item">
+                          
+                          <p>User Research</p>
+                        </div>
+
+                        <div class="item-detail-item">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="8"
+                            height="8"
+                            viewBox="0 0 8 8"
+                            fill="none"
+                          >
+                            <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                          </svg>
+                          <p>High-Fidelity Wireframes</p>
+                        </div>
+                        
+                        <div class="item-detail-item">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="8"
+                            height="8"
+                            viewBox="0 0 8 8"
+                            fill="none"
+                          >
+                            <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                          </svg>
+                          <p>Visual Design</p>
+                        </div>
+                        
+                        <div class="item-detail-item">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="8"
+                            height="8"
+                            viewBox="0 0 8 8"
+                            fill="none"
+                          >
+                            <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                          </svg>
+                          <p>Reponsive Design</p>
+                        </div>
+                        
+                        <div class="item-detail-item">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="8"
+                            height="8"
+                            viewBox="0 0 8 8"
+                            fill="none"
+                          >
+                            <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                          </svg>
+                          <p>Design System</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="item-ct-bottom">
+                      <p>01<span>/05</span></p>
                     </div>
                   </div>
-                  <div class="item-ct-bottom">
-                    
-                    
-                    <p>01<span>/05</span></p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
-            
+
             <div class="featured-item">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img
-                    src="assets/img/featured-bg-2_mb.png"
-                    alt=""
-                    class="d-md-none"
-                  />
-                  <img
-                    src="assets/img/featured-bg-2.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured-bg-2.png"
+                    />
+                    <img
+                      src="assets/img/featured-bg-2_mb.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
               <div class="container">
-                <div class="featured-item__ct">
-                  <div class="item-ct-top">
-                    <small
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
-                      </svg>
-                      <p>Real Esate</p>
-                    </small>
-                    <h3>LandBase</h3>
-                  </div>
-                  <div class="item-ct-mid">
-                    <div class="img-wrap lazyloading">
-                      <img
-                        src="assets/img/featured-2_mb.png"
-                        alt=""
-                        class="d-md-none"
-                      />
-                      <img
-                        src="assets/img/featured-2.png"
-                        alt=""
-                        class="d-none d-md-block"
-                      />
+                <a target="_blank" href="https://beta.landbase.vn/">
+                  <div class="featured-item__ct">
+                    <div class="item-ct-top">
+                      <small
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          fill="none"
+                        >
+                          <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                        </svg>
+                        <p>Real Esate</p>
+                      </small>
+                      <h3>LandBase</h3>
+                    </div>
+                    <div class="item-ct-mid">
+                      <div class="img-wrap lazyloading">
+                        <picture>
+                          <source
+                            media="(min-width: 768px)"
+                            srcset="assets/img/featured-2.png"
+                          />
+                          <img
+                            src="assets/img/featured-2_mb.png"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="item-ct-bottom">
+                      <p>02<span>/05</span></p>
                     </div>
                   </div>
-                  <div class="item-ct-bottom">
-                    
-                    
-                    <p>02<span>/05</span></p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
-            
+
             <div class="featured-item">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img
-                    src="assets/img/featured-bg-3_mb.png"
-                    alt=""
-                    class="d-md-none"
-                  />
-                  <img
-                    src="assets/img/featured-bg-3.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured-bg-3.png"
+                    />
+                    <img
+                      src="assets/img/featured-bg-3_mb.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
               <div class="container">
-                <div class="featured-item__ct">
-                  <div class="item-ct-top">
-                    <small
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
-                      </svg>
-                      <p>Shopify E-commerce</p>
-                    </small>
-                    <h3>Occhio</h3>
-                  </div>
-                  <div class="item-ct-mid">
-                    <div class="img-wrap lazyloading">
-                      <img
-                        src="assets/img/featured-3_mb.png"
-                        alt=""
-                        class="d-md-none"
-                      />
-                      <img
-                        src="assets/img/featured-3.png"
-                        alt=""
-                        class="d-none d-md-block"
-                      />
+                <a
+                  target="_blank"
+                  href="https://occhio-store-newdemo.myshopify.com/"
+                >
+                  <div class="featured-item__ct">
+                    <div class="item-ct-top">
+                      <small
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          fill="none"
+                        >
+                          <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
+                        </svg>
+                        <p>Shopify E-commerce</p>
+                      </small>
+                      <h3>Occhio</h3>
+                    </div>
+                    <div class="item-ct-mid">
+                      <div class="img-wrap lazyloading">
+                        <picture>
+                          <source
+                            media="(min-width: 768px)"
+                            srcset="assets/img/featured-3.png"
+                          />
+                          <img
+                            src="assets/img/featured-3_mb.png"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="item-ct-bottom">
+                      <p>03<span>/05</span></p>
                     </div>
                   </div>
-                  <div class="item-ct-bottom">
-                    
-                    
-                    <p>03<span>/05</span></p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
-            
+
             <div class="featured-item">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img
-                    src="assets/img/featured-bg-4_mb.png"
-                    alt=""
-                    class="d-md-none"
-                  />
-                  <img
-                    src="assets/img/featured-bg-4.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured-bg-4.png"
+                    />
+                    <img
+                      src="assets/img/featured-bg-4_mb.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
               <div class="container">
-                <div class="featured-item__ct">
-                  <div class="item-ct-top">
-                    <small
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
-                      </svg>
-                      <p>Shopify E-commerce</p>
-                    </small>
-                    <h3>Marcellus</h3>
-                  </div>
-                  <div class="item-ct-mid">
-                    <div class="img-wrap lazyloading">
-                      <img
-                        src="assets/img/featured-4_mb.png"
-                        alt=""
-                        class="d-md-none"
-                      />
-                      <img
-                        src="assets/img/featured-4.png"
-                        alt=""
-                        class="d-none d-md-block"
-                      />
+                <a
+                  target="_blank"
+                  href="https://occhio-store-newdemo.myshopify.com/"
+                >
+                  <div class="featured-item__ct">
+                    <div class="item-ct-top">
+                      <small
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          fill="none"
+                        >
+                          <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="#F2BE61" />
+                        </svg>
+                        <p style="color: #f2be61">Shopify E-commerce</p>
+                      </small>
+                      <h3 style="color: #f2be61">Marcellus</h3>
+                    </div>
+                    <div class="item-ct-mid">
+                      <div class="img-wrap lazyloading">
+                        <picture>
+                          <source
+                            media="(min-width: 768px)"
+                            srcset="assets/img/featured-4.png"
+                          />
+                          <img
+                            src="assets/img/featured-4_mb.png"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="item-ct-bottom">
+                      <p>04<span>/05</span></p>
                     </div>
                   </div>
-                  <div class="item-ct-bottom">
-                    
-                    
-                    <p>04<span>/05</span></p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
-            
+
             <div class="featured-item">
               <div class="featured-item__bg">
                 <div class="img-wrap lazyloading">
-                  <img
-                    src="assets/img/featured-bg-5_mb.png"
-                    alt=""
-                    class="d-md-none"
-                  />
-                  <img
-                    src="assets/img/featured-bg-5.png"
-                    alt=""
-                    class="d-none d-md-block"
-                  />
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="assets/img/featured-bg-5.png"
+                    />
+                    <img
+                      src="assets/img/featured-bg-5_mb.png"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               </div>
 
               <div class="container">
-                <div class="featured-item__ct">
-                  <div class="item-ct-top">
-                    <small
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" />
-                      </svg>
-                      <p>Shopify E-commerce</p>
-                    </small>
-                    <h3>PetPaw</h3>
-                  </div>
-                  <div class="item-ct-mid">
-                    <div class="img-wrap lazyloading">
-                      <img
-                        src="assets/img/featured-5_mb.png"
-                        alt=""
-                        class="d-md-none"
-                      />
-                      <img
-                        src="assets/img/featured-5.png"
-                        alt=""
-                        class="d-none d-md-block"
-                      />
+                <a
+                  target="_blank"
+                  href="https://boostify-petpaw.myshopify.com/"
+                >
+                  <div class="featured-item__ct">
+                    <div class="item-ct-top">
+                      <small
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          fill="none"
+                        >
+                          <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="#FF431E" />
+                        </svg>
+                        <p style="color: #ff431e">Shopify E-commerce</p>
+                      </small>
+                      <h3 style="color: #ff431e">PetPaw</h3>
+                    </div>
+                    <div class="item-ct-mid">
+                      <div class="img-wrap lazyloading">
+                        <picture>
+                          <source
+                            media="(min-width: 768px)"
+                            srcset="assets/img/featured-5.png"
+                          />
+                          <img
+                            src="assets/img/featured-5_mb.png"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="item-ct-bottom">
+                      <p>05<span>/05</span></p>
                     </div>
                   </div>
-                  <div class="item-ct-bottom">
-                    
-                    
-                    <p>05<span>/05</span></p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
-
           </div>
         </section>
 
@@ -872,7 +1071,7 @@
                         >
                           <div class="sec-colap__ct-wrap">
                             <div class="sec-colap__ct-block">
-                              <div class="block-title">Over view</div>
+                              <div class="block-title">Overview</div>
 
                               <div class="ct-block">
                                 Designing high-converting storefronts and
@@ -1009,7 +1208,7 @@
                         >
                           <div class="sec-colap__ct-wrap">
                             <div class="sec-colap__ct-block">
-                              <div class="block-title">Over view</div>
+                              <div class="block-title">Overview</div>
 
                               <div class="ct-block">
                                 Architecting authoritative corporate web
@@ -1155,7 +1354,7 @@
                         >
                           <div class="sec-colap__ct-wrap">
                             <div class="sec-colap__ct-block">
-                              <div class="block-title">Over view</div>
+                              <div class="block-title">Overview</div>
 
                               <div class="ct-block">
                                 Engineering human-centered mobile experiences
@@ -1218,7 +1417,10 @@
               <h2>Impression</h2>
               <h2>Archive</h2>
               <p class="achive-caption">
-                A visual showcase highlighting layout composition, interface polish, and high-fidelity screen executions across a wide range of industries, designed to demonstrate visual hierarchy, typographic balance, and aesthetics.
+                A visual showcase highlighting layout composition, interface
+                polish, and high-fidelity screen executions across a wide range
+                of industries, designed to demonstrate visual hierarchy,
+                typographic balance, and aesthetics.
               </p>
             </div>
           </div>
@@ -1228,8 +1430,19 @@
 
       <!-- Footer -->
       <footer class="footer" data-dark>
-        <video class="footer__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-          <source src="assets/img/footer/GettyImages-1172612333-enhanced.webm" type="video/webm" />
+        <video
+          class="footer__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source
+            src="assets/img/footer/GettyImages-1172612333-enhanced.webm"
+            type="video/webm"
+          />
         </video>
         <div class="footer__top">
           <p class="footer__statement">
@@ -1237,20 +1450,30 @@
           </p>
 
           <div class="footer__groups">
-            <section class="footer__group" aria-labelledby="footer-contact-title">
+            <section
+              class="footer__group"
+              aria-labelledby="footer-contact-title"
+            >
               <h2 class="footer__group-title" id="footer-contact-title">
                 Contact Information
               </h2>
               <div class="footer__links">
                 <a href="mailto:nxhoanglinh@gmail.com">nxhoanglinh@gmail.com</a>
                 <a href="tel:+84971039001">+84 97 1039 001</a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://www.linkedin.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Linkedin
                 </a>
               </div>
             </section>
 
-            <nav class="footer__group" aria-labelledby="footer-navigation-title">
+            <nav
+              class="footer__group"
+              aria-labelledby="footer-navigation-title"
+            >
               <h2 class="footer__group-title" id="footer-navigation-title">
                 Website Navigation
               </h2>
@@ -1285,7 +1508,11 @@
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" fill-opacity="0.9" />
+                <path
+                  d="M4 0L8 4L4 8L0 4L4 0Z"
+                  fill="white"
+                  fill-opacity="0.9"
+                />
               </svg>
               <span>All Rights Reserved</span>
             </div>

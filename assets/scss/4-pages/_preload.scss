@@ -1,3 +1,118 @@
+.site-preloader {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  color: #fff;
+  background: #0a0603;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(37.5% 28.4%);
+    will-change: clip-path;
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 6, 3, 0.18) 0%,
+        rgba(10, 6, 3, 0) 36%,
+        #0a0603 100%
+      );
+      content: "";
+      pointer-events: none;
+    }
+  }
+
+  &__brand {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(91.7vw, rem(344px));
+    height: auto;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+
+  &__percent {
+    position: absolute;
+    z-index: 1;
+    bottom: rem(84px);
+    left: 50%;
+    margin: 0;
+    color: #fff;
+    font-family: "SVN-Helvetica Now", sans-serif;
+    font-size: rem(14px);
+    font-weight: 500;
+    line-height: rem(28px);
+    font-variant-numeric: tabular-nums;
+    transform: translateX(-50%);
+    will-change: opacity, transform;
+  }
+
+  &[data-complete] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+html.has-page-preloader .site-preloader {
+  display: grid;
+}
+
+html.has-page-preloader body:not(.page-ready) {
+  overflow: hidden;
+}
+
+html.has-page-preloader body.page-ready .site-preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .site-preloader__image {
+    clip-path: inset(36.1% 39.2%);
+  }
+
+  .site-preloader__brand {
+    width: min(63.75vw, rem(1224px));
+  }
+
+  .site-preloader__percent {
+    bottom: rem(108px);
+    font-size: rem(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    transition: none;
+  }
+}
 .loading {
   // display: none;
   width: 100vw;

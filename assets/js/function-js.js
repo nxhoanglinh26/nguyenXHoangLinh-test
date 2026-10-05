@@ -316,7 +316,7 @@ const marquee = () => {
   if (!wrap) return;
 
   const groups = wrap.querySelectorAll(".marquee-group");
-  if (!groups) return;
+  if (!groups.length) return;
 
   const loops = [];
 
@@ -1051,6 +1051,265 @@ const achiveJS = () => {
     update(Math.min(deltaTime / 1000, 0.05));
   });
 };
+
+const initPagePreloader = () => {
+  const preloader = document.querySelector("[data-site-preloader]");
+  if (!preloader) return;
+
+  const percentLabel = preloader.querySelector("[data-preloader-percent]");
+  const brand = preloader.querySelector("[data-preloader-brand]");
+  const imageReveal = preloader.querySelector("[data-preloader-image]");
+  const startedAt = performance.now();
+  const pageImages = Array.from(document.images);
+  pageImages.forEach((image) => {
+    image.loading = "eager";
+  });
+  const archiveImageUrls = new Set();
+
+  if (document.querySelector(".achive")) {
+    for (let index = 1; index <= 9; index += 1) {
+      archiveImageUrls.add(
+        new URL(`assets/img/rotate/achive-${index}.png`, document.baseURI).href,
+      );
+    }
+  }
+
+  const waitForImageElement = (image) =>
+    new Promise((resolve) => {
+      let settled = false;
+      let timeoutId;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        resolve();
+      };
+
+      const decode = () => {
+        if (image.naturalWidth === 0 || typeof image.decode !== "function") {
+          finish();
+          return;
+        }
+        image.decode().catch(() => {}).finally(finish);
+      };
+
+      image.addEventListener("load", decode, { once: true });
+      image.addEventListener("error", finish, { once: true });
+      timeoutId = window.setTimeout(finish, 15000);
+
+      if (image.complete) {
+        if (image.naturalWidth > 0) decode();
+        else finish();
+      }
+    });
+
+  const loadImage = (src) =>
+    new Promise((resolve) => {
+      const image = new Image();
+      let settled = false;
+      let timeoutId;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        resolve();
+      };
+
+      const decode = () => {
+        if (typeof image.decode !== "function") {
+          finish();
+          return;
+        }
+        image.decode().catch(() => {}).finally(finish);
+      };
+
+      image.onload = decode;
+      image.onerror = finish;
+      timeoutId = window.setTimeout(finish, 15000);
+      image.src = src;
+
+      if (image.complete) {
+        if (image.naturalWidth > 0) decode();
+        else finish();
+      }
+    });
+
+  const waitForWindowLoad = new Promise((resolve) => {
+    if (document.readyState === "complete") {
+      resolve();
+      return;
+    }
+    window.addEventListener("load", resolve, { once: true });
+  });
+
+  const videoMetadata = Array.from(document.querySelectorAll("video")).map(
+    (video) =>
+      new Promise((resolve) => {
+        if (video.readyState >= 1) {
+          resolve();
+          return;
+        }
+
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeoutId);
+          resolve();
+        };
+        const timeoutId = window.setTimeout(finish, 4000);
+        video.addEventListener("loadedmetadata", finish, { once: true });
+        video.addEventListener("error", finish, { once: true });
+      }),
+  );
+
+  const tasks = [
+    ...pageImages.map(waitForImageElement),
+    ...Array.from(archiveImageUrls, loadImage),
+    Promise.resolve(document.fonts?.ready),
+    waitForWindowLoad,
+    ...videoMetadata,
+  ];
+  let completedTasks = 0;
+  const progressState = { value: 0 };
+  let progressTween;
+
+  const renderProgress = () => {
+    const percentage = Math.min(99, Math.floor(progressState.value));
+    percentLabel.textContent = `${percentage}%`;
+    percentLabel.setAttribute("aria-valuenow", String(percentage));
+  };
+
+  if (window.gsap && brand) {
+    gsap.fromTo(
+      brand,
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.65, delay: 0.12, ease: "power2.out" },
+    );
+  }
+
+  const updateProgress = () => {
+    const percentage = Math.min(
+      99,
+      Math.round((completedTasks / tasks.length) * 100),
+    );
+    if (window.gsap && !document.hidden) {
+      gsap.ticker.wake();
+      progressTween?.kill();
+      progressTween = gsap.to(progressState, {
+        value: percentage,
+        duration: 0.22,
+        ease: "power1.out",
+        onUpdate: renderProgress,
+      });
+    } else {
+      progressTween?.kill();
+      progressState.value = percentage;
+      renderProgress();
+    }
+  };
+
+  const trackedTasks = tasks.map((task) =>
+    Promise.resolve(task)
+      .catch(() => {})
+      .finally(() => {
+        completedTasks += 1;
+        updateProgress();
+      }),
+  );
+
+  Promise.all(trackedTasks).then(() => {
+    const minimumDuration = 500;
+    const remainingDuration = Math.max(
+      0,
+      minimumDuration - (performance.now() - startedAt),
+    );
+
+    window.setTimeout(() => {
+      percentLabel.textContent = "100%";
+      percentLabel.setAttribute("aria-valuenow", "100");
+
+      const revealTargets = [
+        ...document.querySelectorAll(
+          document.body.dataset.page === "home"
+            ? ".header, .sec-hero .hero-top, .sec-hero .hero-mid, .sec-hero .hero-bottom"
+            : ".header, .project-hero h1",
+        ),
+      ];
+      const headerLogo = document.querySelector(".header__logo");
+      let animationFallbackId;
+      let hasFinished = false;
+      const finishLoading = () => {
+        if (hasFinished) return;
+        hasFinished = true;
+        window.clearTimeout(animationFallbackId);
+        preloader.dataset.complete = "true";
+        document.body.classList.add("page-ready");
+        window.clearTimeout(window.__pagePreloaderFallback);
+        window.setTimeout(() => preloader.remove(), 500);
+      };
+
+      if (!window.gsap || !imageReveal) {
+        finishLoading();
+        return;
+      }
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(imageReveal, { clipPath: "inset(0% 0% 0% 0%)" });
+        gsap.set(brand, { autoAlpha: 0 });
+        gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+        finishLoading();
+        return;
+      }
+
+      const brandBounds = brand.getBoundingClientRect();
+      const logoBounds = headerLogo?.getBoundingClientRect();
+      const logoScale = logoBounds ? logoBounds.width / brandBounds.width : 0.2;
+      const logoX = logoBounds
+        ? logoBounds.left + logoBounds.width / 2 - (brandBounds.left + brandBounds.width / 2)
+        : 0;
+      const logoY = logoBounds
+        ? logoBounds.top + logoBounds.height / 2 - (brandBounds.top + brandBounds.height / 2)
+        : 0;
+
+      gsap.ticker.wake();
+      gsap.set(revealTargets, { autoAlpha: 0, y: 14 });
+      const revealTimeline = gsap
+        .timeline({ onComplete: finishLoading })
+        .to(
+          imageReveal,
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "power3.inOut" },
+          0,
+        )
+        .to(
+          brand,
+          { x: logoX, y: logoY, scale: logoScale, autoAlpha: 0, duration: 0.85, ease: "power3.inOut" },
+          0,
+        )
+        .to(percentLabel, { autoAlpha: 0, y: 8, duration: 0.28, ease: "power2.in" }, 0.12)
+        .to(
+          revealTargets,
+          { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power2.out" },
+          0.65,
+        )
+        .to(preloader, { autoAlpha: 0, duration: 0.35, ease: "power1.out" }, 0.95);
+
+      animationFallbackId = window.setTimeout(() => {
+        if (hasFinished) return;
+        revealTimeline.kill();
+        gsap.set(imageReveal, { clipPath: "inset(0% 0% 0% 0%)" });
+        gsap.set(brand, { autoAlpha: 0 });
+        gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+        gsap.set(preloader, { autoAlpha: 0 });
+        finishLoading();
+      }, 2500);
+    }, remainingDuration);
+  });
+};
+
+initPagePreloader();
 
 // DOM Ready
 
