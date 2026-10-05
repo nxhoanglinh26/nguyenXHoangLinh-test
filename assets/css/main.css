@@ -11648,6 +11648,7 @@ xo-carousel .carousel-item {
     background: linear-gradient(180deg, #0A0603 16.63%, rgba(10, 6, 3, 0) 100%);
   }
   .footer .video-bg video {
+    margin-top: 2px;
     z-index: 0;
   }
   .footer__top {
@@ -14160,12 +14161,26 @@ html.has-page-preloader body.page-ready .site-preloader {
   line-height: 1.14286; /* 114.286% */
   letter-spacing: -0.105rem;
 }
+.business .model {
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+}
 @media (min-width: 768px) {
   .business .business__title {
     margin-top: 7.5rem;
     font-size: 7rem;
     line-height: 1.28571; /* 114.286% */
     letter-spacing: -0.28rem;
+  }
+  .business .cont-model {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .business .model {
+    width: 57.4375rem;
+    padding-top: 4.5rem;
+    padding-bottom: 7.5rem;
   }
 }
 

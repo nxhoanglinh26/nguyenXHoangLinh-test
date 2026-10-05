@@ -655,6 +655,11 @@
     letter-spacing: rem(-1.68px);
   }
 
+  .model {
+    padding-top: rem(56px);
+    padding-bottom: rem(80px);
+  }
+
   @include media-breakpoint-up(md) {
     .business__title {
       margin-top: rem(120px);
@@ -662,6 +667,18 @@
 
       line-height: 1.28571; /* 114.286% */
       letter-spacing: rem(-4.48px);
+    }
+
+    .cont-model{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .model {
+      width: rem(919px);
+      padding-top: rem(72px);
+      padding-bottom: rem(120px);
     }
   }
 }
