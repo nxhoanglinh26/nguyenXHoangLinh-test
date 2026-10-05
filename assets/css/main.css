@@ -11400,6 +11400,7 @@ xo-carousel .carousel-item {
   z-index: 100;
   background-color: transparent;
   transition: transform 0.4s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  padding-bottom: 0.9375rem;
 }
 .header[data-dark] {
   background-color: rgba(10, 6, 3, 0.62);
@@ -11435,6 +11436,9 @@ xo-carousel .carousel-item {
   gap: 1.75rem;
 }
 @media (min-width: 768px) {
+  .header {
+    padding-bottom: 0;
+  }
   .header .container {
     padding: 1.75rem 1.25rem;
   }
