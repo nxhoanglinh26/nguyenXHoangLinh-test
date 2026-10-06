@@ -669,7 +669,7 @@
       letter-spacing: rem(-4.48px);
     }
 
-    .cont-model{
+    .cont-model {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -685,7 +685,7 @@
 
 .achive {
   position: relative;
-  height: 620vh;
+  height: 720vh;
   overflow: visible;
   background: #0a0603;
   color: #fff;
@@ -818,6 +818,7 @@
       justify-content: space-between;
 
       p {
+        padding-top: rem(8px);
         // color: #e53000;
         font-family: "Beautique Display";
         font-size: rem(14px);
@@ -855,6 +856,15 @@
     }
 
     xo-collapse-trigger[xo-active] {
+      p,
+      h4 {
+        color: #e53000;
+        transition: all 0.3s ease;
+      }
+      transition: all 0.3s ease;
+    }
+
+    xo-collapse-trigger:hover {
       p,
       h4 {
         color: #e53000;
@@ -908,7 +918,7 @@
         font-size: rem(14px);
         font-style: normal;
         font-weight: 400;
-        line-height: 22px; /* 157.143% */
+        line-height: 1.57143; /* 157.143% */
         opacity: 0.55;
 
         display: flex;
@@ -1002,6 +1012,7 @@
 
         .block-title {
           font-size: rem(16px);
+          margin-top: rem(3.25px);
         }
 
         .ct-block {
@@ -1012,7 +1023,7 @@
           font-size: rem(16px);
           font-style: normal;
           font-weight: 400;
-          line-height: 1.57143; /* 157.143% */
+          line-height: 1.75; /* 157.143% */
           opacity: 0.55;
 
           display: flex;

@@ -683,6 +683,8 @@ const achiveJS = () => {
   const CH = 2.36;
   const RIBBON_CARD_SCALE = 1.1;
 
+  const HOLD = 0.6;
+
   // Spiral motion: R tạo quỹ đạo xoắn, PITCH/STEP xác định khoảng cách và độ dày của đường xoắn.
   const R = 8;
   const PITCH = 1.5;
@@ -844,17 +846,21 @@ const achiveJS = () => {
     );
   };
 
-  const readProgress = () => {
-    const rect = section.getBoundingClientRect();
-    const triggerOffset = window.innerHeight * 0.85;
-    const travelDistance =
-      section.offsetHeight - window.innerHeight + triggerOffset;
-    target = clampValue(
-      (triggerOffset - rect.top) / Math.max(1, travelDistance),
-    );
-    return rect;
-  };
+const readProgress = () => {
+  const rect = section.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const triggerOffset = vh * 0.85;
 
+  // Footer đè lên 100vh cuối của section (margin-top: -100svh)
+  // => hiệu ứng phải xong tại rect.bottom = (1 + 1 + HOLD) * vh
+  const endBottom = vh * (2 + HOLD);
+  const travelDistance = section.offsetHeight - endBottom + triggerOffset;
+
+  target = clampValue(
+    (triggerOffset - rect.top) / Math.max(1, travelDistance),
+  );
+  return rect;
+};
   const update = (delta) => {
     const sectionRect = readProgress();
     const motionTime = performance.now() * 0.001;
@@ -1185,8 +1191,8 @@ const initPagePreloader = () => {
   if (window.gsap && brand) {
     gsap.fromTo(
       brand,
-      { autoAlpha: 0, y: 12 },
-      { autoAlpha: 1, y: 0, duration: 0.65, delay: 0.12, ease: "power2.out" },
+      { autoAlpha: 0, y: 50 },
+      { autoAlpha: 1, y: -80, duration: 0.65, delay: 0.22, ease: "power2.out" },
     );
   }
 

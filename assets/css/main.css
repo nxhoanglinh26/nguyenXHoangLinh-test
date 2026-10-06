@@ -11412,10 +11412,10 @@ xo-carousel .carousel-item {
   font-size: 0%;
 }
 .header.header--pin {
-  transform: translateY(0);
+  transform: translateY(0) !important;
 }
 .header.header--unpin {
-  transform: translateY(-100%);
+  transform: translateY(-100%) !important;
 }
 .header .container {
   padding: 0px 1.25rem;
@@ -13508,6 +13508,7 @@ xo-carousel .carousel-item {
   overflow: hidden;
   clip-path: inset(37.5% 28.4%);
   will-change: clip-path;
+  transform-origin: center center;
 }
 .site-preloader__image picture,
 .site-preloader__image img {
@@ -13575,7 +13576,7 @@ html.has-page-preloader body.page-ready .site-preloader {
 
 @media (min-width: 768px) {
   .site-preloader__image {
-    clip-path: inset(36.1% 39.2%);
+    clip-path: inset(26.1% 39.2%);
   }
   .site-preloader__brand {
     width: min(63.75vw, 76.5rem);
@@ -14186,7 +14187,7 @@ html.has-page-preloader body.page-ready .site-preloader {
 
 .achive {
   position: relative;
-  height: 620vh;
+  height: 720vh;
   overflow: visible;
   background: #0a0603;
   color: #fff;
@@ -14304,6 +14305,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   justify-content: space-between;
 }
 .business-area .area-colap .sec-colap__hr p {
+  padding-top: 0.5rem;
   font-family: "Beautique Display";
   font-size: 0.875rem;
   font-style: italic;
@@ -14343,6 +14345,14 @@ html.has-page-preloader body.page-ready .site-preloader {
   color: #e53000;
   transition: all 0.3s ease;
 }
+.business-area .area-colap xo-collapse-trigger:hover {
+  transition: all 0.3s ease;
+}
+.business-area .area-colap xo-collapse-trigger:hover p,
+.business-area .area-colap xo-collapse-trigger:hover h4 {
+  color: #e53000;
+  transition: all 0.3s ease;
+}
 .business-area .area-colap xo-collapse-trigger p,
 .business-area .area-colap xo-collapse-trigger h4 {
   color: #53514f;
@@ -14379,7 +14389,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   font-size: 0.875rem;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 157.143% */
+  line-height: 1.57143; /* 157.143% */
   opacity: 0.55;
   display: flex;
   flex-wrap: wrap;
@@ -14455,6 +14465,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
   .business-area .area-colap .sec-colap__ct .block-title {
     font-size: 1rem;
+    margin-top: 0.203125rem;
   }
   .business-area .area-colap .sec-colap__ct .ct-block {
     max-width: 30.6875rem;
@@ -14463,7 +14474,7 @@ html.has-page-preloader body.page-ready .site-preloader {
     font-size: 1rem;
     font-style: normal;
     font-weight: 400;
-    line-height: 1.57143; /* 157.143% */
+    line-height: 1.75; /* 157.143% */
     opacity: 0.55;
     display: flex;
     flex-wrap: wrap;
