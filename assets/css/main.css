@@ -13536,7 +13536,6 @@ xo-carousel .carousel-item {
   width: min(91.7vw, 21.5rem);
   height: auto;
   opacity: 0;
-  transform: translate(-50%, -50%);
   will-change: transform, opacity;
 }
 .site-preloader__percent {
@@ -14486,6 +14485,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
   .business-area .area-colap .sec-colap__ct .sec-colap__ct-block {
     display: flex;
+    align-items: flex-start;
     flex-direction: row;
     gap: 4.125rem;
   }
@@ -14495,7 +14495,7 @@ html.has-page-preloader body.page-ready .site-preloader {
     height: 1.25rem;
   }
   .business-area .area-colap .line {
-    margin-top: 1.25rem;
+    margin-top: 1.75rem;
     margin-bottom: 1.75rem;
   }
 }

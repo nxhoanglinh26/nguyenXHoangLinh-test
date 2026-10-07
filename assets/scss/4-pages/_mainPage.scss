@@ -1037,6 +1037,7 @@
         }
         .sec-colap__ct-block {
           display: flex;
+          align-items: flex-start;
           flex-direction: row;
           //  gap: rem(12px) rem(16px);
           gap: rem(66px);
@@ -1049,7 +1050,7 @@
       }
 
       .line {
-        margin-top: rem(20px);
+        margin-top: rem(28px);
         margin-bottom: rem(28px);
       }
     }
