@@ -5795,6 +5795,7 @@ progress {
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 @media (min-width: 375px) and (max-width: 767px) {
   html {
@@ -14160,6 +14161,9 @@ html.has-page-preloader body.page-ready .site-preloader {
   font-weight: 400;
   line-height: 1.14286; /* 114.286% */
   letter-spacing: -0.105rem;
+}
+.business .cont-model {
+  background-color: #030303;
 }
 .business .model {
   padding-top: 3.5rem;

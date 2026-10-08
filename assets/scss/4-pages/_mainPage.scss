@@ -643,6 +643,8 @@
 }
 
 .business {
+  .business-wrap {
+  }
   .business__title {
     margin-top: rem(80px);
     color: rgba(255, 255, 255, 0.95);
@@ -654,7 +656,9 @@
     line-height: 1.14286; /* 114.286% */
     letter-spacing: rem(-1.68px);
   }
-
+  .cont-model {
+    background-color: #030303;
+  }
   .model {
     padding-top: rem(56px);
     padding-bottom: rem(80px);

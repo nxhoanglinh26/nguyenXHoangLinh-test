@@ -17,9 +17,11 @@ html {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
+  // scroll-behavior: smooth;
   color: var(--bs-body-color);
   opacity: 0;
   visibility: hidden;
