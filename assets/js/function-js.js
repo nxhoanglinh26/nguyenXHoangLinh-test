@@ -1059,6 +1059,28 @@ const readProgress = () => {
   });
 };
 
+// Trang projects: pin listing, footer trượt lên đè
+const projectsFooterCover = () => {
+  const listing = document.querySelector(".project-listing");
+  const footer = document.querySelector(".footer");
+  if (!listing || !footer || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  ScrollTrigger.create({
+    trigger: listing,
+    start: "bottom bottom",   // đáy listing chạm đáy màn hình thì bắt đầu pin
+    endTrigger: footer,
+    end: "top top",           // footer phủ kín màn hình thì thả pin
+    pin: true,
+    pinSpacing: false,        // giữ flow để footer trồi lên đè
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+  });
+
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+};
+
 
 // Smooth scroll cho các link anchor bằng Lenis, mỗi đích có vị trí tùy chỉnh
 const anchorScroll = () => {
@@ -1420,6 +1442,7 @@ document.addEventListener("DOMContentLoaded", () => {
   freatureJS();
   achiveJS();
   anchorScroll();
+  projectsFooterCover()
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");

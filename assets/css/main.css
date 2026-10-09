@@ -14508,6 +14508,9 @@ html.has-page-preloader body.page-ready .site-preloader {
   color: #fff;
   background: #0a0603;
 }
+.page-projects main {
+  padding-bottom: 100svh;
+}
 .page-projects .page-wrapper {
   overflow: hidden;
   background: #0a0603;
