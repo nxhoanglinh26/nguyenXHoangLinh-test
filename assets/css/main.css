@@ -5795,7 +5795,6 @@ progress {
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
 }
 @media (min-width: 375px) and (max-width: 767px) {
   html {
