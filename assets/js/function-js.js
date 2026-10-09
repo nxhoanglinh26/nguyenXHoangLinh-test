@@ -1059,22 +1059,22 @@ const readProgress = () => {
   });
 };
 
-// Trang projects: pin listing, footer trượt lên đè
+
 const projectsFooterCover = () => {
   const listing = document.querySelector(".project-listing");
   const footer = document.querySelector(".footer");
-  if (!listing || !footer || !window.ScrollTrigger) return;
 
-  gsap.registerPlugin(ScrollTrigger);
+  if (!listing || !footer) return;
 
+ 
   ScrollTrigger.create({
     trigger: listing,
-    start: "bottom bottom",   // đáy listing chạm đáy màn hình thì bắt đầu pin
+    start: "bottom bottom",
     endTrigger: footer,
-    end: "top top",           // footer phủ kín màn hình thì thả pin
+    end: "top top", 
     pin: true,
-    pinSpacing: false,        // giữ flow để footer trồi lên đè
-    anticipatePin: 1,
+    pinSpacing: false, 
+    anticipatePin: 1, 
     invalidateOnRefresh: true,
   });
 
