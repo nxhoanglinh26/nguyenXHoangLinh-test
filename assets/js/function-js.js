@@ -1443,6 +1443,7 @@ document.addEventListener("DOMContentLoaded", () => {
   achiveJS();
   anchorScroll();
   projectsFooterCover()
+  projectMarcellusJS();
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");
@@ -1450,3 +1451,111 @@ document.addEventListener("DOMContentLoaded", () => {
   //   document.documentElement.classList.add("fonts-loaded");
   // });
 });
+
+// ── Project Marcellus: scroll-reveal animations ──────────────
+const projectMarcellusJS = () => {
+  const wrapper = document.querySelector(".page-project-marcellus");
+  if (!wrapper) return; // Guard: only runs on project-marcellus page
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Reveal elements with [data-pmd-reveal] — fade + slide up on enter
+  const revealEls = wrapper.querySelectorAll("[data-pmd-reveal]");
+  revealEls.forEach((el) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 32 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      }
+    );
+  });
+
+  // Hero title entrance
+  const heroTitle = wrapper.querySelector(".pmd-hero__title");
+  const heroLabel = wrapper.querySelector(".pmd-hero__label");
+  const heroBack  = wrapper.querySelector(".pmd-hero__back");
+
+  if (heroTitle) {
+    gsap.fromTo(
+      [heroLabel, heroTitle, heroBack].filter(Boolean),
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.1, delay: 0.3 }
+    );
+  }
+
+  // Parallax on full-width images
+  const parallaxImgs = wrapper.querySelectorAll(".pmd-fullimg img, .pmd-challenge__img img");
+  parallaxImgs.forEach((img) => {
+    gsap.fromTo(
+      img,
+      { yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: img.closest("section, .pmd-challenge__img"),
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      }
+    );
+  });
+
+  // Stagger-in for editorial grid items
+  const editorialItems = wrapper.querySelectorAll(".pmd-editorial__item");
+  if (editorialItems.length) {
+    gsap.fromTo(
+      editorialItems,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: wrapper.querySelector(".pmd-editorial"),
+          start: "top 80%",
+          once: true,
+        },
+      }
+    );
+  }
+
+  // Stagger-in for responsiveness grid columns
+  const responsiveCols = wrapper.querySelectorAll(".pmd-responsive__col");
+  if (responsiveCols.length) {
+    gsap.fromTo(
+      responsiveCols,
+      { opacity: 0, y: 32 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: wrapper.querySelector(".pmd-responsive__grid"),
+          start: "top 85%",
+          once: true,
+        },
+      }
+    );
+  }
+
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+};

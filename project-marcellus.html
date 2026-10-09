@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("has-page-preloader");
+      window.__pagePreloaderFallback = window.setTimeout(() => {
+        if (document.body?.classList.contains("page-ready")) return;
+        const preloader = document.querySelector("[data-site-preloader]");
+        const imageReveal = preloader?.querySelector("[data-preloader-image]");
+        const brand = preloader?.querySelector("[data-preloader-brand]");
+        const percent = preloader?.querySelector("[data-preloader-percent]");
+        if (imageReveal) imageReveal.style.clipPath = "inset(0% 0% 0% 0%)";
+        if (brand) brand.style.opacity = "0";
+        if (percent) {
+          percent.textContent = "100%";
+          percent.setAttribute("aria-valuenow", "100");
+        }
+        document.querySelectorAll(".header, .pmd-hero__title").forEach((el) => {
+          el.style.removeProperty("opacity");
+          el.style.removeProperty("visibility");
+          el.style.removeProperty("transform");
+        });
+        if (preloader) {
+          preloader.dataset.complete = "true";
+          window.setTimeout(() => preloader.remove(), 500);
+        }
+        document.body?.classList.add("page-ready");
+      }, 20000);
+    </script>
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Marcellus — Modular luxury e-commerce ecosystem for Shopify. UI/UX Design by Ng X Hoang Linh." />
+    <link rel="shortcut icon" href="assets/img/svg/logoPansy.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Red+Rose:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="assets/img/mobile/Slide 16_9 - 5.png" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/img/Slide 16_9 - 4.jpg" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <title>Marcellus — Modular Luxury E-Commerce Ecosystem | Ng X Hoang Linh</title>
+  </head>
+  <body data-page="project-detail">
+    <!-- Preloader -->
+    <div class="site-preloader" data-site-preloader role="status" aria-live="polite">
+      <div class="site-preloader__image" data-preloader-image aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/img/Slide 16_9 - 4.jpg" />
+          <img src="assets/img/mobile/Slide 16_9 - 5.png" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <img class="site-preloader__brand" data-preloader-brand src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg" alt="" aria-hidden="true" />
+      <p class="site-preloader__percent" data-preloader-percent role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</p>
+    </div>
+
+    <div class="page-wrapper page-project-marcellus">
+
+      <!-- ===== HEADER ===== -->
+      <header class="header">
+        <div class="header__fixHeight"></div>
+        <div class="container-fluid px-3 px-md-5">
+          <div class="header__wrap">
+            <a href="index.html" class="header__logo-link" aria-label="Ng X Hoang Linh - Homepage">
+              <h1 class="header__logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 158 20" fill="none">
+                  <path d="M0 15.748V15.7185C0.115587 15.7185 1.03065 15.5217 1.39667 13.7795L3.77583 2.3622C4.13222 0.620078 3.33275 0.423228 3.27496 0.423228V0.3937H5.57706L12.0114 12.3524L14.0919 2.3622C14.458 0.620078 13.5622 0.423228 13.4947 0.423228V0.3937H15.845V0.423228C15.7198 0.423228 14.8047 0.620078 14.4387 2.3622L11.6165 15.8661L4.17075 2.1063L1.74343 13.7795C1.37741 15.5217 2.28284 15.7185 2.34063 15.7185V15.748H0Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M17.7794 20C15.9782 20 15.0439 19.5276 14.3407 19.5276L14.9957 16.2795H15.0342C14.9668 17.313 15.1306 18.2283 15.5159 18.7598C15.9975 19.3996 17.0185 19.626 17.8276 19.626C18.8582 19.626 19.7059 19.2323 20.332 18.5925C21.2278 17.6673 21.7094 16.2402 21.9887 14.9016L22.5955 11.9685C21.5745 14.2618 20.1104 15.9449 18.1454 15.9449C16.2094 15.9449 14.8801 14.5965 14.8801 12.2638C14.8801 8.48425 17.7024 4.19291 21.1796 4.19291C22.8267 4.19291 23.5877 5.27559 23.761 6.38779L24.1656 4.40945H26.2365L24.0307 15.0295C23.7418 16.437 23.212 17.5 22.4799 18.2677C21.3915 19.4685 19.8407 20 17.7794 20ZM18.7908 15.3937C21.1507 15.3937 23.4432 10.2854 23.4432 6.90945C23.4432 5.60039 22.7593 4.72441 21.5938 4.72441C18.6945 4.72441 16.9318 9.58661 16.9414 12.4803C16.9414 14.2126 17.5771 15.3937 18.7908 15.3937Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M37.9958 15.748V15.7185C38.0054 15.7185 38.6026 15.4823 38.0343 13.9075L36.2138 8.86811L31.4363 14.2815C30.5212 15.315 31.311 15.7283 31.3207 15.7283V15.748H28.6525V15.7185C28.8933 15.7185 30.2804 15.1181 31.6096 13.6122L36.0886 8.52362L33.9599 2.61811C33.276 0.718503 32.3417 0.423228 32.1876 0.423228V0.3937H36.2331V0.423228C36.2138 0.423228 35.6166 0.659448 36.1849 2.23425L37.8128 6.73228L41.9739 1.86024C42.8697 0.816929 42.0991 0.413385 42.0895 0.413385V0.3937H44.7672V0.423228C44.5264 0.423228 43.1201 1.00394 41.8198 2.52953L37.9284 7.07677L40.2594 13.5236C40.9433 15.4232 41.8872 15.7185 42.0317 15.7185V15.748H37.9958Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M51.7529 2.3622C52.1189 0.620078 51.3194 0.423228 51.2616 0.423228V0.3937H55.1338V0.423228C55.0278 0.423228 54.1994 0.620078 53.8431 2.3622L52.7257 7.70669H60.4026L61.5199 2.3622C61.8763 0.620078 61.0768 0.423228 61.0191 0.423228V0.3937H64.9008V0.423228C64.7853 0.423228 63.9665 0.620078 63.6005 2.3622L61.2213 13.7795C60.8649 15.5217 61.6644 15.7185 61.7126 15.7185V15.748H57.8404V15.7185C57.956 15.7185 58.7747 15.5217 59.1408 13.7795L60.3352 8.04134H52.6583L51.4639 13.7795C51.0979 15.5217 51.907 15.7185 51.9551 15.7185V15.748H48.083V15.7185C48.1889 15.7185 49.0173 15.5217 49.3737 13.7795L51.7529 2.3622Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M68.8898 15.9646C65.8749 15.9646 64.3434 13.9764 64.3434 11.4862C64.3434 7.64764 66.9152 4.2126 70.7392 4.2126C73.7541 4.2126 75.2759 6.1811 75.2759 8.6811C75.2759 12.5394 72.7138 15.9646 68.8898 15.9646ZM68.8705 15.6102C71.9528 15.6102 73.2243 10.8071 73.2243 8.17913C73.2243 5.82677 72.2129 4.55709 70.7584 4.55709C67.6761 4.55709 66.4143 9.41929 66.4143 11.9882C66.4143 14.3996 67.4064 15.6102 68.8705 15.6102Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M80.0588 15.9449C78.1227 15.9449 76.7935 14.5965 76.7935 12.2638C76.7935 8.48425 79.6157 4.19291 83.0929 4.19291C84.7401 4.19291 85.501 5.27559 85.6744 6.38779L86.0789 4.40945H88.1499L86.1271 14.1142C86.0019 14.6949 86.0789 15 86.445 15C87.0229 15 87.5334 14.3898 87.6683 14.124H87.6972C87.4467 14.7539 86.4835 15.9055 85.2217 15.9055C84.2873 15.9055 83.8057 15.2953 84.0465 14.1535L84.5089 11.9685C83.4879 14.2618 82.0238 15.9449 80.0588 15.9449ZM80.7042 15.3937C83.064 15.3937 85.3565 10.2854 85.3565 6.90945C85.3565 5.60039 84.6726 4.72441 83.5071 4.72441C80.6078 4.72441 78.8451 9.58661 78.8548 12.4803C78.8548 14.2126 79.4905 15.3937 80.7042 15.3937Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M91.142 6.26968C91.4791 4.61614 90.6893 4.42913 90.6411 4.42913V4.40945H93.5982L93.0877 6.81102C93.8294 5.52165 95.3417 4.2126 97.4993 4.2126C98.7707 4.2126 99.7436 4.61614 100.196 5.44291C100.524 6.00394 100.61 6.79134 100.418 7.72638L99.0597 14.2323C98.9634 14.6949 99.0212 15 99.3968 15C99.9748 15 100.485 14.3898 100.61 14.124H100.639C100.399 14.7539 99.4257 15.9055 98.1639 15.9055C97.1333 15.9055 96.7769 15.2559 96.9984 14.2126L98.2602 8.15945C98.4143 7.41142 98.4625 6.7126 98.3277 6.16142C98.1157 5.37402 97.5667 4.92126 96.6324 4.92126C94.9853 4.92126 93.3093 6.41732 92.8084 8.18898L91.6236 13.8878C91.2769 15.5315 92.0667 15.7185 92.1149 15.7185V15.748H88.3198V15.7185C88.4257 15.7185 89.2059 15.5315 89.5527 13.8878L91.142 6.26968Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M120.834 2.3622C121.2 0.620078 120.4 0.423228 120.343 0.423228V0.3937H124.215V0.423228C124.109 0.423228 123.281 0.620078 122.924 2.3622L120.217 15.4035H123.839C126.527 15.4035 127.461 12.7756 127.538 12.4606L127.576 12.4705L126.816 15.748H117.164V15.7185C117.27 15.7185 118.098 15.5217 118.455 13.7795L120.834 2.3622Z" fill="white" fill-opacity="0.9"/>
+                  <path d="M155.525 15.9055C154.494 15.9055 154.137 15.2559 154.359 14.2126L155.611 8.15945C155.775 7.41142 155.823 6.7126 155.688 6.16142C155.476 5.37402 154.937 4.92126 154.003 4.92126C152.356 4.92126 150.67 6.41732 150.169 8.18898L148.975 13.8878C148.637 15.5315 149.427 15.7185 149.475 15.7185V15.748H145.68V15.7185C145.786 15.7185 146.567 15.5315 146.904 13.8878L149.418 1.86024C149.764 0.216535 148.975 0.0295266 148.917 0.0295266V0H151.874L150.448 6.81102C151.19 5.52165 152.702 4.2126 154.87 4.2126C156.141 4.2126 157.104 4.61614 157.557 5.44291C157.884 6.00394 157.971 6.79134 157.778 7.72638L156.42 14.2323C156.324 14.6949 156.382 15 156.757 15C157.335 15 157.846 14.3898 157.971 14.124H158C157.759 14.7539 156.786 15.9055 155.525 15.9055Z" fill="white" fill-opacity="0.9"/>
+                </svg>
+              </h1>
+            </a>
+            <nav class="header__menu" aria-label="Main navigation">
+              <div class="header__menu-list d-none d-md-block">
+                <ul class="menu-list">
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="projects.html" class="is-active">Projects</a></li>
+                  <li><a href="index.html#about">About</a></li>
+                  <li><a href="#contact-ft">Contact</a></li>
+                </ul>
+              </div>
+              <div class="header__menu-btn d-md-none">
+                <div class="button-icon">
+                  <div class="button-icon__btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M3 7H21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M3 12H21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M3 17H21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <!-- End/Header -->
+
+      <main>
+
+        <!-- SECTION 1: HERO -->
+        <section class="pmd-hero" data-dark>
+          <picture class="pmd-hero__media" aria-hidden="true">
+            <source media="(min-width: 768px)" srcset="assets/img/Slide 16_9 - 4.jpg" />
+            <img src="assets/img/mobile/Slide 16_9 - 5.png" alt="" fetchpriority="high" decoding="async" />
+          </picture>
+          <div class="pmd-hero__shade" aria-hidden="true"></div>
+          <div class="pmd-hero__content">
+            <h1 class="pmd-hero__title" data-pmd-reveal>MARCELLUS</h1>
+          </div>
+        </section>
+
+        <!-- SECTION 2: PROJECT OVERVIEW -->
+        <section class="pmd-overview" data-light>
+          <div class="container">
+            <div class="pmd-overview__inner" data-pmd-reveal>
+              <div class="pmd-diamond-badge" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M4 0L8 4L4 8L0 4L4 0Z" fill="#d48e12"/></svg>
+                <span>PROJECT OVERVIEW</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M4 0L8 4L4 8L0 4L4 0Z" fill="#d48e12"/></svg>
+              </div>
+              <p class="pmd-overview__text">Architected as a modular luxury e-commerce ecosystem for Shopify, this project explores how digital storefronts can translate physical prestige and heritage into fluid, high-converting customer journeys. The interface system spans three distinct high-end verticals—a bespoke tailoring atelier, an artisanal caviar boutique, and a flagship cognac house serving as the primary design benchmark. Leading the initiative end-to-end from conceptual strategy, user journey mapping, and information architecture through to high-fidelity interface design.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: HERO BANNER MOCKUP -->
+        <section class="pmd-banner" data-light>
+          <div class="container-fluid px-2 px-md-4">
+            <div class="pmd-banner__frame" data-pmd-reveal>
+              <picture>
+                <source media="(min-width: 768px)" srcset="assets/img/Frame 7983.jpg" />
+                <img src="assets/img/Image ratio.jpg" alt="Marcellus E-Commerce Presentation Mockup" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: COMMON THEMES / CHALLENGE -->
+        <section class="pmd-challenge" data-light>
+          <div class="container-fluid px-3 px-md-5 position-relative">
+            <div class="pmd-challenge__inner">
+              <!-- Top Left Image -->
+              <div class="pmd-challenge__art pmd-challenge__art--top-left" aria-hidden="true" data-pmd-reveal>
+                <img src="assets/img/Image ratio-1.jpg" alt="" loading="lazy" decoding="async" />
+              </div>
+
+              <!-- Middle Right Image -->
+              <div class="pmd-challenge__art pmd-challenge__art--mid-right" aria-hidden="true" data-pmd-reveal>
+                <img src="assets/img/Image ratio-2.jpg" alt="" loading="lazy" decoding="async" />
+              </div>
+
+              <!-- Bottom Left Image -->
+              <div class="pmd-challenge__art pmd-challenge__art--bot-left" aria-hidden="true" data-pmd-reveal>
+                <img src="assets/img/Image ratio-3.jpg" alt="" loading="lazy" decoding="async" />
+              </div>
+
+              <!-- Center Typography & Copy -->
+              <div class="pmd-challenge__content" data-pmd-reveal>
+                <h2 class="pmd-challenge__title">
+                  <span>Common Themes</span>
+                  <span>significantly Decrease</span>
+                  <span>brand equity.</span>
+                </h2>
+                <p class="pmd-challenge__desc">When high-ticket goods are forced into rigid off-the-shelf templates, brand equity deteriorates. The challenge was to architect a modular Shopify storefront that balances conversion performance with the deliberate visual pacing, refined hierarchy, and sensory prestige of an elite physical boutique.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: EXPERIENCE SOLUTIONS -->
+        <section class="pmd-experience" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <h2 class="pmd-gold-heading text-center" data-pmd-reveal>IMMERSE IN EXCEPTIONAL EXPERIENCE SOLUTIONS.</h2>
+
+            <div class="pmd-experience__stage">
+              <!-- Left Column: Annotations & Phone -->
+              <div class="pmd-experience__side pmd-experience__side--left">
+                <div class="pmd-callout pmd-callout--left-top" data-pmd-reveal>
+                  <div class="pmd-callout__line" aria-hidden="true"></div>
+                  <p class="pmd-callout__text">FLUID RESPONSIVENESS, Seamless purchasing.</p>
+                  <div class="pmd-callout__phone">
+                    <img src="assets/img/mobile/Frame 7992.png" alt="Mobile navigation and purchasing screen" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="pmd-callout pmd-callout--left-bot mt-5" data-pmd-reveal>
+                  <div class="pmd-callout__line" aria-hidden="true"></div>
+                  <p class="pmd-callout__text">Content created entirely by AI for use by customer.</p>
+                </div>
+              </div>
+
+              <!-- Center Column: MacBook Extended Storefront -->
+              <div class="pmd-experience__center" data-pmd-reveal>
+                <div class="pmd-experience__macbook-body">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="assets/img/Frame 7984.jpg" />
+                    <img src="assets/img/Frame 7984.jpg" alt="Extended Marcellus storefront experience" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+              </div>
+
+              <!-- Right Column: Annotations, Mini Card & Phone -->
+              <div class="pmd-experience__side pmd-experience__side--right">
+                <div class="pmd-callout pmd-callout--right-top" data-pmd-reveal>
+                  <div class="pmd-callout__line" aria-hidden="true"></div>
+                  <p class="pmd-callout__text text-lg-end">multiple options for product cards</p>
+                  <!-- Floating Mini Product Card -->
+                  <div class="pmd-mini-card" aria-hidden="true">
+                    <div class="pmd-mini-card__thumb">
+                      <img src="assets/img/featured-4.png" alt="" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="pmd-mini-card__info">
+                      <p class="pmd-mini-card__title">VANTEL L’ORÉ VSOP</p>
+                      <p class="pmd-mini-card__variant">Size: 50ml</p>
+                      <div class="pmd-mini-card__price">
+                        <span class="pmd-mini-card__curr">$117.00</span>
+                        <span class="pmd-mini-card__old">$130.00</span>
+                      </div>
+                    </div>
+                    <button type="button" class="pmd-mini-card__btn" aria-label="Add to cart">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03071f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pmd-callout pmd-callout--right-bot mt-5" data-pmd-reveal>
+                  <div class="pmd-callout__line" aria-hidden="true"></div>
+                  <p class="pmd-callout__text text-lg-end">Flexible layout across multiple devices</p>
+                  <div class="pmd-callout__phone ms-lg-auto">
+                    <img src="assets/img/mobile/Frame 7993.png" alt="Mobile product catalog screen" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: MODULAR STORYTELLING & BRAND ETHOS -->
+        <section class="pmd-storytelling" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <h2 class="pmd-gold-heading" data-pmd-reveal>
+              <span>MODULAR STORYTELLING,</span><br />
+              <span>UNIFIED BRAND ETHOS</span>
+            </h2>
+
+            <div class="pmd-storytelling__grid">
+              <!-- Left: Editorial Desktop Screen in Gold Border -->
+              <div class="pmd-storytelling__main" data-pmd-reveal>
+                <div class="pmd-gold-frame">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="assets/img/Frame 7987.jpg" />
+                    <img src="assets/img/about_des.png" alt="Modular brand storytelling editorial layout" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+              </div>
+
+              <!-- Right: Mobile Storytelling Device -->
+              <div class="pmd-storytelling__side" data-pmd-reveal>
+                <div class="pmd-callout pmd-callout--static mb-3">
+                  <div class="pmd-callout__line" aria-hidden="true"></div>
+                  <p class="pmd-callout__text text-lg-end">Vertical storytelling on small devices</p>
+                </div>
+                <div class="pmd-gold-frame pmd-gold-frame--mobile">
+                  <img src="assets/img/mobile/Frame 7994.png" alt="Vertical mobile storytelling screen" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Supporting Brand Narrative Banners -->
+            <div class="pmd-storytelling__sub" data-pmd-reveal>
+              <div class="pmd-narrative-banner">
+                <img src="assets/img/Frame 7985.jpg" alt="Bespoke craft narrative module" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FEATURED PRODUCTS, TAILORED PURCHASING -->
+        <section class="pmd-featured" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <h2 class="pmd-gold-heading text-center" data-pmd-reveal>FEATURED PRODUCTS, TAILOIRED PURCHASING .</h2>
+
+            <div class="pmd-featured__showcase" data-pmd-reveal>
+              <div class="pmd-featured__card pmd-featured__card--left" aria-hidden="true">
+                <img src="assets/img/featured-bg-3.png" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="pmd-featured__card pmd-featured__card--center">
+                <picture>
+                  <source media="(min-width: 768px)" srcset="assets/img/Frame 7988.jpg" />
+                  <img src="assets/img/featured_des.png" alt="Luxury featured product PDP showcase" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="pmd-featured__card pmd-featured__card--right" aria-hidden="true">
+                <img src="assets/img/featured-bg-5.png" alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: PRODUCT DETAILS PAGES -->
+        <section class="pmd-pdp" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <div class="pmd-pdp__header" data-pmd-reveal>
+              <h2 class="pmd-pdp__title">
+                <span class="pmd-pdp__word pmd-pdp__word--1">Product</span>
+                <span class="pmd-pdp__word pmd-pdp__word--2">Details</span>
+                <span class="pmd-pdp__word pmd-pdp__word--3">Pages</span>
+              </h2>
+            </div>
+
+            <div class="pmd-pdp__display position-relative" data-pmd-reveal>
+              <div class="pmd-gold-frame pmd-gold-frame--pdp">
+                <picture>
+                  <source media="(min-width: 768px)" srcset="assets/img/Frame 7986.jpg" />
+                  <img src="assets/img/about.png" alt="Product details interactive page design" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: COGNAC RECIPES & BESPOKE COCKTAIL NARRATIVES -->
+        <section class="pmd-recipes" data-dark>
+          <div class="pmd-recipes__marquee" aria-hidden="true">
+            <div class="pmd-recipes__track">
+              <span>Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ </span>
+              <span>Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ Cognac Recipes ◆ </span>
+            </div>
+          </div>
+
+          <div class="container-fluid px-3 px-md-5">
+            <div class="pmd-recipes__intro" data-pmd-reveal>
+              <p class="pmd-recipes__desc">Moving beyond standard catalog displays, inviting connoisseurs to experience the liquid through bespoke cocktail narratives</p>
+            </div>
+
+            <div class="pmd-recipes__grid" data-pmd-reveal>
+              <div class="pmd-recipes__item pmd-recipes__item--1">
+                <img src="assets/img/Image ratio-1.jpg" alt="Old fashioned cognac cocktail" loading="lazy" decoding="async" />
+              </div>
+              <div class="pmd-recipes__item pmd-recipes__item--2">
+                <img src="assets/img/Image ratio-2.jpg" alt="Artisanal cocktail craft" loading="lazy" decoding="async" />
+              </div>
+              <div class="pmd-recipes__item pmd-recipes__item--3">
+                <img src="assets/img/Image ratio-3.jpg" alt="Atmospheric bar setup" loading="lazy" decoding="async" />
+              </div>
+              <div class="pmd-recipes__item pmd-recipes__item--4">
+                <img src="assets/img/Image ratio.jpg" alt="Signature cocktail bottles and serve" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 10: CURATED PRESETS -->
+        <section class="pmd-presets" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <div class="pmd-presets__head" data-pmd-reveal>
+              <p class="pmd-presets__label">Two additional curated presets.</p>
+            </div>
+            <div class="pmd-gold-frame pmd-gold-frame--banner" data-pmd-reveal>
+              <picture>
+                <source media="(min-width: 768px)" srcset="assets/img/Frame 7989.jpg" />
+                <img src="assets/img/Frame 7989.jpg" alt="Curated Shopify theme presets" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 11: RESPONSIVENESS ACROSS SCREENS (4 Mobile Columns with exact Figma Stagger) -->
+        <section class="pmd-responsive" data-dark>
+          <div class="container-fluid px-3 px-md-5">
+            <h2 class="pmd-gold-heading text-center mb-5" data-pmd-reveal>With Flawless responsiveness across screens</h2>
+
+            <div class="pmd-responsive__screens" data-pmd-reveal>
+              <div class="pmd-responsive__col pmd-responsive__col--1">
+                <div class="pmd-gold-frame pmd-gold-frame--mobile-screen">
+                  <img src="assets/img/mobile/Frame 7991.png" alt="Bespoke tailoring mobile experience" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="pmd-responsive__col pmd-responsive__col--2">
+                <div class="pmd-gold-frame pmd-gold-frame--mobile-screen">
+                  <img src="assets/img/mobile/Frame 7993.png" alt="Artisanal cognac mobile storefront" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="pmd-responsive__col pmd-responsive__col--3">
+                <div class="pmd-gold-frame pmd-gold-frame--mobile-screen">
+                  <img src="assets/img/mobile/Frame 7995.png" alt="Caviar boutique mobile screen" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div class="pmd-responsive__col pmd-responsive__col--4">
+                <div class="pmd-gold-frame pmd-gold-frame--mobile-screen">
+                  <img src="assets/img/mobile/Frame 7997.png" alt="Cocktail recipes mobile screen" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 12: MARCELLUS WATERMARK CLOSING -->
+        <section class="pmd-watermark" data-dark>
+          <div class="pmd-watermark__ambient" aria-hidden="true"></div>
+          <div class="pmd-watermark__content" data-pmd-reveal>
+            <p class="pmd-watermark__title">MARCELLUS</p>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="footer" data-dark id="contact-ft">
+        <div class="video-bg">
+          <video class="footer__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/img/footer/GettyImages-1172612333-enhanced.webm" type="video/webm" />
+          </video>
+          <div class="video-over"></div>
+        </div>
+        <div class="footer__top">
+          <p class="footer__statement">Let's Craft Intuitive Extraordinary Digital Experiences Together.</p>
+          <div class="footer__groups">
+            <section class="footer__group" aria-labelledby="footer-contact-title">
+              <h2 class="footer__group-title" id="footer-contact-title">Contact Information</h2>
+              <div class="footer__links">
+                <a href="mailto:nxhoanglinh@gmail.com">nxhoanglinh@gmail.com</a>
+                <a href="tel:+84971039001">+84 97 1039 001</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Linkedin</a>
+              </div>
+            </section>
+            <nav class="footer__group" aria-labelledby="footer-navigation-title">
+              <h2 class="footer__group-title" id="footer-navigation-title">Website Navigation</h2>
+              <ul class="footer__links">
+                <li><a href="index.html">Homepage</a></li>
+                <li><a href="projects.html">Project</a></li>
+                <li><a href="index.html#about">About</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <img class="footer__logo" src="assets/img/svg/logoFt.svg" alt="" aria-hidden="true" />
+        <div class="footer__bottom">
+          <div class="line footer__divider" aria-hidden="true"></div>
+          <div class="footer__legal">
+            <div class="footer__copyright">
+              <span>Created by Ng X Hoang Linh</span>
+              <svg class="footer__diamond" xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true" focusable="false"><path d="M4 0L8 4L4 8L0 4L4 0Z" fill="white" fill-opacity="0.9"/></svg>
+              <span>All Rights Reserved</span>
+            </div>
+            <p class="footer__location">Based in Hanoi, Vietnam</p>
+          </div>
+        </div>
+      </footer>
+      <!-- End/Footer -->
+
+    </div>
+
+    <script src="assets/lib/lenis/lenis.min.js"></script>
+    <script src="assets/lib/greensock/GSAP.min.js"></script>
+    <script src="assets/lib/greensock/ScrollTrigger.min.js"></script>
+    <script src="assets/lib/headroom/headroom.js"></script>
+    <script src="assets/js/function-js.js"></script>
+  </body>
+</html>
