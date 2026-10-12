@@ -1153,8 +1153,8 @@ const initPagePreloader = () => {
   // Luôn dùng 4 giá trị để GSAP nội suy đúng
   const isDesktop = window.matchMedia("(min-width: 768px)").matches;
   const CLIP_FROM = isDesktop
-    ? "inset(26.1% 39.2% 26.1% 39.2%)"
-    : "inset(37.5% 28.4% 37.5% 28.4%)";
+    ? "inset(22% 39.2% 22% 39.2%)"
+    : "inset(30% 28.4% 30% 28.4%)";
   const CLIP_TO = "inset(0% 0% 0% 0%)";
 
   if (window.gsap) {
@@ -1281,7 +1281,7 @@ const initPagePreloader = () => {
     brandIn = gsap.fromTo(
       brand,
       { autoAlpha: 0, y: 50 },
-      { autoAlpha: 1, y: -80, duration: 0.65, delay: 0.22, ease: "power2.out" },
+      { autoAlpha: 1, y: -10, duration: 0.65, delay: 0.22, ease: "power2.out" },
     );
   }
 
@@ -1316,6 +1316,7 @@ const initPagePreloader = () => {
   );
 
   Promise.all(trackedTasks).then(() => {
+    // return
     const minimumDuration = 500;
     const remainingDuration = Math.max(
       0,
