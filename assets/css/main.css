@@ -15019,7 +15019,6 @@ html.has-page-preloader body.page-ready .site-preloader {
 }
 .page-project-marcellus .pmd-banner {
   background-color: #ffffff;
-  padding-bottom: 3.75rem;
 }
 @media (min-width: 992px) {
   .page-project-marcellus .pmd-banner {
@@ -15038,6 +15037,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   object-fit: cover;
 }
 .page-project-marcellus .pmd-challenge {
+  margin-top: -2px;
   background-color: #ffffff;
   color: #03071f;
   padding: 3.75rem 0 6.25rem;
@@ -15087,9 +15087,6 @@ html.has-page-preloader body.page-ready .site-preloader {
     width: 31.0625rem;
   }
   .page-project-marcellus .pmd-challenge__art--mid-right {
-    top: 45%;
-    right: 0;
-    transform: translateY(-50%);
     width: 29.25rem;
   }
   .page-project-marcellus .pmd-challenge__art--bot-left {
@@ -15459,14 +15456,16 @@ html.has-page-preloader body.page-ready .site-preloader {
 }
 .page-project-marcellus .pmd-media-placeholder {
   position: relative;
-  display: grid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   min-height: 7.5rem;
   place-items: center;
   overflow: hidden;
 }
-.page-project-marcellus .pmd-media-placeholder--video {
-  background: radial-gradient(ellipse at 50% 50%, rgba(212, 142, 18, 0.14), transparent 56%), linear-gradient(135deg, #090d18, #000314 65%, #1c1004);
+.page-project-marcellus .pmd-media-placeholder--video .themeVideo {
+  height: 100%;
 }
 .page-project-marcellus .pmd-media-placeholder--screen {
   min-height: 0;
@@ -15511,10 +15510,6 @@ html.has-page-preloader body.page-ready .site-preloader {
   min-height: 75.5rem;
   padding: 7.5rem 0;
 }
-.page-project-marcellus .pmd-challenge .container-fluid, .page-project-marcellus .pmd-challenge .container-sm, .page-project-marcellus .pmd-challenge .container-md, .page-project-marcellus .pmd-challenge .container-lg, .page-project-marcellus .pmd-challenge .container-xl, .page-project-marcellus .pmd-challenge .container-xxl {
-  padding-right: 1.25rem;
-  padding-left: 1.25rem;
-}
 .page-project-marcellus .pmd-challenge__inner {
   min-height: 51.625rem;
   justify-content: flex-start;
@@ -15534,11 +15529,8 @@ html.has-page-preloader body.page-ready .site-preloader {
   aspect-ratio: 497/311;
 }
 .page-project-marcellus .pmd-challenge__art--mid-right {
-  top: 50%;
-  right: 0;
   width: min(40%, 29.25rem);
   aspect-ratio: 468/585;
-  transform: translateY(-50%);
 }
 .page-project-marcellus .pmd-challenge__art--bot-left {
   bottom: 0;
@@ -15551,14 +15543,10 @@ html.has-page-preloader body.page-ready .site-preloader {
   letter-spacing: 0.06em;
 }
 .page-project-marcellus .pmd-challenge__content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
   width: 100%;
   max-width: 52rem;
   margin: 0;
   padding: 0 1.25rem;
-  transform: translate(-50%, -50%);
 }
 .page-project-marcellus .pmd-challenge__title {
   margin-bottom: 2rem;
@@ -15962,7 +15950,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
   .page-project-marcellus .pmd-challenge {
     min-height: 0;
-    padding: 5rem 1.25rem;
+    padding: 5rem 0;
   }
   .page-project-marcellus .pmd-challenge .container-fluid, .page-project-marcellus .pmd-challenge .container-sm, .page-project-marcellus .pmd-challenge .container-md, .page-project-marcellus .pmd-challenge .container-lg, .page-project-marcellus .pmd-challenge .container-xl, .page-project-marcellus .pmd-challenge .container-xxl {
     padding: 0;
@@ -15971,11 +15959,11 @@ html.has-page-preloader body.page-ready .site-preloader {
     min-height: 51.625rem;
   }
   .page-project-marcellus .pmd-challenge__art--top-left {
+    align-self: flex-start;
     width: 68.4%;
     aspect-ratio: 229/150;
   }
   .page-project-marcellus .pmd-challenge__art--mid-right {
-    top: calc(50% + 17.6875rem);
     width: 61.8%;
     aspect-ratio: 207/300;
   }
@@ -15985,27 +15973,21 @@ html.has-page-preloader body.page-ready .site-preloader {
     aspect-ratio: 116/240;
   }
   .page-project-marcellus .pmd-challenge__content {
-    top: 11.6875rem;
     width: 100%;
     padding: 0;
-    transform: translateX(-50%);
   }
   .page-project-marcellus .pmd-challenge__title {
     margin-bottom: 0;
-    font-size: clamp(1.5rem, 6.5vw, 1.75rem);
-    line-height: 2.375rem;
+    font-size: 2.25rem;
+    line-height: 1.05556;
     letter-spacing: -0.03em;
   }
   .page-project-marcellus .pmd-challenge__desc {
-    position: absolute;
-    top: 29.5rem;
-    left: 50%;
     width: 100%;
     max-width: 20.9375rem;
     margin: 0;
     font-size: 0.75rem;
     line-height: 1.5rem;
-    transform: translateX(-50%);
   }
   .page-project-marcellus .pmd-experience {
     min-height: 166.375rem;

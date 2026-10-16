@@ -327,7 +327,7 @@
   // ==========================================
   .pmd-banner {
     background-color: #ffffff;
-    padding-bottom: rem(60px);
+    // padding-bottom: rem(60px);
 
     @include media-breakpoint-up(lg) {
       padding-bottom: rem(120px);
@@ -361,6 +361,7 @@
   // SECTION 4: COMMON THEMES / CHALLENGE (White BG)
   // ==========================================
   .pmd-challenge {
+    margin-top: -2px;
     background-color: #ffffff;
     color: #03071f;
     padding: rem(60px) 0 rem(100px);
@@ -401,6 +402,10 @@
       // Mobile: stacked
       margin-bottom: rem(24px);
 
+      &--top-left{
+
+      }
+
       @include media-breakpoint-up(lg) {
         position: absolute;
         margin-bottom: 0;
@@ -412,9 +417,9 @@
         }
 
         &--mid-right {
-          top: 45%;
-          right: 0;
-          transform: translateY(-50%);
+          // top: 45%;
+          // right: 0;
+          // transform: translateY(-50%);
           width: rem(468px);
         }
 
@@ -848,65 +853,21 @@
 
   .pmd-media-placeholder {
     position: relative;
-    display: grid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     min-height: rem(120px);
     place-items: center;
     overflow: hidden;
-    // border: 1px dashed rgba(217, 168, 82, 0.72);
-    // background:
-    //   linear-gradient(135deg, rgba(0, 29, 153, 0.22), transparent 58%),
-    //   repeating-linear-gradient(
-    //     135deg,
-    //     rgba(255, 255, 255, 0.025) 0,
-    //     rgba(255, 255, 255, 0.025) 1px,
-    //     transparent 1px,
-    //     transparent 16px
-    //   ),
-    //   #101522;
-    // color: rgba(255, 255, 255, 0.72);
-    // font-family: "Montserrat", sans-serif;
-    // font-size: rem(11px);
-    // font-weight: 500;
-    // letter-spacing: 0.14em;
-    // line-height: 1.5;
-    // text-align: center;
-    // text-transform: uppercase;
 
-    // &::before,
-    // &::after {
-    //   position: absolute;
-    //   width: rem(18px);
-    //   height: rem(18px);
-    //   border-color: rgba(242, 190, 97, 0.65);
-    //   border-style: solid;
-    //   content: "";
-    //   pointer-events: none;
-    // }
-
-    // &::before {
-    //   top: rem(10px);
-    //   left: rem(10px);
-    //   border-width: 1px 0 0 1px;
-    // }
-
-    // &::after {
-    //   right: rem(10px);
-    //   bottom: rem(10px);
-    //   border-width: 0 1px 1px 0;
-    // }
-
-    // span {
-    //   position: relative;
-    //   z-index: 1;
-    //   padding: rem(8px) rem(12px);
-    // }
   }
 
   .pmd-media-placeholder--video {
-    background:
-      radial-gradient(ellipse at 50% 50%, rgba(212, 142, 18, 0.14), transparent 56%),
-      linear-gradient(135deg, #090d18, #000314 65%, #1c1004);
+    .themeVideo{
+      // width: 100%;
+      height: 100%;
+    }
   }
 
   .pmd-media-placeholder--screen {
@@ -965,11 +926,6 @@
     min-height: rem(1208px);
     padding: rem(120px) 0;
 
-    .container-fluid {
-      padding-right: rem(20px);
-      padding-left: rem(20px);
-    }
-
     &__inner {
       min-height: rem(826px);
       justify-content: flex-start;
@@ -992,11 +948,11 @@
       }
 
       &--mid-right {
-        top: 50%;
-        right: 0;
+        // top: 50%;
+        // right: 0;
         width: min(40%, rem(468px));
         aspect-ratio: 468 / 585;
-        transform: translateY(-50%);
+        // transform: translateY(-50%);
       }
 
       &--bot-left {
@@ -1013,14 +969,14 @@
     }
 
     &__content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
+      // position: absolute;
+      // top: 50%;
+      // left: 50%;
       width: 100%;
       max-width: rem(832px);
       margin: 0;
       padding: 0 rem(20px);
-      transform: translate(-50%, -50%);
+      // transform: translate(-50%, -50%);
     }
 
     &__title {
@@ -1520,7 +1476,7 @@
 
     .pmd-challenge {
       min-height: 0;
-      padding: rem(80px) rem(20px);
+      padding: rem(80px) 0;
 
       .container-fluid {
         padding: 0;
@@ -1532,12 +1488,13 @@
 
       &__art {
         &--top-left {
+          align-self: flex-start;
           width: 68.4%;
           aspect-ratio: 229 / 150;
         }
 
         &--mid-right {
-          top: calc(50% + #{rem(283px)});
+          // top: calc(50% + #{rem(283px)});
           width: 61.8%;
           aspect-ratio: 207 / 300;
         }
@@ -1550,29 +1507,29 @@
       }
 
       &__content {
-        top: rem(187px);
+        // top: rem(187px);
         width: 100%;
         padding: 0;
-        transform: translateX(-50%);
+        // transform: translateX(-50%);
       }
 
       &__title {
         margin-bottom: 0;
-        font-size: clamp(rem(24px), 6.5vw, rem(28px));
-        line-height: rem(38px);
+        font-size: rem(36px);
+        line-height: 1.05556;
         letter-spacing: -0.03em;
       }
 
       &__desc {
-        position: absolute;
-        top: rem(472px);
-        left: 50%;
+        // position: absolute;
+        // top: rem(472px);
+        // left: 50%;
         width: 100%;
         max-width: rem(335px);
         margin: 0;
         font-size: rem(12px);
         line-height: rem(24px);
-        transform: translateX(-50%);
+        // transform: translateX(-50%);
       }
     }
 

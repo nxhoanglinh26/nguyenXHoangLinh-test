@@ -336,16 +336,17 @@
               >
                 <video
                   class="themeVideo"
-                  data-hero-video
-                  data-src-desktop="assets/img/marcellus/hero-vid-des.mp4"
-                  data-src-mobile="assets/img/marcellus/hero-vid-mb.mp4"
-                  data-poster-desktop="assets/img/marcellus/hero-vid-frame-1-des.png"
-                  data-poster-mobile="assets/img/marcellus/hero-vid-frame-1-mb.png"
+                  autoplay
                   muted
                   loop
                   playsinline
                   preload="auto"
-                ></video>
+                >
+                  <source
+                    src="assets/img/marcellus/theme-vid.webm"
+                    type="video/webm"
+                  />
+                </video>
               </div>
             </div>
           </div>
@@ -353,7 +354,7 @@
 
         <!-- SECTION 4: COMMON THEMES / CHALLENGE -->
         <section class="pmd-challenge" data-light>
-          <div class="container-fluid position-relative">
+          <div class="container position-relative">
             <div class="pmd-challenge__inner">
               <!-- Top Left Image -->
               <div
@@ -361,39 +362,24 @@
                 aria-hidden="true"
                 data-pmd-reveal
               >
-                <div class="pmd-media-placeholder">
-                  <span>IMAGE PLACEHOLDER</span>
-                </div>
-              </div>
-
-              <!-- Middle Right Image -->
-              <div
-                class="pmd-challenge__art pmd-challenge__art--mid-right"
-                aria-hidden="true"
-                data-pmd-reveal
-              >
-                <div class="pmd-media-placeholder">
-                  <span>IMAGE PLACEHOLDER</span>
-                </div>
-              </div>
-
-              <!-- Bottom Left Image -->
-              <div
-                class="pmd-challenge__art pmd-challenge__art--bot-left"
-                aria-hidden="true"
-                data-pmd-reveal
-              >
-                <div class="pmd-media-placeholder">
-                  <span>IMAGE PLACEHOLDER</span>
+                <div class="img-wrap lazyloading model">
+                  <img
+                    src="assets/img/marcellus/theme-0-des.jpg"
+                    alt=""
+                    class="d-md-none"
+                  />
+                  <img
+                    src="assets/img/marcellus/theme-0-mb.jpg"
+                    alt=""
+                    class="d-none d-md-block"
+                  />
                 </div>
               </div>
 
               <!-- Center Typography & Copy -->
               <div class="pmd-challenge__content" data-pmd-reveal>
                 <h2 class="pmd-challenge__title">
-                  <span>Common Themes</span>
-                  <span>significantly Decrease</span>
-                  <span>brand equity.</span>
+                  Common Themes significantly Decrease brand equity.
                 </h2>
                 <p class="pmd-challenge__desc">
                   When high-ticket goods are forced into rigid off-the-shelf
@@ -403,6 +389,46 @@
                   refined hierarchy, and sensory prestige of an elite physical
                   boutique.
                 </p>
+              </div>
+
+              <!-- Middle Right Image -->
+              <div
+                class="pmd-challenge__art pmd-challenge__art--mid-right"
+                aria-hidden="true"
+                data-pmd-reveal
+              >
+                <div class="img-wrap lazyloading model">
+                  <img
+                    src="assets/img/marcellus/theme-0-des.jpg"
+                    alt=""
+                    class="d-md-none"
+                  />
+                  <img
+                    src="assets/img/marcellus/theme-0-mb.jpg"
+                    alt=""
+                    class="d-none d-md-block"
+                  />
+                </div>
+              </div>
+
+              <!-- Bottom Left Image -->
+              <div
+                class="pmd-challenge__art pmd-challenge__art--bot-left"
+                aria-hidden="true"
+                data-pmd-reveal
+              >
+                <div class="img-wrap lazyloading model">
+                  <img
+                    src="assets/img/marcellus/theme-0-des.jpg"
+                    alt=""
+                    class="d-md-none"
+                  />
+                  <img
+                    src="assets/img/marcellus/theme-0-mb.jpg"
+                    alt=""
+                    class="d-none d-md-block"
+                  />
+                </div>
               </div>
             </div>
           </div>
