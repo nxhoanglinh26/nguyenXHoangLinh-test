@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252B35"/>
+      <stop offset="1" stop-color="#11151D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#background)"/>
+  <path d="M400 248 424 272 400 296 376 272 400 248Z" stroke="#D48E12" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M32 32h72M32 32v72M768 32h-72M768 32v72M32 568h72M32 568v-72M768 568h-72M768 568v-72" stroke="#D48E12" stroke-opacity=".35"/>
+  <text x="400" y="344" fill="#FFFFFF" fill-opacity=".7" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" text-anchor="middle">IMAGE PLACEHOLDER</text>
+</svg>
