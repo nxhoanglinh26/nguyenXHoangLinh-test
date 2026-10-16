@@ -853,54 +853,54 @@
     min-height: rem(120px);
     place-items: center;
     overflow: hidden;
-    border: 1px dashed rgba(217, 168, 82, 0.72);
-    background:
-      linear-gradient(135deg, rgba(0, 29, 153, 0.22), transparent 58%),
-      repeating-linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.025) 0,
-        rgba(255, 255, 255, 0.025) 1px,
-        transparent 1px,
-        transparent 16px
-      ),
-      #101522;
-    color: rgba(255, 255, 255, 0.72);
-    font-family: "Montserrat", sans-serif;
-    font-size: rem(11px);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    line-height: 1.5;
-    text-align: center;
-    text-transform: uppercase;
+    // border: 1px dashed rgba(217, 168, 82, 0.72);
+    // background:
+    //   linear-gradient(135deg, rgba(0, 29, 153, 0.22), transparent 58%),
+    //   repeating-linear-gradient(
+    //     135deg,
+    //     rgba(255, 255, 255, 0.025) 0,
+    //     rgba(255, 255, 255, 0.025) 1px,
+    //     transparent 1px,
+    //     transparent 16px
+    //   ),
+    //   #101522;
+    // color: rgba(255, 255, 255, 0.72);
+    // font-family: "Montserrat", sans-serif;
+    // font-size: rem(11px);
+    // font-weight: 500;
+    // letter-spacing: 0.14em;
+    // line-height: 1.5;
+    // text-align: center;
+    // text-transform: uppercase;
 
-    &::before,
-    &::after {
-      position: absolute;
-      width: rem(18px);
-      height: rem(18px);
-      border-color: rgba(242, 190, 97, 0.65);
-      border-style: solid;
-      content: "";
-      pointer-events: none;
-    }
+    // &::before,
+    // &::after {
+    //   position: absolute;
+    //   width: rem(18px);
+    //   height: rem(18px);
+    //   border-color: rgba(242, 190, 97, 0.65);
+    //   border-style: solid;
+    //   content: "";
+    //   pointer-events: none;
+    // }
 
-    &::before {
-      top: rem(10px);
-      left: rem(10px);
-      border-width: 1px 0 0 1px;
-    }
+    // &::before {
+    //   top: rem(10px);
+    //   left: rem(10px);
+    //   border-width: 1px 0 0 1px;
+    // }
 
-    &::after {
-      right: rem(10px);
-      bottom: rem(10px);
-      border-width: 0 1px 1px 0;
-    }
+    // &::after {
+    //   right: rem(10px);
+    //   bottom: rem(10px);
+    //   border-width: 0 1px 1px 0;
+    // }
 
-    span {
-      position: relative;
-      z-index: 1;
-      padding: rem(8px) rem(12px);
-    }
+    // span {
+    //   position: relative;
+    //   z-index: 1;
+    //   padding: rem(8px) rem(12px);
+    // }
   }
 
   .pmd-media-placeholder--video {
@@ -943,13 +943,9 @@
   }
 
   .pmd-banner {
-    padding: 0 rem(32px);
+  
 
-    .container {
-      width: 100%;
-      max-width: none;
-      padding: 0;
-    }
+ 
 
     &__frame {
       overflow: hidden;
@@ -1520,7 +1516,6 @@
     }
 
     .pmd-banner {
-      padding: 0 rem(20px);
     }
 
     .pmd-challenge {

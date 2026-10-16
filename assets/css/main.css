@@ -15464,40 +15464,6 @@ html.has-page-preloader body.page-ready .site-preloader {
   min-height: 7.5rem;
   place-items: center;
   overflow: hidden;
-  border: 1px dashed rgba(217, 168, 82, 0.72);
-  background: linear-gradient(135deg, rgba(0, 29, 153, 0.22), transparent 58%), repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 16px), #101522;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
-}
-.page-project-marcellus .pmd-media-placeholder::before, .page-project-marcellus .pmd-media-placeholder::after {
-  position: absolute;
-  width: 1.125rem;
-  height: 1.125rem;
-  border-color: rgba(242, 190, 97, 0.65);
-  border-style: solid;
-  content: "";
-  pointer-events: none;
-}
-.page-project-marcellus .pmd-media-placeholder::before {
-  top: 0.625rem;
-  left: 0.625rem;
-  border-width: 1px 0 0 1px;
-}
-.page-project-marcellus .pmd-media-placeholder::after {
-  right: 0.625rem;
-  bottom: 0.625rem;
-  border-width: 0 1px 1px 0;
-}
-.page-project-marcellus .pmd-media-placeholder span {
-  position: relative;
-  z-index: 1;
-  padding: 0.5rem 0.75rem;
 }
 .page-project-marcellus .pmd-media-placeholder--video {
   background: radial-gradient(ellipse at 50% 50%, rgba(212, 142, 18, 0.14), transparent 56%), linear-gradient(135deg, #090d18, #000314 65%, #1c1004);
@@ -15528,14 +15494,6 @@ html.has-page-preloader body.page-ready .site-preloader {
   font-size: 0.8125rem;
   line-height: 1.625rem;
   letter-spacing: 0;
-}
-.page-project-marcellus .pmd-banner {
-  padding: 0 2rem;
-}
-.page-project-marcellus .pmd-banner .container {
-  width: 100%;
-  max-width: none;
-  padding: 0;
 }
 .page-project-marcellus .pmd-banner__frame {
   overflow: hidden;
@@ -16001,9 +15959,6 @@ html.has-page-preloader body.page-ready .site-preloader {
   .page-project-marcellus .pmd-overview__text {
     font-size: 0.75rem;
     line-height: 1.5rem;
-  }
-  .page-project-marcellus .pmd-banner {
-    padding: 0 1.25rem;
   }
   .page-project-marcellus .pmd-challenge {
     min-height: 0;
