@@ -9,85 +9,70 @@
   opacity: 1;
   visibility: visible;
   transition: opacity 0.45s ease, visibility 0.45s ease;
-
-  &__image {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    clip-path: inset(30% 28.4%);
-    will-change: clip-path;
-    transform-origin: center center;
-
-    picture,
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    img {
-      object-fit: cover;
-      object-position: center;
-    }
-
-    &::after {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(10, 6, 3, 0.18) 0%,
-        rgba(10, 6, 3, 0) 36%,
-        #0a0603 100%
-      );
-      content: "";
-      pointer-events: none;
-    }
-  }
-
-  &__brand {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    display: block;
-    width: min(91.7vw, rem(344px));
-    height: auto;
-    opacity: 0;
-    // transform: translate(-50%, -50%);
-    will-change: transform, opacity;
-  }
-
-  &__percent {
-    position: absolute;
-    z-index: 1;
-    bottom: rem(84px);
-    left: 50%;
-    margin: 0;
-    color: #fff;
-    font-family: "SVN-Helvetica Now", sans-serif;
-    font-size: rem(14px);
-    font-weight: 500;
-    line-height: rem(28px);
-    font-variant-numeric: tabular-nums;
-    transform: translateX(-50%);
-    will-change: opacity, transform;
-  }
-
-  &[data-complete] {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+}
+.site-preloader__image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(30% 28.4% 30% 28.4%); /* luôn 4 giá trị */
+  will-change: clip-path;
+}
+.site-preloader__image picture,
+.site-preloader__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.site-preloader__image img {
+  object-fit: cover;
+  object-position: center;
+}
+.site-preloader__image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 6, 3, 0.18) 0%, rgba(10, 6, 3, 0) 36%, #0a0603 100%);
+  content: "";
+  pointer-events: none;
+}
+.site-preloader__brand {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(91.7vw, 21.5rem);
+  height: auto;
+  opacity: 0;
+  /* KHÔNG đặt transform ở đây: GSAP căn giữa bằng xPercent/yPercent */
+  will-change: transform, opacity;
+}
+.site-preloader__percent {
+  position: absolute;
+  z-index: 1;
+  bottom: 5.25rem;
+  left: 50%;
+  margin: 0;
+  color: #fff;
+  font-family: "SVN-Helvetica Now", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  will-change: opacity, transform;
+}
+.site-preloader[data-complete] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 html.has-page-preloader .site-preloader {
   display: grid;
 }
-
 html.has-page-preloader body:not(.page-ready) {
   overflow: hidden;
 }
-
 html.has-page-preloader body.page-ready .site-preloader {
   opacity: 0;
   visibility: hidden;
@@ -96,23 +81,28 @@ html.has-page-preloader body.page-ready .site-preloader {
 
 @media (min-width: 768px) {
   .site-preloader__image {
-    clip-path: inset(26.1% 39.2%);
+    clip-path: inset(22% 39.2% 22% 39.2%);
   }
-
   .site-preloader__brand {
-    width: min(63.75vw, rem(1224px));
+    width: min(63.75vw, 76.5rem);
   }
-
   .site-preloader__percent {
-    bottom: rem(108px);
-    font-size: rem(16px);
+    bottom: 6.75rem;
+    font-size: 1rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .site-preloader {
     transition: none;
   }
+}
+
+/* Hero video */
+.sec-hero .hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .loading {
   // display: none;

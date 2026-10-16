@@ -762,8 +762,8 @@ const achiveJS = () => {
   const headingOne = section.querySelector(".achive-heading h2:first-of-type");
   const headingTwo = section.querySelector(".achive-heading h2:last-of-type");
   const archiveCaption = section.querySelector(".achive-caption");
-  const imagePaths = [1, 2, 3, 4, 5,6,7,8,9].map((index) =>
-    `assets/img/rotate/achive-${index}.png`,
+  const imagePaths = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(
+    (index) => `assets/img/rotate/achive-${index}.png`,
   );
   let target = 0;
   let current = 0;
@@ -847,29 +847,27 @@ const achiveJS = () => {
     );
   };
 
-const readProgress = () => {
-  const rect = section.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const triggerOffset = vh * 0.85;
+  const readProgress = () => {
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const triggerOffset = vh * 0.85;
 
-  // Footer đè lên 100vh cuối của section (margin-top: -100svh)
-  // => hiệu ứng phải xong tại rect.bottom = (1 + 1 + HOLD) * vh
-  const endBottom = vh * (2 + HOLD);
-  const travelDistance = section.offsetHeight - endBottom + triggerOffset;
+    // Footer đè lên 100vh cuối của section (margin-top: -100svh)
+    // => hiệu ứng phải xong tại rect.bottom = (1 + 1 + HOLD) * vh
+    const endBottom = vh * (2 + HOLD);
+    const travelDistance = section.offsetHeight - endBottom + triggerOffset;
 
-  target = clampValue(
-    (triggerOffset - rect.top) / Math.max(1, travelDistance),
-  );
-  return rect;
-};
+    target = clampValue(
+      (triggerOffset - rect.top) / Math.max(1, travelDistance),
+    );
+    return rect;
+  };
   const update = (delta) => {
     const sectionRect = readProgress();
     const motionTime = performance.now() * 0.001;
     current += (target - current) * (1 - Math.exp(-4.5 * delta));
     const horizontalProgress = current;
-    const gridProgress = clampValue(
-      (horizontalProgress - PG) / (1 - PG),
-    );
+    const gridProgress = clampValue((horizontalProgress - PG) / (1 - PG));
     const spiralProgress = clampValue(horizontalProgress / PR);
     const zoomIn = easeValue(clampValue(spiralProgress / 0.22));
     const zoomOut = easeValue(clampValue((spiralProgress - 0.6) / 0.35));
@@ -889,9 +887,7 @@ const readProgress = () => {
           (window.innerHeight * 0.7),
       );
       const ribbonLead = clampValue((horizontalProgress - 0.01) / 0.08);
-      const exitProgress = clampValue(
-        (horizontalProgress - 0.04) / 0.38,
-      );
+      const exitProgress = clampValue((horizontalProgress - 0.04) / 0.38);
       const headingSettle = 1 - gridProgress;
       const headingOpacity = revealProgress * ribbonLead;
       headingOne.style.opacity = headingOpacity;
@@ -947,8 +943,7 @@ const readProgress = () => {
       const cardProgress = easeValue(
         clampValue((gridProgress - delay) / cardDuration),
       );
-      const transitionLift =
-        TRANSITION_LIFT * Math.sin(Math.PI * cardProgress);
+      const transitionLift = TRANSITION_LIFT * Math.sin(Math.PI * cardProgress);
       card.mesh.visible = isGridCard || gridProgress <= 0;
       if (!card.mesh.visible) continue;
 
@@ -974,40 +969,26 @@ const readProgress = () => {
             Math.pow(remaining, 0.85) * (0.135 + 0.225 * cardProgress);
           const localGridX = localX * gridScale;
           const localGridY = localY * gridScale;
-          const waveTime =
-            motionTime * 2.2 + gridProgress * 18 + index * 2.1;
+          const waveTime = motionTime * 2.2 + gridProgress * 18 + index * 2.1;
           const waveX =
             waveEnvelope *
             (Math.sin(waveTime + normalizedX * 6 + normalizedY * 4) * 0.24 +
-              Math.cos(
-                waveTime * 0.73 + normalizedX * 12 - normalizedY * 8,
-              ) * 0.1);
+              Math.cos(waveTime * 0.73 + normalizedX * 12 - normalizedY * 8) *
+                0.1);
           const waveY =
             waveEnvelope *
-            (Math.cos(
-              waveTime * 0.91 + normalizedX * 7 + normalizedY * 6,
-            ) * 0.55 +
-              Math.sin(
-                waveTime * 0.61 + normalizedX * 10 - normalizedY * 9,
-              ) * 0.22);
+            (Math.cos(waveTime * 0.91 + normalizedX * 7 + normalizedY * 6) *
+              0.55 +
+              Math.sin(waveTime * 0.61 + normalizedX * 10 - normalizedY * 9) *
+                0.22);
           const waveZ =
             waveEnvelope *
             (Math.sin(waveTime * 0.82 + normalizedX * 8 + normalizedY * 5) *
               0.4 +
-              Math.cos(
-                waveTime * 0.57 + normalizedX * 13 - normalizedY * 7,
-              ) * 0.14);
-          x =
-            gridX +
-            localGridX +
-            startX * remaining +
-            waveX;
-          y =
-            gridY +
-            localGridY +
-            startY * remaining +
-            waveY +
-            transitionLift;
+              Math.cos(waveTime * 0.57 + normalizedX * 13 - normalizedY * 7) *
+                0.14);
+          x = gridX + localGridX + startX * remaining + waveX;
+          y = gridY + localGridY + startY * remaining + waveY + transitionLift;
           z = -remaining * 1.5 + waveZ;
         }
 
@@ -1048,7 +1029,7 @@ const readProgress = () => {
   // Click: mở link tab mới khi hover thẻ — hoạt động ở cả dải lụa lẫn Grid Mode
   canvas.addEventListener("pointerup", (event) => {
     if (event.button !== 0) return; // chỉ chuột trái
-    if (hovered === -1) return;     // không hover thẻ nào
+    if (hovered === -1) return; // không hover thẻ nào
     const url = CARD_LINKS[hovered];
     if (url) window.open(url, "_blank", "noopener,noreferrer");
   });
@@ -1059,28 +1040,25 @@ const readProgress = () => {
   });
 };
 
-
 const projectsFooterCover = () => {
   const listing = document.querySelector(".project-listing");
   const footer = document.querySelector(".footer");
 
   if (!listing || !footer) return;
 
- 
   ScrollTrigger.create({
     trigger: listing,
     start: "bottom bottom",
     endTrigger: footer,
-    end: "top top", 
+    end: "top top",
     pin: true,
-    pinSpacing: false, 
-    anticipatePin: 1, 
+    pinSpacing: false,
+    anticipatePin: 1,
     invalidateOnRefresh: true,
   });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 };
-
 
 // Smooth scroll cho các link anchor bằng Lenis, mỗi đích có vị trí tùy chỉnh
 const anchorScroll = () => {
@@ -1141,6 +1119,310 @@ const anchorScroll = () => {
   });
 };
 
+// const initPagePreloader = () => {
+//   const preloader = document.querySelector("[data-site-preloader]");
+//   if (!preloader) return;
+
+//   const percentLabel = preloader.querySelector("[data-preloader-percent]");
+//   const brand = preloader.querySelector("[data-preloader-brand]");
+//   const imageReveal = preloader.querySelector("[data-preloader-image]");
+//   const startedAt = performance.now();
+
+//   // Luôn dùng 4 giá trị để GSAP nội suy đúng
+//   const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+//   const CLIP_FROM = isDesktop
+//     ? "inset(22% 39.2% 22% 39.2%)"
+//     : "inset(30% 28.4% 30% 28.4%)";
+//   const CLIP_TO = "inset(0% 0% 0% 0%)";
+
+//   if (window.gsap) {
+//     gsap.set(imageReveal, { clipPath: CLIP_FROM });
+//     gsap.set(brand, { xPercent: -50, yPercent: -50 });
+//   }
+
+//   const pageImages = Array.from(document.images);
+//   pageImages.forEach((image) => {
+//     image.loading = "eager";
+//   });
+//   const archiveImageUrls = new Set();
+
+//   if (document.querySelector(".achive")) {
+//     for (let index = 1; index <= 9; index += 1) {
+//       archiveImageUrls.add(
+//         new URL(`assets/img/rotate/achive-${index}.png`, document.baseURI).href,
+//       );
+//     }
+//   }
+
+//   const waitForImageElement = (image) =>
+//     new Promise((resolve) => {
+//       let settled = false;
+//       let timeoutId;
+//       const finish = () => {
+//         if (settled) return;
+//         settled = true;
+//         window.clearTimeout(timeoutId);
+//         resolve();
+//       };
+//       const decode = () => {
+//         if (image.naturalWidth === 0 || typeof image.decode !== "function") {
+//           finish();
+//           return;
+//         }
+//         image
+//           .decode()
+//           .catch(() => {})
+//           .finally(finish);
+//       };
+//       image.addEventListener("load", decode, { once: true });
+//       image.addEventListener("error", finish, { once: true });
+//       timeoutId = window.setTimeout(finish, 15000);
+//       if (image.complete) {
+//         if (image.naturalWidth > 0) decode();
+//         else finish();
+//       }
+//     });
+
+//   const loadImage = (src) =>
+//     new Promise((resolve) => {
+//       const image = new Image();
+//       let settled = false;
+//       let timeoutId;
+//       const finish = () => {
+//         if (settled) return;
+//         settled = true;
+//         window.clearTimeout(timeoutId);
+//         resolve();
+//       };
+//       const decode = () => {
+//         if (typeof image.decode !== "function") {
+//           finish();
+//           return;
+//         }
+//         image
+//           .decode()
+//           .catch(() => {})
+//           .finally(finish);
+//       };
+//       image.onload = decode;
+//       image.onerror = finish;
+//       timeoutId = window.setTimeout(finish, 15000);
+//       image.src = src;
+//       if (image.complete) {
+//         if (image.naturalWidth > 0) decode();
+//         else finish();
+//       }
+//     });
+
+//   const waitForWindowLoad = new Promise((resolve) => {
+//     if (document.readyState === "complete") {
+//       resolve();
+//       return;
+//     }
+//     window.addEventListener("load", resolve, { once: true });
+//   });
+
+//   const videoMetadata = Array.from(document.querySelectorAll("video")).map(
+//     (video) =>
+//       new Promise((resolve) => {
+//         if (video.readyState >= 1) {
+//           resolve();
+//           return;
+//         }
+//         let settled = false;
+//         const finish = () => {
+//           if (settled) return;
+//           settled = true;
+//           window.clearTimeout(timeoutId);
+//           resolve();
+//         };
+//         const timeoutId = window.setTimeout(finish, 4000);
+//         video.addEventListener("loadedmetadata", finish, { once: true });
+//         video.addEventListener("error", finish, { once: true });
+//       }),
+//   );
+
+//   const tasks = [
+//     ...pageImages.map(waitForImageElement),
+//     ...Array.from(archiveImageUrls, loadImage),
+//     Promise.resolve(document.fonts?.ready),
+//     waitForWindowLoad,
+//     ...videoMetadata,
+//   ];
+//   let completedTasks = 0;
+//   const progressState = { value: 0 };
+//   let progressTween;
+
+//   const renderProgress = () => {
+//     const percentage = Math.min(99, Math.floor(progressState.value));
+//     percentLabel.textContent = `${percentage}%`;
+//     percentLabel.setAttribute("aria-valuenow", String(percentage));
+//   };
+
+//   // Giữ tween vào để còn kill khi bắt đầu exit
+//   let brandIn;
+//   if (window.gsap && brand) {
+//     brandIn = gsap.fromTo(
+//       brand,
+//       { autoAlpha: 0, y: 50 },
+//       { autoAlpha: 1, y: -10, duration: 0.65, delay: 0.22, ease: "power2.out" },
+//     );
+//   }
+
+//   const updateProgress = () => {
+//     const percentage = Math.min(
+//       99,
+//       Math.round((completedTasks / tasks.length) * 100),
+//     );
+//     if (window.gsap && !document.hidden) {
+//       gsap.ticker.wake();
+//       progressTween?.kill();
+//       progressTween = gsap.to(progressState, {
+//         value: percentage,
+//         duration: 0.22,
+//         ease: "power1.out",
+//         onUpdate: renderProgress,
+//       });
+//     } else {
+//       progressTween?.kill();
+//       progressState.value = percentage;
+//       renderProgress();
+//     }
+//   };
+
+//   const trackedTasks = tasks.map((task) =>
+//     Promise.resolve(task)
+//       .catch(() => {})
+//       .finally(() => {
+//         completedTasks += 1;
+//         updateProgress();
+//       }),
+//   );
+
+//   Promise.all(trackedTasks).then(() => {
+//     // return
+//     const minimumDuration = 500;
+//     const remainingDuration = Math.max(
+//       0,
+//       minimumDuration - (performance.now() - startedAt),
+//     );
+
+//     window.setTimeout(() => {
+//       percentLabel.textContent = "100%";
+//       percentLabel.setAttribute("aria-valuenow", "100");
+
+//       const revealTargets = [
+//         ...document.querySelectorAll(
+//           document.body.dataset.page === "home"
+//             ? ".header, .sec-hero .hero-top, .sec-hero .hero-mid, .sec-hero .hero-bottom"
+//             : ".header, .project-hero h1",
+//         ),
+//       ];
+//       const headerLogo = document.querySelector(".header__logo");
+//       let animationFallbackId;
+//       let hasFinished = false;
+
+//       const finishLoading = () => {
+//         if (hasFinished) return;
+//         hasFinished = true;
+//         window.clearTimeout(animationFallbackId);
+//         preloader.dataset.complete = "true";
+//         document.body.classList.add("page-ready");
+//         window.clearTimeout(window.__pagePreloaderFallback);
+//         window.setTimeout(() => preloader.remove(), 500);
+//       };
+
+//       if (!window.gsap || !imageReveal) {
+//         finishLoading();
+//         return;
+//       }
+
+//       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+//         gsap.set(imageReveal, { clipPath: CLIP_TO });
+//         gsap.set(brand, { autoAlpha: 0 });
+//         gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+//         finishLoading();
+//         return;
+//       }
+
+//       // Chốt logo ở trạng thái cuối của intro rồi mới đo
+//       brandIn?.kill();
+//       gsap.set(brand, { autoAlpha: 1, x: 0, y: -80, scale: 1 });
+
+//       const brandBounds = brand.getBoundingClientRect();
+//       const logoBounds = headerLogo?.getBoundingClientRect();
+//       const logoScale = logoBounds ? logoBounds.width / brandBounds.width : 0.2;
+//       const logoX = logoBounds
+//         ? logoBounds.left +
+//           logoBounds.width / 2 -
+//           (brandBounds.left + brandBounds.width / 2)
+//         : 0;
+//       const logoY = logoBounds
+//         ? logoBounds.top +
+//           logoBounds.height / 2 -
+//           (brandBounds.top + brandBounds.height / 2)
+//         : 0;
+
+//       gsap.ticker.wake();
+//       gsap.set(revealTargets, { autoAlpha: 0, y: 14 });
+
+//       const revealTimeline = gsap
+//         .timeline({ onComplete: finishLoading })
+//         // fromTo + 4 giá trị: mở rộng đối xứng từ tâm
+//         .fromTo(
+//           imageReveal,
+//           { clipPath: CLIP_FROM },
+//           { clipPath: CLIP_TO, duration: 1.05, ease: "power3.inOut" },
+//           0,
+//         )
+//         // delta nên dùng "+=" (cộng thêm vào vị trí hiện tại)
+//         .to(
+//           brand,
+//           {
+//             x: `+=${logoX}`,
+//             y: `+=${logoY}`,
+//             scale: logoScale,
+//             autoAlpha: 0,
+//             duration: 0.85,
+//             ease: "power3.inOut",
+//           },
+//           0,
+//         )
+//         .to(
+//           percentLabel,
+//           { autoAlpha: 0, y: 8, duration: 0.28, ease: "power2.in" },
+//           0.12,
+//         )
+//         .to(
+//           revealTargets,
+//           {
+//             autoAlpha: 1,
+//             y: 0,
+//             duration: 0.55,
+//             stagger: 0.08,
+//             ease: "power2.out",
+//           },
+//           0.65,
+//         )
+//         .to(
+//           preloader,
+//           { autoAlpha: 0, duration: 0.35, ease: "power1.out" },
+//           0.95,
+//         );
+
+//       animationFallbackId = window.setTimeout(() => {
+//         if (hasFinished) return;
+//         revealTimeline.kill();
+//         gsap.set(imageReveal, { clipPath: CLIP_TO });
+//         gsap.set(brand, { autoAlpha: 0 });
+//         gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+//         gsap.set(preloader, { autoAlpha: 0 });
+//         finishLoading();
+//       }, 2500);
+//     }, remainingDuration);
+//   });
+// };
+
 const initPagePreloader = () => {
   const preloader = document.querySelector("[data-site-preloader]");
   if (!preloader) return;
@@ -1150,12 +1432,36 @@ const initPagePreloader = () => {
   const imageReveal = preloader.querySelector("[data-preloader-image]");
   const startedAt = performance.now();
 
+  // Chỉ trang chủ có video; các trang khác heroVideo = null
+  const heroVideo = document.querySelector("[data-hero-video]");
+  const desktopMQ = window.matchMedia("(min-width: 768px)");
+
+  // Chọn video + poster theo breakpoint (phải chạy TRƯỚC khi chờ tải)
+  const setHeroVideoSource = () => {
+    if (!heroVideo) return;
+    const d = heroVideo.dataset;
+    const isDesk = desktopMQ.matches;
+    const src = isDesk ? d.srcDesktop : d.srcMobile;
+    const poster = isDesk ? d.posterDesktop : d.posterMobile;
+
+    if (!src || heroVideo.getAttribute("src") === src) return;
+
+    const wasPlaying = !heroVideo.paused;
+    if (poster) heroVideo.poster = poster;
+    heroVideo.src = src; // gán src sẽ tự kích hoạt tải
+    if (wasPlaying) heroVideo.play().catch(() => {});
+  };
+  setHeroVideoSource();
+
   // Luôn dùng 4 giá trị để GSAP nội suy đúng
-  const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-  const CLIP_FROM = isDesktop
+  const CLIP_FROM = desktopMQ.matches
     ? "inset(22% 39.2% 22% 39.2%)"
     : "inset(30% 28.4% 30% 28.4%)";
   const CLIP_TO = "inset(0% 0% 0% 0%)";
+
+  // Một nguồn duy nhất cho vị trí Y của logo ở intro,
+  // dùng cho cả brandIn và bước chốt trước khi exit (tránh nhảy)
+  const BRAND_Y = -10;
 
   if (window.gsap) {
     gsap.set(imageReveal, { clipPath: CLIP_FROM });
@@ -1191,7 +1497,10 @@ const initPagePreloader = () => {
           finish();
           return;
         }
-        image.decode().catch(() => {}).finally(finish);
+        image
+          .decode()
+          .catch(() => {})
+          .finally(finish);
       };
       image.addEventListener("load", decode, { once: true });
       image.addEventListener("error", finish, { once: true });
@@ -1218,7 +1527,10 @@ const initPagePreloader = () => {
           finish();
           return;
         }
-        image.decode().catch(() => {}).finally(finish);
+        image
+          .decode()
+          .catch(() => {})
+          .finally(finish);
       };
       image.onload = decode;
       image.onerror = finish;
@@ -1238,32 +1550,56 @@ const initPagePreloader = () => {
     window.addEventListener("load", resolve, { once: true });
   });
 
-  const videoMetadata = Array.from(document.querySelectorAll("video")).map(
-    (video) =>
-      new Promise((resolve) => {
-        if (video.readyState >= 1) {
-          resolve();
-          return;
-        }
-        let settled = false;
-        const finish = () => {
-          if (settled) return;
-          settled = true;
-          window.clearTimeout(timeoutId);
-          resolve();
-        };
-        const timeoutId = window.setTimeout(finish, 4000);
-        video.addEventListener("loadedmetadata", finish, { once: true });
-        video.addEventListener("error", finish, { once: true });
-      }),
-  );
+  // Hero video: chờ đủ dữ liệu để phát mượt, có timeout dự phòng
+  // (iOS Safari có thể không bắn canplaythrough khi chưa play)
+  const waitForHeroVideo = new Promise((resolve) => {
+    if (!heroVideo || heroVideo.readyState >= 3) {
+      resolve();
+      return;
+    }
+    let settled = false;
+    let timeoutId;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeoutId);
+      resolve();
+    };
+    timeoutId = window.setTimeout(finish, 6000);
+    heroVideo.addEventListener("canplaythrough", finish, { once: true });
+    heroVideo.addEventListener("error", finish, { once: true });
+  });
+
+  // Các video khác (footer...) chỉ cần metadata
+  const otherVideoMetadata = Array.from(document.querySelectorAll("video"))
+    .filter((video) => video !== heroVideo)
+    .map(
+      (video) =>
+        new Promise((resolve) => {
+          if (video.readyState >= 1) {
+            resolve();
+            return;
+          }
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timeoutId);
+            resolve();
+          };
+          const timeoutId = window.setTimeout(finish, 4000);
+          video.addEventListener("loadedmetadata", finish, { once: true });
+          video.addEventListener("error", finish, { once: true });
+        }),
+    );
 
   const tasks = [
     ...pageImages.map(waitForImageElement),
     ...Array.from(archiveImageUrls, loadImage),
     Promise.resolve(document.fonts?.ready),
     waitForWindowLoad,
-    ...videoMetadata,
+    waitForHeroVideo,
+    ...otherVideoMetadata,
   ];
   let completedTasks = 0;
   const progressState = { value: 0 };
@@ -1281,7 +1617,13 @@ const initPagePreloader = () => {
     brandIn = gsap.fromTo(
       brand,
       { autoAlpha: 0, y: 50 },
-      { autoAlpha: 1, y: -10, duration: 0.65, delay: 0.22, ease: "power2.out" },
+      {
+        autoAlpha: 1,
+        y: BRAND_Y,
+        duration: 0.65,
+        delay: 0.22,
+        ease: "power2.out",
+      },
     );
   }
 
@@ -1316,7 +1658,6 @@ const initPagePreloader = () => {
   );
 
   Promise.all(trackedTasks).then(() => {
-    // return
     const minimumDuration = 500;
     const remainingDuration = Math.max(
       0,
@@ -1338,6 +1679,12 @@ const initPagePreloader = () => {
       let animationFallbackId;
       let hasFinished = false;
 
+      const playHeroVideo = () => {
+        if (!heroVideo) return;
+        const p = heroVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      };
+
       const finishLoading = () => {
         if (hasFinished) return;
         hasFinished = true;
@@ -1346,9 +1693,13 @@ const initPagePreloader = () => {
         document.body.classList.add("page-ready");
         window.clearTimeout(window.__pagePreloaderFallback);
         window.setTimeout(() => preloader.remove(), 500);
+
+        // Xong mới cho phép đổi video khi qua breakpoint
+        if (heroVideo) desktopMQ.addEventListener("change", setHeroVideoSource);
       };
 
       if (!window.gsap || !imageReveal) {
+        playHeroVideo();
         finishLoading();
         return;
       }
@@ -1357,26 +1708,33 @@ const initPagePreloader = () => {
         gsap.set(imageReveal, { clipPath: CLIP_TO });
         gsap.set(brand, { autoAlpha: 0 });
         gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+        playHeroVideo();
         finishLoading();
         return;
       }
 
       // Chốt logo ở trạng thái cuối của intro rồi mới đo
       brandIn?.kill();
-      gsap.set(brand, { autoAlpha: 1, x: 0, y: -80, scale: 1 });
+      gsap.set(brand, { autoAlpha: 1, x: 0, y: BRAND_Y, scale: 1 });
 
       const brandBounds = brand.getBoundingClientRect();
       const logoBounds = headerLogo?.getBoundingClientRect();
       const logoScale = logoBounds ? logoBounds.width / brandBounds.width : 0.2;
       const logoX = logoBounds
-        ? logoBounds.left + logoBounds.width / 2 - (brandBounds.left + brandBounds.width / 2)
+        ? logoBounds.left +
+          logoBounds.width / 2 -
+          (brandBounds.left + brandBounds.width / 2)
         : 0;
       const logoY = logoBounds
-        ? logoBounds.top + logoBounds.height / 2 - (brandBounds.top + brandBounds.height / 2)
+        ? logoBounds.top +
+          logoBounds.height / 2 -
+          (brandBounds.top + brandBounds.height / 2)
         : 0;
 
       gsap.ticker.wake();
       gsap.set(revealTargets, { autoAlpha: 0, y: 14 });
+
+      const CLIP_DURATION = 1.05;
 
       const revealTimeline = gsap
         .timeline({ onComplete: finishLoading })
@@ -1384,7 +1742,7 @@ const initPagePreloader = () => {
         .fromTo(
           imageReveal,
           { clipPath: CLIP_FROM },
-          { clipPath: CLIP_TO, duration: 1.05, ease: "power3.inOut" },
+          { clipPath: CLIP_TO, duration: CLIP_DURATION, ease: "power3.inOut" },
           0,
         )
         // delta nên dùng "+=" (cộng thêm vào vị trí hiện tại)
@@ -1400,13 +1758,29 @@ const initPagePreloader = () => {
           },
           0,
         )
-        .to(percentLabel, { autoAlpha: 0, y: 8, duration: 0.28, ease: "power2.in" }, 0.12)
+        .to(
+          percentLabel,
+          { autoAlpha: 0, y: 8, duration: 0.28, ease: "power2.in" },
+          0.12,
+        )
         .to(
           revealTargets,
-          { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power2.out" },
-          0.65,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+          0.85,
         )
-        .to(preloader, { autoAlpha: 0, duration: 0.35, ease: "power1.out" }, 0.95);
+        // Clip mở xong mới chạy video (nằm dưới preloader), rồi fade preloader đi
+        .call(playHeroVideo, null, CLIP_DURATION)
+        .to(
+          preloader,
+          { autoAlpha: 0, duration: 0.4, ease: "power1.out" },
+          CLIP_DURATION,
+        );
 
       animationFallbackId = window.setTimeout(() => {
         if (hasFinished) return;
@@ -1415,11 +1789,13 @@ const initPagePreloader = () => {
         gsap.set(brand, { autoAlpha: 0 });
         gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
         gsap.set(preloader, { autoAlpha: 0 });
+        playHeroVideo();
         finishLoading();
-      }, 2500);
+      }, 3000);
     }, remainingDuration);
   });
 };
+
 initPagePreloader();
 
 // DOM Ready
@@ -1437,13 +1813,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Run your component initializers here
   }
 
-  headerBehavior()
+  headerBehavior();
   marquee();
   aboutJs();
   freatureJS();
   achiveJS();
   anchorScroll();
-  projectsFooterCover()
+  projectsFooterCover();
   projectMarcellusJS();
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
@@ -1459,7 +1835,9 @@ const projectMarcellusJS = () => {
   if (!wrapper) return; // Guard: only runs on project-marcellus page
   if (!window.gsap || !window.ScrollTrigger) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   if (reduceMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
@@ -1480,25 +1858,34 @@ const projectMarcellusJS = () => {
           start: "top 88%",
           once: true,
         },
-      }
+      },
     );
   });
 
   // Hero title entrance
   const heroTitle = wrapper.querySelector(".pmd-hero__title");
   const heroLabel = wrapper.querySelector(".pmd-hero__label");
-  const heroBack  = wrapper.querySelector(".pmd-hero__back");
+  const heroBack = wrapper.querySelector(".pmd-hero__back");
 
   if (heroTitle) {
     gsap.fromTo(
       [heroLabel, heroTitle, heroBack].filter(Boolean),
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.1, delay: 0.3 }
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.1,
+        delay: 0.3,
+      },
     );
   }
 
   // Parallax on full-width images
-  const parallaxImgs = wrapper.querySelectorAll(".pmd-fullimg img, .pmd-challenge__img img");
+  const parallaxImgs = wrapper.querySelectorAll(
+    ".pmd-fullimg img, .pmd-challenge__img img",
+  );
   parallaxImgs.forEach((img) => {
     gsap.fromTo(
       img,
@@ -1512,7 +1899,7 @@ const projectMarcellusJS = () => {
           end: "bottom top",
           scrub: 1,
         },
-      }
+      },
     );
   });
 
@@ -1533,7 +1920,7 @@ const projectMarcellusJS = () => {
           start: "top 80%",
           once: true,
         },
-      }
+      },
     );
   }
 
@@ -1554,7 +1941,7 @@ const projectMarcellusJS = () => {
           start: "top 85%",
           once: true,
         },
-      }
+      },
     );
   }
 
