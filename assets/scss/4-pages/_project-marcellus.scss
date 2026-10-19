@@ -320,10 +320,11 @@
   .project-detail-challenge {
     position: relative;
     overflow: hidden;
-    min-height: rem(1208px);
+    min-height: rem(1146px);
     padding: rem(120px) rem(32px);
     color: var(--project-detail-paper-ink);
     background: var(--project-detail-paper);
+    margin-top: -2px;
 
     > .container-fluid {
       padding: 0;
@@ -404,8 +405,9 @@
       font-size: rem(13px);
       font-weight: 400;
       letter-spacing: 0;
-      line-height: rem(26px);
+      line-height: 2;
       text-transform: uppercase;
+      text-align: center;
     }
   }
 
@@ -2418,17 +2420,20 @@
         }
 
         &--mid-right {
-          top: calc(50% + #{rem(283px)});
+          // top: calc(50.5% + #{rem(283px)});
+          top: auto;
+          bottom: 0;
           right: 0;
           width: 61.8%;
-          aspect-ratio: 207 / 300;
+          aspect-ratio: 207 / 258;
+          transform: translateY(0%);
         }
 
         &--bot-left {
           bottom: 0;
           left: 0;
           width: 34.6%;
-          aspect-ratio: 116 / 240;
+          aspect-ratio: 1 / 1;
         }
       }
 
@@ -2437,12 +2442,13 @@
         width: 100%;
       }
 
-      &__title {
+      &__title {  
         font-size: rem(36px);
         line-height: 1.0556;
       }
 
       &__desc {
+        text-align: center;
         top: rem(355px);
         width: 100%;
         max-width: rem(335px);

@@ -15022,10 +15022,11 @@ html.has-page-preloader body.page-ready .site-preloader {
 .page-project-marcellus .project-detail-challenge {
   position: relative;
   overflow: hidden;
-  min-height: 75.5rem;
+  min-height: 71.625rem;
   padding: 7.5rem 2rem;
   color: var(--project-detail-paper-ink);
   background: var(--project-detail-paper);
+  margin-top: -2px;
 }
 .page-project-marcellus .project-detail-challenge > .container-fluid, .page-project-marcellus .project-detail-challenge > .container-sm, .page-project-marcellus .project-detail-challenge > .container-md, .page-project-marcellus .project-detail-challenge > .container-lg, .page-project-marcellus .project-detail-challenge > .container-xl, .page-project-marcellus .project-detail-challenge > .container-xxl {
   padding: 0;
@@ -15097,8 +15098,9 @@ html.has-page-preloader body.page-ready .site-preloader {
   font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.625rem;
+  line-height: 2;
   text-transform: uppercase;
+  text-align: center;
 }
 .page-project-marcellus .project-detail-experience,
 .page-project-marcellus .project-detail-storytelling,
@@ -16778,16 +16780,18 @@ html.has-page-preloader body.page-ready .site-preloader {
     aspect-ratio: 229/150;
   }
   .page-project-marcellus .project-detail-challenge__art--mid-right {
-    top: calc(50% + 17.6875rem);
+    top: auto;
+    bottom: 0;
     right: 0;
     width: 61.8%;
-    aspect-ratio: 207/300;
+    aspect-ratio: 207/258;
+    transform: translateY(0%);
   }
   .page-project-marcellus .project-detail-challenge__art--bot-left {
     bottom: 0;
     left: 0;
     width: 34.6%;
-    aspect-ratio: 116/240;
+    aspect-ratio: 1/1;
   }
   .page-project-marcellus .project-detail-challenge__content {
     top: 11.6875rem;
@@ -16798,6 +16802,7 @@ html.has-page-preloader body.page-ready .site-preloader {
     line-height: 1.0556;
   }
   .page-project-marcellus .project-detail-challenge__desc {
+    text-align: center;
     top: 22.1875rem;
     width: 100%;
     max-width: 20.9375rem;
