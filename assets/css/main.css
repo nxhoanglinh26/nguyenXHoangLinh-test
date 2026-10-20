@@ -14899,7 +14899,6 @@ html.has-page-preloader body.page-ready .site-preloader {
 .page-project-marcellus .project-detail-gold-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(217, 168, 82, 0.5);
   border-radius: 0.75rem;
 }
 .page-project-marcellus .project-detail-gold-frame > .project-detail-media-placeholder {
@@ -15246,7 +15245,6 @@ html.has-page-preloader body.page-ready .site-preloader {
 }
 .page-project-marcellus .project-detail-featured {
   aspect-ratio: 375/542;
-  background: radial-gradient(ellipse at 50% 40%, #001466 0%, var(--project-detail-ink) 74%);
 }
 .page-project-marcellus .project-detail-featured > .container-fluid > .project-detail-gold-heading, .page-project-marcellus .project-detail-featured > .container-sm > .project-detail-gold-heading, .page-project-marcellus .project-detail-featured > .container-md > .project-detail-gold-heading, .page-project-marcellus .project-detail-featured > .container-lg > .project-detail-gold-heading, .page-project-marcellus .project-detail-featured > .container-xl > .project-detail-gold-heading, .page-project-marcellus .project-detail-featured > .container-xxl > .project-detail-gold-heading {
   position: absolute;
@@ -15284,6 +15282,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   white-space: nowrap;
 }
 .page-project-marcellus .project-detail-recipes__track {
+  font-weight: 400;
   display: flex;
   width: max-content;
   gap: 0;
@@ -15617,7 +15616,12 @@ html.has-page-preloader body.page-ready .site-preloader {
   left: 5.33%;
   width: 89.34%;
   font-size: 2.875rem;
-  line-height: 2.875rem;
+  letter-spacing: -0.12rem;
+  line-height: 1;
+  background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .page-project-marcellus .project-detail-featured__showcase {
   top: 52.77%;
@@ -15798,7 +15802,7 @@ html.has-page-preloader body.page-ready .site-preloader {
   margin: 0;
 }
 .page-project-marcellus .project-detail-responsive__col {
-  left: 48%;
+  left: 54%;
   width: 46.27%;
 }
 .page-project-marcellus .project-detail-responsive__col .project-detail-gold-frame {
@@ -15842,6 +15846,9 @@ html.has-page-preloader body.page-ready .site-preloader {
 }
 .page-project-marcellus .project-detail-watermark__title {
   font-size: 3rem;
+  color: #E5AF50;
+  text-align: center;
+  font-family: "Red Rose";
 }
 @media (min-width: 768px) {
   .page-project-marcellus .project-detail-experience {
@@ -16117,7 +16124,6 @@ html.has-page-preloader body.page-ready .site-preloader {
     min-height: 73rem;
     padding: 0 2rem;
     overflow: hidden;
-    background: radial-gradient(ellipse at 50% 40%, #001466 0%, var(--project-detail-ink) 74%);
   }
   .page-project-marcellus .project-detail-featured > .container-fluid, .page-project-marcellus .project-detail-featured > .container-sm, .page-project-marcellus .project-detail-featured > .container-md, .page-project-marcellus .project-detail-featured > .container-lg, .page-project-marcellus .project-detail-featured > .container-xl, .page-project-marcellus .project-detail-featured > .container-xxl {
     position: static;
@@ -16276,6 +16282,7 @@ html.has-page-preloader body.page-ready .site-preloader {
     white-space: nowrap;
   }
   .page-project-marcellus .project-detail-recipes__track {
+    font-weight: 400;
     display: flex;
     width: max-content;
     gap: 0;
@@ -16512,7 +16519,7 @@ html.has-page-preloader body.page-ready .site-preloader {
     left: 9.8%;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout--right-top {
-    top: 19.71%;
+    top: 24.71%;
     right: 9.8%;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout--right-bot {

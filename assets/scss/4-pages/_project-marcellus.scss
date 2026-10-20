@@ -179,7 +179,7 @@
   .project-detail-gold-frame {
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(217, 168, 82, 0.5);
+    // border: 1px solid rgba(217, 168, 82, 0.5);
     border-radius: rem(12px);
     // background: #05070d;
 
@@ -559,11 +559,11 @@
 
   .project-detail-featured {
     aspect-ratio: 375 / 542;
-    background: radial-gradient(
-      ellipse at 50% 40%,
-      #001466 0%,
-      var(--project-detail-ink) 74%
-    );
+    // background: radial-gradient(
+    //   ellipse at 50% 40%,
+    //   #001466 0%,
+    //   var(--project-detail-ink) 74%
+    // );
 
     > .container-fluid > .project-detail-gold-heading {
       position: absolute;
@@ -620,6 +620,7 @@
     }
 
     &__track {
+      font-weight: 400;
       display: flex;
       width: max-content;
       gap: 0;
@@ -714,7 +715,6 @@
   .project-detail-experience {
     min-height: 0;
     padding: 0;
-
 
     &::after {
       top: 80.8%;
@@ -1010,7 +1010,13 @@
       left: 5.33%;
       width: 89.34%;
       font-size: rem(46px);
-      line-height: rem(46px);
+      letter-spacing: rem(-1.92px);
+      line-height: 1;
+
+      background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     &__showcase {
@@ -1232,7 +1238,7 @@
     }
 
     &__col {
-      left: 48%;
+      left: 54%;
       width: 46.27%;
 
       .project-detail-gold-frame {
@@ -1286,6 +1292,9 @@
 
     &__title {
       font-size: rem(48px);
+      color: #E5AF50;
+text-align: center;
+font-family: "Red Rose";
     }
   }
 
@@ -1665,11 +1674,11 @@
       min-height: rem(1168px);
       padding: 0 rem(32px);
       overflow: hidden;
-      background: radial-gradient(
-        ellipse at 50% 40%,
-        #001466 0%,
-        var(--project-detail-ink) 74%
-      );
+      // background: radial-gradient(
+      //   ellipse at 50% 40%,
+      //   #001466 0%,
+      //   var(--project-detail-ink) 74%
+      // );
 
       > .container-fluid {
         position: static;
@@ -1861,6 +1870,7 @@
       }
 
       &__track {
+        font-weight: 400;
         display: flex;
         width: max-content;
         gap: 0;
@@ -2175,7 +2185,7 @@
           left: 9.8%;
         }
         &--right-top {
-          top: 19.71%;
+          top: 24.71%;
           right: 9.8%;
         }
         &--right-bot {
@@ -2520,14 +2530,14 @@
   }
 
   .project-detail-temp {
-  // aspect-ratio: ;
-  z-index: 3;
-  overflow: visible;
+    // aspect-ratio: ;
+    z-index: 3;
+    overflow: visible;
 
-  @include media-breakpoint-up(md) {
-    aspect-ratio: 1920/968;
+    @include media-breakpoint-up(md) {
+      aspect-ratio: 1920/968;
+    }
   }
-}
 
   @media (prefers-reduced-motion: reduce) {
     .project-detail-recipes__track {
@@ -2539,8 +2549,6 @@
     }
   }
 }
-
-
 
 @keyframes project-detail-recipes-marquee {
   from {
