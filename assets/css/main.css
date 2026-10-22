@@ -15306,6 +15306,13 @@ html.has-page-preloader body.page-ready .site-preloader {
   container-type: inline-size;
   background: var(--project-detail-ink);
 }
+.page-project-marcellus .project-detail-presets .presets-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  background: linear-gradient(180deg, rgba(0, 3, 20, 0) 79.12%, rgba(0, 3, 20, 0.5) 100%);
+}
 .page-project-marcellus .project-detail-presets__head, .page-project-marcellus .project-detail-presets__frame {
   position: absolute;
 }
