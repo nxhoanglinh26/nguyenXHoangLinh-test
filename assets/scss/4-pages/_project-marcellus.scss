@@ -587,11 +587,7 @@
     }
 
     &__label {
-      background: linear-gradient(
-        180deg,
-        #f2be61 10.13%,
-        #000726 252.53%
-      );
+      background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
       background-clip: text;
       font-family: "Red Rose", serif;
       font-size: 3.7333cqw;
@@ -625,11 +621,7 @@
       width: 89.34%;
       max-width: none;
       margin: 0;
-      background: linear-gradient(
-        180deg,
-        #f2be61 10.13%,
-        #000726 252.53%
-      );
+      background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
       background-clip: text;
       font-size: 9.3333cqw;
       font-weight: 400;
@@ -889,6 +881,18 @@
       width: 89.34%;
       font-size: rem(20px);
       line-height: rem(22px);
+      font-family: "Red Rose";
+      font-size: rem(24px);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.08; /* 108.333% */
+      letter-spacing: -0.96px;
+      text-transform: uppercase;
+
+      background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     &__grid {
@@ -912,23 +916,56 @@
       right: auto;
       left: 62.4%;
       width: 32.27%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
 
       .project-detail-callout {
-        position: absolute;
+        // position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         margin: 0;
         text-align: right;
+
+        &__text {
+          margin: 0;
+          color: #fff;
+          font-family: "Red Rose", serif;
+          font-size: rem(14px);
+          font-weight: 400;
+          letter-spacing: -0.02em;
+          line-height: rem(15px);
+          text-transform: uppercase;
+        }
+
+        &__line {
+          width: 100%;
+          height: 1px;
+          margin-bottom: rem(10px);
+          width: 100%;
+          height: 1px;
+          opacity: 0.5;
+          margin-bottom: rem(9px);
+          background: linear-gradient(90deg, #d9a852 34.62%, #021040 100%);
+          &--reverse {
+            width: 100%;
+            height: 1px;
+            opacity: 0.5;
+            margin-bottom: rem(9px);
+            background: linear-gradient(270deg, #d9a852 34.62%, #021040 100%);
+          }
+        }
       }
 
       .project-detail-gold-frame {
-        position: absolute;
+        // position: absolute;
         top: 10%;
-        left: 20.66%;
+        // left: 20.66%;
         width: 79.34%;
         height: auto;
-        aspect-ratio: 96 / 199;
+        aspect-ratio: 96 / 536;
+        border-radius: unset;
       }
     }
 
@@ -1018,14 +1055,14 @@
       font-size: rem(56px);
       line-height: 1;
 
-       margin: 0;
-        color: var(--project-detail-gold-light);
-        font-family: "Red Rose", serif;
-        font-size: rem(56px);
-        font-weight: 400;
-        letter-spacing: -0.04em;
-        line-height: 1;
-        text-transform: uppercase;
+      margin: 0;
+      color: var(--project-detail-gold-light);
+      font-family: "Red Rose", serif;
+      font-size: rem(56px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-transform: uppercase;
     }
 
     &__word {
@@ -1208,7 +1245,7 @@
         left: 5.33%;
 
         .project-detail-gold-frame {
-          aspect-ratio:155/1067;
+          aspect-ratio: 155/1067;
           > .project-detail-media-placeholder {
             overflow-x: hidden;
             overflow-y: auto;
@@ -1278,9 +1315,9 @@
 
     &__title {
       font-size: rem(48px);
-      color: #E5AF50;
-text-align: center;
-font-family: "Red Rose";
+      color: #e5af50;
+      text-align: center;
+      font-family: "Red Rose";
     }
   }
 
@@ -1419,13 +1456,14 @@ font-family: "Red Rose";
       }
 
       .project-detail-callout {
-        position: absolute;
         width: rem(296px);
 
         &__line {
+          position: absolute;
+
           width: 100%;
           height: 1px;
-          margin-bottom: rem(12px);
+          margin-bottom: rem(32px);
           // background: rgba(255, 255, 255, 0.5);
         }
 
@@ -1433,10 +1471,10 @@ font-family: "Red Rose";
           margin: 0;
           color: #fff;
           font-family: "Red Rose", serif;
-          font-size: rem(14px);
+          font-size: rem(18px);
           font-weight: 400;
           letter-spacing: -0.02em;
-          line-height: rem(15px);
+          line-height: 1.22;
           text-transform: uppercase;
         }
 
@@ -1601,12 +1639,25 @@ font-family: "Red Rose";
         .project-detail-callout {
           margin-bottom: rem(56px);
           text-align: right;
+          position: relative;
 
           &__line {
+    
+      
             width: 100%;
-            height: 1px;
-            margin-bottom: rem(10px);
-            background: rgba(255, 255, 255, 0.5);
+   
+            opacity: 0.5;
+            margin-bottom: rem(12px);
+            background: linear-gradient(90deg, #d9a852 34.62%, #021040 100%);
+            &--reverse {
+              position: absolute;
+              right: 0;
+              width: 150%;
+              height: 1px;
+              opacity: 0.5;
+              margin-bottom: rem(12px);
+              background: linear-gradient(270deg, #d9a852 34.62%, #021040 100%);
+            }
           }
 
           &__text {
@@ -1979,11 +2030,7 @@ font-family: "Red Rose";
 
       &__label {
         margin: 0;
-        background: linear-gradient(
-          180deg,
-          #f2be61 10.13%,
-          #000726 252.53%
-        );
+        background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
         background-clip: text;
         font-family: "Red Rose", serif;
         font-size: 1.25cqw;
@@ -2016,11 +2063,7 @@ font-family: "Red Rose";
         width: 45.3125%;
         max-width: none;
         margin: 0;
-        background: linear-gradient(
-          180deg,
-          #f2be61 10.13%,
-          #000726 252.53%
-        );
+        background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
         background-clip: text;
         font-size: 3.3333cqw;
         font-weight: 400;
@@ -2291,24 +2334,26 @@ font-family: "Red Rose";
       &__main {
         top: 7.81%;
         left: 2.29%;
-        width: 57.97%;
+        width: 59.22%;
         height: auto;
-        aspect-ratio: 1113 / 1648;
+
+        aspect-ratio: 1137 / 1671;
       }
 
       &__side {
         top: 13.42%;
         right: 9.8%;
         width: 19.53%;
+        left: 74%;
 
         .project-detail-gold-frame {
           height: auto;
-          aspect-ratio: 375 / 780;
+          aspect-ratio: 375 / 2094;
         }
       }
 
       .project-detail-narrative-banner {
-        left: 2.29%;
+        left: 3%;
       }
 
       .project-detail-narrative-banner--one {
@@ -2358,10 +2403,10 @@ font-family: "Red Rose";
       }
 
       &__title {
-         margin: 0;
+        margin: 0;
         color: var(--project-detail-gold-light);
         font-family: "Red Rose", serif;
-  
+
         font-weight: 400;
         letter-spacing: -0.04em;
         line-height: 0.96;

@@ -15593,6 +15593,17 @@ html.has-page-preloader body.page-ready .site-preloader {
   width: 89.34%;
   font-size: 1.25rem;
   line-height: 1.375rem;
+  font-family: "Red Rose";
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.08; /* 108.333% */
+  letter-spacing: -0.96px;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f2be61 10.13%, #000726 252.53%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .page-project-marcellus .project-detail-storytelling__grid {
   display: contents;
@@ -15612,22 +15623,50 @@ html.has-page-preloader body.page-ready .site-preloader {
   right: auto;
   left: 62.4%;
   width: 32.27%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 .page-project-marcellus .project-detail-storytelling__side .project-detail-callout {
-  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   margin: 0;
   text-align: right;
 }
+.page-project-marcellus .project-detail-storytelling__side .project-detail-callout__text {
+  margin: 0;
+  color: #fff;
+  font-family: "Red Rose", serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.9375rem;
+  text-transform: uppercase;
+}
+.page-project-marcellus .project-detail-storytelling__side .project-detail-callout__line {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 0.625rem;
+  width: 100%;
+  height: 1px;
+  opacity: 0.5;
+  margin-bottom: 0.5625rem;
+  background: linear-gradient(90deg, #d9a852 34.62%, #021040 100%);
+}
+.page-project-marcellus .project-detail-storytelling__side .project-detail-callout__line--reverse {
+  width: 100%;
+  height: 1px;
+  opacity: 0.5;
+  margin-bottom: 0.5625rem;
+  background: linear-gradient(270deg, #d9a852 34.62%, #021040 100%);
+}
 .page-project-marcellus .project-detail-storytelling__side .project-detail-gold-frame {
-  position: absolute;
   top: 10%;
-  left: 20.66%;
   width: 79.34%;
   height: auto;
-  aspect-ratio: 96/199;
+  aspect-ratio: 96/536;
+  border-radius: unset;
 }
 .page-project-marcellus .project-detail-storytelling__sub {
   display: contents;
@@ -15908,7 +15947,7 @@ html.has-page-preloader body.page-ready .site-preloader {
 }
 .page-project-marcellus .project-detail-watermark__title {
   font-size: 3rem;
-  color: #E5AF50;
+  color: #e5af50;
   text-align: center;
   font-family: "Red Rose";
 }
@@ -16011,22 +16050,22 @@ html.has-page-preloader body.page-ready .site-preloader {
     inset: 0;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout {
-    position: absolute;
     width: 18.5rem;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout__line {
+    position: absolute;
     width: 100%;
     height: 1px;
-    margin-bottom: 0.75rem;
+    margin-bottom: 2rem;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout__text {
     margin: 0;
     color: #fff;
     font-family: "Red Rose", serif;
-    font-size: 0.875rem;
+    font-size: 1.125rem;
     font-weight: 400;
     letter-spacing: -0.02em;
-    line-height: 0.9375rem;
+    line-height: 1.22;
     text-transform: uppercase;
   }
   .page-project-marcellus .project-detail-experience .project-detail-callout__phone {
@@ -16138,12 +16177,22 @@ html.has-page-preloader body.page-ready .site-preloader {
   .page-project-marcellus .project-detail-storytelling__side .project-detail-callout {
     margin-bottom: 3.5rem;
     text-align: right;
+    position: relative;
   }
   .page-project-marcellus .project-detail-storytelling__side .project-detail-callout__line {
     width: 100%;
+    opacity: 0.5;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(90deg, #d9a852 34.62%, #021040 100%);
+  }
+  .page-project-marcellus .project-detail-storytelling__side .project-detail-callout__line--reverse {
+    position: absolute;
+    right: 0;
+    width: 150%;
     height: 1px;
-    margin-bottom: 0.625rem;
-    background: rgba(255, 255, 255, 0.5);
+    opacity: 0.5;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(270deg, #d9a852 34.62%, #021040 100%);
   }
   .page-project-marcellus .project-detail-storytelling__side .project-detail-callout__text {
     margin: 0;
@@ -16674,21 +16723,22 @@ html.has-page-preloader body.page-ready .site-preloader {
   .page-project-marcellus .project-detail-storytelling__main {
     top: 7.81%;
     left: 2.29%;
-    width: 57.97%;
+    width: 59.22%;
     height: auto;
-    aspect-ratio: 1113/1648;
+    aspect-ratio: 1137/1671;
   }
   .page-project-marcellus .project-detail-storytelling__side {
     top: 13.42%;
     right: 9.8%;
     width: 19.53%;
+    left: 74%;
   }
   .page-project-marcellus .project-detail-storytelling__side .project-detail-gold-frame {
     height: auto;
-    aspect-ratio: 375/780;
+    aspect-ratio: 375/2094;
   }
   .page-project-marcellus .project-detail-storytelling .project-detail-narrative-banner {
-    left: 2.29%;
+    left: 3%;
   }
   .page-project-marcellus .project-detail-storytelling .project-detail-narrative-banner--one {
     top: 57.4%;
