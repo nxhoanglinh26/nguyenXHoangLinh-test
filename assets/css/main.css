@@ -11441,6 +11441,42 @@ xo-carousel .carousel-item {
   display: flex;
   gap: 1.75rem;
 }
+.header .header__menu-btn {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.header .header__menu-btn .button-icon,
+.header .header__menu-btn .button-icon__btn {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.header .header__menu-btn svg path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.header .header__menu-btn[aria-expanded=true] svg path:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+.header .header__menu-btn[aria-expanded=true] svg path:nth-child(2) {
+  opacity: 0;
+}
+.header .header__menu-btn[aria-expanded=true] svg path:last-child {
+  transform: translateY(-5px) rotate(-45deg);
+}
+.header .header__menu-btn:focus-visible {
+  outline: 1px solid #f2be61;
+  outline-offset: 2px;
+}
 @media (min-width: 768px) {
   .header {
     padding-bottom: 0;
@@ -11498,6 +11534,48 @@ xo-carousel .carousel-item {
     opacity: 0.5;
     transition: all 0.2s ease;
   }
+}
+
+.project-detail-mobile-nav {
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 6.25rem 1.75rem 3rem;
+  place-items: center;
+  background: transparent;
+  overscroll-behavior: contain;
+  backdrop-filter: blur(1.125rem);
+  -webkit-backdrop-filter: blur(1.125rem);
+}
+.project-detail-mobile-nav[hidden] {
+  display: none;
+}
+.project-detail-mobile-nav nav {
+  position: relative;
+  z-index: 1;
+}
+.project-detail-mobile-nav__list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.project-detail-mobile-nav__list a {
+  color: #f2be61;
+  font-family: "Red Rose", serif;
+  font-size: clamp(2.375rem, 11vw, 3.5rem);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+html.mobile-menu-open {
+  overscroll-behavior: none;
 }
 
 .footer {
@@ -14812,89 +14890,6 @@ html.has-page-preloader body.page-ready .site-preloader {
 .page-project-marcellus .project-detail-media-placeholder--image {
   min-height: 0;
   aspect-ratio: 16/7;
-}
-.page-project-marcellus .header .header__wrap {
-  position: relative;
-  z-index: 2;
-}
-.page-project-marcellus .header .header__menu-btn {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-.page-project-marcellus .header .header__menu-btn .button-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-.page-project-marcellus .header .header__menu-btn .button-icon__btn {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-.page-project-marcellus .header .header__menu-btn svg path {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 200ms ease, transform 200ms ease;
-}
-.page-project-marcellus .header .header__menu-btn[aria-expanded=true] svg path:first-child {
-  transform: translateY(5px) rotate(45deg);
-}
-.page-project-marcellus .header .header__menu-btn[aria-expanded=true] svg path:nth-child(2) {
-  opacity: 0;
-}
-.page-project-marcellus .header .header__menu-btn[aria-expanded=true] svg path:last-child {
-  transform: translateY(-5px) rotate(-45deg);
-}
-.page-project-marcellus .header .header__menu-btn:focus-visible {
-  outline: 1px solid var(--project-detail-gold-light);
-  outline-offset: 2px;
-}
-.page-project-marcellus .project-detail-mobile-nav {
-  position: fixed;
-  z-index: 99;
-  inset: 0;
-  display: grid;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 6.25rem 1.75rem 3rem;
-  place-items: center;
-  background: transparent;
-  overscroll-behavior: contain;
-  backdrop-filter: blur(1.125rem);
-  -webkit-backdrop-filter: blur(1.125rem);
-}
-.page-project-marcellus .project-detail-mobile-nav[hidden] {
-  display: none;
-}
-.page-project-marcellus .project-detail-mobile-nav nav {
-  position: relative;
-  z-index: 1;
-}
-.page-project-marcellus .project-detail-mobile-nav__list {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-.page-project-marcellus .project-detail-mobile-nav__list a {
-  color: var(--project-detail-gold-light);
-  font-family: "Red Rose", serif;
-  font-size: clamp(2.375rem, 11vw, 3.5rem);
-  line-height: 1;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-.page-project-marcellus html.mobile-menu-open {
-  overscroll-behavior: none;
 }
 .page-project-marcellus .project-detail-gold-frame {
   position: relative;
