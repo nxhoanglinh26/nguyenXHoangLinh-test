@@ -1121,15 +1121,24 @@
     &__title {
       font-size: rem(56px);
       line-height: 1;
+
+       margin: 0;
+        color: var(--project-detail-gold-light);
+        font-family: "Red Rose", serif;
+        font-size: rem(56px);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        text-transform: uppercase;
     }
 
     &__word {
       &--2 {
-        padding-left: 17.68%;
+        padding-left: 27.68%;
       }
 
       &--3 {
-        padding-left: 10.71%;
+        padding-left: 16.71%;
       }
     }
 
@@ -1292,10 +1301,10 @@
         width: 100%;
         height: auto;
         aspect-ratio: 155 / 322;
-        padding: rem(4px);
-        border: 1px solid rgba(217, 168, 82, 0.5);
-        border-radius: rem(12px);
-        background: #05070d;
+        // padding: rem(4px);
+        // border: 1px solid rgba(217, 168, 82, 0.5);
+        // border-radius: rem(12px);
+        // background: #05070d;
       }
 
       &:nth-child(1) {
@@ -1303,6 +1312,7 @@
         left: 5.33%;
 
         .project-detail-gold-frame {
+          aspect-ratio:155/1067;
           > .project-detail-media-placeholder {
             overflow-x: hidden;
             overflow-y: auto;
@@ -1853,11 +1863,11 @@ font-family: "Red Rose";
         display: block;
 
         &--2 {
-          padding-left: 12%;
+          padding-left: 74%;
         }
 
         &--3 {
-          padding-left: 20%;
+          padding-left: 48%;
         }
       }
 
@@ -2141,6 +2151,9 @@ font-family: "Red Rose";
       &__col:nth-child(1) {
         top: 12.7871%;
         left: 40.4167%;
+        .project-detail-gold-frame {
+          aspect-ratio: 368 / 2529;
+        }
       }
 
       &__col:nth-child(2) {
@@ -2161,10 +2174,10 @@ font-family: "Red Rose";
       .project-detail-gold-frame {
         width: 100%;
         height: auto;
-        padding: rem(11px);
-        border: 1px solid rgba(217, 168, 82, 0.5);
-        border-radius: rem(24px);
-        background: #05070d;
+        // padding: rem(11px);
+        // border: 1px solid rgba(217, 168, 82, 0.5);
+        // border-radius: rem(24px);
+        // background: #05070d;
         aspect-ratio: 368 / 764;
       }
 
@@ -2449,6 +2462,14 @@ font-family: "Red Rose";
       }
 
       &__title {
+         margin: 0;
+        color: var(--project-detail-gold-light);
+        font-family: "Red Rose", serif;
+  
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+        text-transform: uppercase;
         font-size: clamp(rem(72px), 8.33vw, rem(160px));
       }
 

@@ -15704,12 +15704,20 @@ html.has-page-preloader body.page-ready .site-preloader {
 .page-project-marcellus .project-detail-pdp__title {
   font-size: 3.5rem;
   line-height: 1;
+  margin: 0;
+  color: var(--project-detail-gold-light);
+  font-family: "Red Rose", serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 .page-project-marcellus .project-detail-pdp__word--2 {
-  padding-left: 17.68%;
+  padding-left: 27.68%;
 }
 .page-project-marcellus .project-detail-pdp__word--3 {
-  padding-left: 10.71%;
+  padding-left: 16.71%;
 }
 .page-project-marcellus .project-detail-pdp__display {
   top: 33.64%;
@@ -15843,14 +15851,13 @@ html.has-page-preloader body.page-ready .site-preloader {
   width: 100%;
   height: auto;
   aspect-ratio: 155/322;
-  padding: 0.25rem;
-  border: 1px solid rgba(217, 168, 82, 0.5);
-  border-radius: 0.75rem;
-  background: #05070d;
 }
 .page-project-marcellus .project-detail-responsive__col:nth-child(1) {
   top: 14.47%;
   left: 5.33%;
+}
+.page-project-marcellus .project-detail-responsive__col:nth-child(1) .project-detail-gold-frame {
+  aspect-ratio: 155/1067;
 }
 .page-project-marcellus .project-detail-responsive__col:nth-child(1) .project-detail-gold-frame > .project-detail-media-placeholder {
   overflow-x: hidden;
@@ -16265,10 +16272,10 @@ html.has-page-preloader body.page-ready .site-preloader {
     display: block;
   }
   .page-project-marcellus .project-detail-pdp__word--2 {
-    padding-left: 12%;
+    padding-left: 74%;
   }
   .page-project-marcellus .project-detail-pdp__word--3 {
-    padding-left: 20%;
+    padding-left: 48%;
   }
   .page-project-marcellus .project-detail-pdp__display {
     position: absolute;
@@ -16496,6 +16503,9 @@ html.has-page-preloader body.page-ready .site-preloader {
     top: 12.7871%;
     left: 40.4167%;
   }
+  .page-project-marcellus .project-detail-responsive__col:nth-child(1) .project-detail-gold-frame {
+    aspect-ratio: 368/2529;
+  }
   .page-project-marcellus .project-detail-responsive__col:nth-child(2) {
     top: 20.6658%;
     left: 19.1667%;
@@ -16511,10 +16521,6 @@ html.has-page-preloader body.page-ready .site-preloader {
   .page-project-marcellus .project-detail-responsive .project-detail-gold-frame {
     width: 100%;
     height: auto;
-    padding: 0.6875rem;
-    border: 1px solid rgba(217, 168, 82, 0.5);
-    border-radius: 1.5rem;
-    background: #05070d;
     aspect-ratio: 368/764;
   }
   .page-project-marcellus .project-detail-responsive__col:nth-child(1) .project-detail-media-placeholder {
@@ -16728,6 +16734,13 @@ html.has-page-preloader body.page-ready .site-preloader {
     left: 1.67%;
   }
   .page-project-marcellus .project-detail-pdp__title {
+    margin: 0;
+    color: var(--project-detail-gold-light);
+    font-family: "Red Rose", serif;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+    text-transform: uppercase;
     font-size: clamp(4.5rem, 8.33vw, 10rem);
   }
   .page-project-marcellus .project-detail-pdp__display {
