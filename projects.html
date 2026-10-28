@@ -18,11 +18,13 @@
           percent.textContent = "100%";
           percent.setAttribute("aria-valuenow", "100");
         }
-        document.querySelectorAll(".header, .project-hero h1").forEach((element) => {
-          element.style.removeProperty("opacity");
-          element.style.removeProperty("visibility");
-          element.style.removeProperty("transform");
-        });
+        document
+          .querySelectorAll(".header, .project-hero h1")
+          .forEach((element) => {
+            element.style.removeProperty("opacity");
+            element.style.removeProperty("visibility");
+            element.style.removeProperty("transform");
+          });
         if (preloader) {
           preloader.dataset.complete = "true";
           window.setTimeout(() => preloader.remove(), 500);
@@ -31,28 +33,69 @@
       }, 20000);
     </script>
     <meta name="format-detection" content="telephone=no" />
+    <link rel="shortcut icon" href="assets/img/svg/logo.svg" type="favicon" />
     <link
-      rel="shortcut icon"
-      href="assets/img/svg/logo.svg"
-      type="favicon"
-    />    <link rel="preload" as="image" href="assets/img/featured.png" media="(max-width: 767px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/img/featured_des.png" media="(min-width: 768px)" fetchpriority="high" />
+      rel="preload"
+      as="image"
+      href="assets/img/featured.png"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/featured_des.png"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="assets/css/main.css" />
     <title>Featured Work | Ng X Hoang Linh</title>
   </head>
   <body class="body-load-done" data-page="projects">
-    <div class="site-preloader" data-site-preloader role="status" aria-live="polite">
-      <div class="site-preloader__image" data-preloader-image aria-hidden="true">
+    <div
+      class="site-preloader"
+      data-site-preloader
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        class="site-preloader__image"
+        data-preloader-image
+        aria-hidden="true"
+      >
         <picture>
-          <source media="(min-width: 768px)" srcset="assets/img/featured_des.png" />
-          <img src="assets/img/featured.png" alt="" fetchpriority="high" decoding="async" />
+          <source
+            media="(min-width: 768px)"
+            srcset="assets/img/featured_des.png"
+          />
+          <img
+            src="assets/img/featured.png"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
         </picture>
       </div>
-      <img class="site-preloader__brand" data-preloader-brand src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg" alt="" aria-hidden="true" />
-      <p class="site-preloader__percent" data-preloader-percent role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</p>
+      <img
+        class="site-preloader__brand"
+        data-preloader-brand
+        src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <p
+        class="site-preloader__percent"
+        data-preloader-percent
+        role="progressbar"
+        aria-label="Page loading progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        0%
+      </p>
     </div>
     <div class="page-wrapper page-projects">
-
       <!-- Header -->
       <header class="header">
         <div class="header__fixHeight"></div>
@@ -212,61 +255,188 @@
       <main>
         <section class="project-hero" aria-labelledby="project-hero-title">
           <picture class="project-hero__media" aria-hidden="true">
-            <source media="(min-width: 768px)" srcset="assets/img/featured_des.png" />
-            <img src="assets/img/featured.png" alt="" fetchpriority="high" decoding="async" />
+            <source
+              media="(min-width: 768px)"
+              srcset="assets/img/featured_des.png"
+            />
+            <img
+              src="assets/img/featured.png"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
           </picture>
           <div class="project-hero__shade" aria-hidden="true"></div>
           <h1 id="project-hero-title">Featured Work</h1>
         </section>
 
-        <section class="project-listing" id="projects" aria-label="Selected projects" data-dark>
-
-          
+        <section
+          class="project-listing"
+          id="projects"
+          aria-label="Selected projects"
+          data-dark
+        >
           <article class="project-card">
-            <a class="project-card__art" href="project-marcellus.html" aria-label="View Marcellus Cognac E-commerce Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-4.png" alt="" loading="lazy" decoding="async" />
-              <img class="project-card__preview" src="assets/img/featured-4.png" alt="" loading="lazy" decoding="async" />
+            <a
+              class="project-card__art"
+              href="project-marcellus.html"
+              aria-label="View Marcellus Cognac E-commerce Website"
+            >
+              <img
+                class="project-card__backdrop"
+                src="assets/img/featured-bg-4.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="project-card__preview"
+                src="assets/img/featured-4.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </a>
-            <h2><span>4.</span> Marcellus Cognac E-commerce Website</h2>
+            <h2><span>1.</span> Marcellus Cognac E-commerce Website</h2>
           </article>
 
           <article class="project-card">
-            <a class="project-card__art" href="https://beta.landbase.vn/" target="_blank" rel="noopener noreferrer" aria-label="View LandBase Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-2.png" alt="" loading="lazy" decoding="async" />
-              <img class="project-card__preview" src="assets/img/featured-2.png" alt="" loading="lazy" decoding="async" />
+            <a
+              class="project-card__art"
+              href="https://beta.landbase.vn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View LandBase Website"
+            >
+              <img
+                class="project-card__backdrop"
+                src="assets/img/featured-bg-2.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="project-card__preview"
+                src="assets/img/featured-2.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </a>
             <h2><span>2.</span> LandBase Website</h2>
           </article>
           <article class="project-card">
-            <a class="project-card__art" href="https://stylist-theme-qgx80wjf.myshopify.com/" target="_blank" rel="noopener noreferrer" aria-label="View Stylist Hair Salon E-commerce Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-1.png" alt="" loading="lazy" decoding="async" />
-              <img class="project-card__preview" src="assets/img/featured-1.png" alt="" loading="lazy" decoding="async" />
+            <a
+              class="project-card__art"
+              href="https://stylist-theme-qgx80wjf.myshopify.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Stylist Hair Salon E-commerce Website"
+            >
+              <img
+                class="project-card__backdrop"
+                src="assets/img/featured-bg-1.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="project-card__preview"
+                src="assets/img/featured-1.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </a>
             <h2><span>1.</span> Stylist Hair Salon E-commerce Website</h2>
           </article>
 
           <article class="project-card">
-            <a class="project-card__art" href="https://occhio-store-newdemo.myshopify.com/" target="_blank" rel="noopener noreferrer" aria-label="View Occhio Lamp E-commerce Website">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-3.png" alt="" loading="lazy" decoding="async" />
-              <img class="project-card__preview" src="assets/img/featured-3.png" alt="" loading="lazy" decoding="async" />
+            <a
+              class="project-card__art"
+              href="https://occhio-store-newdemo.myshopify.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Occhio Lamp E-commerce Website"
+            >
+              <img
+                class="project-card__backdrop"
+                src="assets/img/featured-bg-3.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="project-card__preview"
+                src="assets/img/featured-3.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </a>
             <h2><span>3.</span> Occhio Lamp E-commerce Website</h2>
           </article>
 
           <article class="project-card">
-            <div class="project-card__art">
-              <img class="project-card__backdrop" src="assets/img/featured-bg-5.png" alt="" loading="lazy" decoding="async" />
-              <img class="project-card__preview" src="assets/img/featured-5.png" alt="" loading="lazy" decoding="async" />
-            </div>
+            <a
+              class="project-card__art"
+              href="https://tattered-liver-a6f.notion.site/UX-Case-Study-Educate-users-how-to-effectively-manage-spending-ee620000c0b84cd8be800ddf6aa5e20b"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Money Lover UX Case Study"
+            >
+              <div class="project-card__art">
+                <img
+                  class="project-card__backdrop"
+                  src="assets/img/featured-bg-6.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="project-card__preview project-card__preview--none-border"
+                  src="assets/img/featured-6.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+            <h2><span>4.</span> Money Lover UX Case Study</h2>
+          </article>
+
+          <article class="project-card">
+            <a
+              class="project-card__art"
+              href="https://boostify-petpaw.myshopify.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Money Lover UX Case Study"
+            >
+              <div class="project-card__art">
+                <img
+                  class="project-card__backdrop"
+                  src="assets/img/featured-bg-5.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="project-card__preview "
+                  src="assets/img/featured-5.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
             <h2><span>5.</span> Mivo Pet Store E-commerce Website</h2>
           </article>
         </section>
       </main>
       <!-- Footer -->
-      <footer class="footer " data-dark id="contact-ft">
+      <footer class="footer" data-dark id="contact-ft">
         <div class="video-bg">
-
-
           <video
             class="footer__video"
             autoplay

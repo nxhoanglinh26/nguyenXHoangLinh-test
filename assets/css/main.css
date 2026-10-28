@@ -14759,6 +14759,9 @@ html.has-page-preloader body.page-ready .site-preloader {
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
+.page-projects .project-card__preview--none-border {
+  background-image: none;
+}
 .page-projects .project-card h2 {
   display: flex;
   gap: 0;
