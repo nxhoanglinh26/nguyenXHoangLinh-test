@@ -2135,4 +2135,104 @@ const projectStylistJS = () => {
     );
     io.observe(video);
   });
+
+  // 5. Image row carousel: swipe, drag, trackpad, click or arrow keys move
+  //    the next image to the center, where it grows to the large size
+  wrapper.querySelectorAll("[data-stylist-carousel]").forEach((row) => {
+    const slides = Array.from(row.querySelectorAll(".stylist-works__row-img"));
+    if (slides.length < 2) return;
+    let index = Math.max(0, slides.findIndex((s) => s.classList.contains("is-active")));
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let dragging = false;
+    let moved = false;
+    let pointerId = null;
+    let wheelSum = 0;
+    let wheelLock = 0;
+
+    const go = (i) => {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      row.style.setProperty("--row-i", index);
+      slides.forEach((s, n) => {
+        s.classList.toggle("is-active", n === index);
+        s.setAttribute("aria-current", n === index ? "true" : "false");
+      });
+    };
+    const setDrag = (px) => row.style.setProperty("--row-drag", `${px}px`);
+    const threshold = () => Math.min(80, row.clientWidth * 0.12);
+
+    row.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      moved = false;
+      dragging = true;
+      pointerId = e.pointerId;
+    });
+    row.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dx = e.clientX - startX;
+      if (!moved) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - startY) > Math.abs(dx)) {
+          dragging = false; // vertical gesture: let the page scroll
+          return;
+        }
+        moved = true;
+        row.classList.add("is-dragging");
+        try {
+          row.setPointerCapture(pointerId);
+        } catch (err) {}
+      }
+      const atEdge = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
+      setDrag(atEdge ? dx * 0.3 : dx);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      row.classList.remove("is-dragging");
+      setDrag(0);
+      if (moved && Math.abs(dx) > threshold()) go(index + (dx < 0 ? 1 : -1));
+    };
+    row.addEventListener("pointerup", end);
+    row.addEventListener("pointercancel", end);
+    row.addEventListener("lostpointercapture", end);
+
+    // A click on a side image brings it to the center (ignored after a drag)
+    slides.forEach((s, n) =>
+      s.addEventListener("click", () => {
+        if (moved) return;
+        go(n);
+      }),
+    );
+
+    // Two-finger horizontal trackpad swipe
+    row.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        const now = Date.now();
+        if (now < wheelLock) return;
+        wheelSum += e.deltaX;
+        if (Math.abs(wheelSum) > 40) {
+          go(index + (wheelSum > 0 ? 1 : -1));
+          wheelSum = 0;
+          wheelLock = now + 650;
+        }
+      },
+      { passive: false },
+    );
+
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(index + 1);
+      else if (e.key === "ArrowLeft") go(index - 1);
+      else return;
+      e.preventDefault();
+    });
+
+    go(index);
+  });
 };

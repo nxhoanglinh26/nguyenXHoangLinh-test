@@ -71,7 +71,7 @@
       media="(min-width: 992px)"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="assets/css/main.css?v=stylist-7" />
+    <link rel="stylesheet" href="assets/css/main.css?v=stylist-8" />
     <title>
       Stylist — Shopify Theme for Hair Salons | Ng X Hoang Linh
     </title>
@@ -841,10 +841,12 @@
             <img class="stylist-works__bg-top" src="assets/img/stylist/product-top.jpg" alt="" loading="lazy" decoding="async" />
             <div class="stylist-container">
               <h3 class="stylist-works__product-title stylist-type-h1" data-project-reveal>Product-first journey for hair care needs</h3>
-              <div class="stylist-works__image-row">
-                <img class="stylist-works__row-img stylist-works__row-img--1" data-project-reveal src="assets/img/stylist/image-row-01.jpg" alt="Stylist shop: hair care collection" loading="lazy" decoding="async" width="672" height="420" />
-                <img class="stylist-works__row-img stylist-works__row-img--2" data-project-reveal src="assets/img/stylist/image-row-02.jpg" alt="Stylist shop: product detail" loading="lazy" decoding="async" width="872" height="545" />
-                <img class="stylist-works__row-img stylist-works__row-img--3" data-project-reveal src="assets/img/stylist/image-row-03.jpg" alt="Stylist shop: cart" loading="lazy" decoding="async" width="672" height="420" />
+              <div class="stylist-works__image-row" data-stylist-carousel data-project-reveal role="region" aria-roledescription="carousel" aria-label="Stylist shop screens. Swipe, drag or use the arrow keys to browse." tabindex="0">
+                <div class="stylist-works__row-track">
+                  <img draggable="false" class="stylist-works__row-img" src="assets/img/stylist/image-row-01.jpg" alt="Stylist shop: hair care collection" loading="lazy" decoding="async" width="672" height="420" />
+                  <img draggable="false" class="stylist-works__row-img is-active" src="assets/img/stylist/image-row-02.jpg" alt="Stylist shop: product detail" loading="lazy" decoding="async" width="872" height="545" />
+                  <img draggable="false" class="stylist-works__row-img" src="assets/img/stylist/image-row-03.jpg" alt="Stylist shop: cart" loading="lazy" decoding="async" width="672" height="420" />
+                </div>
               </div>
               <div class="stylist-works__shop">
                 <div class="stylist-works__shop-col stylist-works__shop-col--1">
@@ -923,6 +925,6 @@
     <script src="assets/lib/greensock/GSAP.min.js"></script>
     <script src="assets/lib/greensock/ScrollTrigger.min.js"></script>
     <script src="assets/lib/headroom/headroom.js"></script>
-    <script src="assets/js/function-js.js?v=stylist-7"></script>
+    <script src="assets/js/function-js.js?v=stylist-8"></script>
   </body>
 </html>
