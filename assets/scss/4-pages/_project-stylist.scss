@@ -20,9 +20,9 @@ $st-dk: 1200px;
     @return 0;
   }
   @if $px < 0 {
-    @return max(#{math.div($px, $st-design) * 100}vw, #{st-r($px)});
+    @return max(calc((100vw - var(--stylist-sb, 0px)) * #{math.div($px, $st-design)}), #{st-r($px)});
   }
-  @return min(#{math.div($px, $st-design) * 100}vw, #{st-r($px)});
+  @return min(calc((100vw - var(--stylist-sb, 0px)) * #{math.div($px, $st-design)}), #{st-r($px)});
 }
 
 @mixin st-dk {
@@ -41,7 +41,7 @@ $st-dk: 1200px;
   letter-spacing: math.div($mls, $ms) * 1em;
 
   @include st-dk {
-    font-size: clamp(#{st-r($ms)}, #{math.div($ds, $st-design) * 100}vw, #{st-r($ds)});
+    font-size: clamp(#{st-r($ms)}, calc((100vw - var(--stylist-sb, 0px)) * #{math.div($ds, $st-design)}), #{st-r($ds)});
     line-height: math.div($dl, $ds);
     letter-spacing: math.div($dls, $ds) * 1em;
   }
@@ -53,8 +53,9 @@ $st-dk: 1200px;
   font-size: st-r($ms);
   line-height: math.div($ml, $ms);
 
+  // Scales with the 1920 layout (so lines break as in Figma), never below the mobile size
   @include st-dk {
-    font-size: st-r($ds);
+    font-size: clamp(#{st-r($ms)}, calc((100vw - var(--stylist-sb, 0px)) * #{math.div($ds, $st-design)}), #{st-r($ds)});
     line-height: math.div($dl, $ds);
   }
 }
@@ -114,6 +115,13 @@ $st-dk: 1200px;
   video {
     display: block;
     max-width: 100%;
+  }
+
+  // The site-wide rule "img { width: 100%; height: 100%; object-fit: cover }"
+  // must not stretch this page's images: each one sets its own height.
+  img {
+    height: auto;
+    object-fit: fill;
   }
 
   p,
@@ -342,8 +350,10 @@ $st-dk: 1200px;
     font-family: "Tenor Sans", serif;
     font-size: st-r(14);
     line-height: math.div(16, 14);
+    font-weight: 400;
     text-transform: uppercase;
     text-decoration: none;
+    -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease;
 
     &:hover {
@@ -381,8 +391,8 @@ $st-dk: 1200px;
       padding-block: st-d(32);
     }
 
-    &--last {
-      border-bottom: 0;
+    &:first-child {
+      border-top: 1px solid rgba(26, 12, 7, 0.15);
     }
   }
 
@@ -526,7 +536,8 @@ $st-dk: 1200px;
     }
   }
 
-  .stylist-about__lead-muted {
+  // Scroll text fill (02, 14, 17): words go from muted to primary as you scroll
+  [data-stylist-fill] .stylist-fill__w {
     color: var(--color-text-muted);
   }
 
@@ -711,7 +722,22 @@ $st-dk: 1200px;
     left: 0;
     width: 99.83%;
     height: 49.67%;
-    object-fit: fill;
+
+    img,
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    // Figma: 1px white 30% stroke, inside
+    polygon {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.3);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
 
     &--1 {
       top: 0;
@@ -724,17 +750,21 @@ $st-dk: 1200px;
     }
   }
 
+  // Dashed guides from the side corners of the top shape to the bottom shape
   .stylist-mental__connector {
     position: absolute;
-    top: 25%;
-    height: 49.8%;
-    border-left: 1px solid rgba(26, 12, 7, 0.1);
+    top: 24.83%;
+    width: 1px;
+    height: 50.34%;
+    background-image: linear-gradient(to bottom, rgba(26, 12, 7, 0.1) 50%, transparent 50%);
+    background-size: 1px 12px;
 
     &--left {
-      left: 0.83%;
+      left: 0;
     }
     &--right {
-      right: 0.83%;
+      left: 99.83%;
+      transform: translateX(-100%);
     }
   }
 
@@ -1230,6 +1260,12 @@ $st-dk: 1200px;
     }
   }
 
+  .stylist-matrix__desc {
+    @include st-dk {
+      max-width: st-d(594);
+    }
+  }
+
   .stylist-matrix__media {
     aspect-ratio: 335 / 419;
     overflow: hidden;
@@ -1610,7 +1646,6 @@ $st-dk: 1200px;
 
     &--right {
       left: st-r(194);
-      transform: scaleX(-1);
 
       @include st-dk {
         left: st-d(1458);
@@ -1676,6 +1711,7 @@ $st-dk: 1200px;
   .stylist-overview__title {
     @include st-dk {
       width: st-d(1076);
+      text-align: center;
     }
   }
 
@@ -1796,40 +1832,54 @@ $st-dk: 1200px;
     object-fit: cover;
   }
 
-  .stylist-works__part--hmw1,
-  .stylist-works__part--gallery {
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        #1a0c07 0%,
-        rgba(26, 12, 7, 0.5) 25%,
-        rgba(26, 12, 7, 0) 50%,
-        rgba(26, 12, 7, 0.5) 75%,
-        #1a0c07 100%
-      );
-    }
-  }
-
-  .stylist-works__bg--top {
-    height: auto;
+  // The exported background images already include Figma's dark top/bottom fade.
+  // 23.2 and 23.3: "Background / Body" fills the top part, "Background / Top" sits right under it.
+  .stylist-works__bg--body {
     bottom: auto;
-    aspect-ratio: auto;
+    height: var(--bg-body-h);
   }
 
-  .stylist-works__bg-bottom {
+  .stylist-works__bg-top {
     position: absolute;
     left: 50%;
-    bottom: 0;
+    top: var(--bg-body-h);
     width: max(100%, #{st-r(1920)});
     max-width: none;
+    height: st-r(1053);
+    object-fit: cover;
     transform: translateX(-50%);
 
     @include st-dk {
       width: 100%;
+      height: st-d(1053);
     }
+  }
+
+  .stylist-works__part--services {
+    --bg-body-h: #{st-r(2566)};
+
+    @include st-dk {
+      --bg-body-h: #{st-d(3672)};
+    }
+  }
+
+  .stylist-works__part--product {
+    --bg-body-h: #{st-r(3818)};
+
+    @include st-dk {
+      --bg-body-h: #{st-d(5785)};
+    }
+  }
+
+  .stylist-rule--on-dark {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .stylist-text-gradient {
+    background: linear-gradient(180deg, #ffc7a5 0%, #1a0c07 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .stylist-works__label {
@@ -1842,13 +1892,9 @@ $st-dk: 1200px;
     }
   }
 
+  // Figma: dot + label in white, eyebrow layer at 60%
   .stylist-works__eyebrow {
-    width: fit-content;
-    background: linear-gradient(90deg, #ffc7a5 0%, #1a0c07 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    opacity: 0.6;
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .stylist-works__line {
@@ -1871,7 +1917,7 @@ $st-dk: 1200px;
 
     h3 {
       @include st-dk {
-        width: st-d(336);
+        width: st-d(348);
       }
     }
 
@@ -1963,6 +2009,7 @@ $st-dk: 1200px;
     @include st-dk {
       display: block;
       position: absolute;
+      z-index: 1;
       left: st-d(148);
       top: st-d(986);
       width: st-d(871);
@@ -2384,9 +2431,18 @@ $st-dk: 1200px;
 .page-project-stylist .stylist-consequences__flower {
   left: st-r(107);
   top: st-r(374);
+  transform: scaleX(-1);
 
   @include st-dk {
     left: st-d(1412);
     top: st-d(584);
+  }
+}
+
+// 23.1 intro text: a little wider than Figma's 490 so "Shop" stays on line 2 as in the design
+// (the browser's Inter runs slightly wider than Figma's)
+.page-project-stylist .stylist-works__part--hmw1 .stylist-works__intro p {
+  @include st-dk {
+    width: st-d(504);
   }
 }

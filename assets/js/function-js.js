@@ -1961,6 +1961,65 @@ const projectStylistJS = () => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
+  // 0. Scrollbar width, so the fluid desktop sizes match the 1920 design
+  //    (100vw includes the scrollbar; Figma frames do not)
+  const setScrollbar = () =>
+    document.documentElement.style.setProperty(
+      "--stylist-sb",
+      `${window.innerWidth - document.documentElement.clientWidth}px`,
+    );
+  setScrollbar();
+  window.addEventListener("resize", setScrollbar);
+  // the scrollbar appears only after the preloader unlocks scrolling
+  if ("ResizeObserver" in window)
+    new ResizeObserver(setScrollbar).observe(document.documentElement);
+
+  // 0b. Scroll text fill (02 lead, 14 quote, 17 statement):
+  //     every word starts in muted colour and turns primary as you scroll
+  const fillTargets = wrapper.querySelectorAll("[data-stylist-fill]");
+  if (fillTargets.length && window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    const splitWords = (el) => {
+      [...el.childNodes].forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const w = document.createElement("span");
+              w.className = "stylist-fill__w";
+              w.textContent = part;
+              frag.appendChild(w);
+            }
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          splitWords(node);
+        }
+      });
+    };
+    const primary =
+      getComputedStyle(wrapper).getPropertyValue("--color-text-primary").trim() ||
+      "#1a0c07";
+    fillTargets.forEach((el) => {
+      splitWords(el);
+      const words = el.querySelectorAll(".stylist-fill__w");
+      gsap.to(words, {
+        color: primary,
+        ease: "none",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 80%",
+          end: "bottom 45%",
+          scrub: 0.5,
+        },
+      });
+    });
+  }
+
   // 1. Scroll reveal (same motion as Marcellus)
   if (window.gsap && window.ScrollTrigger && !reduceMotion) {
     gsap.registerPlugin(ScrollTrigger);
