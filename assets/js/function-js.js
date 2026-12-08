@@ -1908,6 +1908,7 @@ document.addEventListener("DOMContentLoaded", () => {
   anchorScroll();
   projectsFooterCover();
   projectMarcellusJS();
+  projectStylistJS();
 
   // Use FontFaceObserver for better font ready detection (optional improvement)
   // const font = new FontFaceObserver("YourFontName");
@@ -1949,4 +1950,130 @@ const projectMarcellusJS = () => {
   });
 
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+};
+
+// ── Project Stylist: scroll reveal, user-group tabs, header colour, video ──
+const projectStylistJS = () => {
+  const wrapper = document.querySelector(".page-project-stylist");
+  if (!wrapper) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  // 1. Scroll reveal (same motion as Marcellus)
+  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    wrapper.querySelectorAll("[data-project-reveal]").forEach((el) => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 32 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        },
+      );
+    });
+    window.addEventListener("load", () => ScrollTrigger.refresh(), {
+      once: true,
+    });
+  }
+
+  // 2. User-group tabs (WAI-ARIA tabs, automatic activation)
+  wrapper.querySelectorAll("[data-stylist-tabs]").forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+    const images = [...root.querySelectorAll("[data-tab-image]")];
+
+    const select = (tab, moveFocus) => {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      const panelId = tab.getAttribute("aria-controls");
+      panels.forEach((p) => {
+        const on = p.id === panelId;
+        p.hidden = !on;
+        p.classList.toggle("is-active", on);
+        p.classList.remove("is-entering");
+        if (on) {
+          void p.offsetWidth; // restart the fade
+          p.classList.add("is-entering");
+        }
+      });
+      const key = document.getElementById(panelId)?.dataset.tab;
+      images.forEach((img) =>
+        img.classList.toggle("is-active", img.dataset.tabImage === key),
+      );
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight")
+          next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft")
+          next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+
+    // Load the other tab images early so switching has no blank frame
+    images.forEach((img) => img.removeAttribute("loading"));
+  });
+
+  // 3. Header colour: dark logo/menu over light sections
+  const header = document.querySelector(".header");
+  const lightSections = wrapper.querySelectorAll("main [data-light]");
+  const darkSections = wrapper.querySelectorAll("main [data-dark]");
+  if (header && lightSections.length) {
+    const hits = (list, y) =>
+      [...list].some((s) => {
+        const b = s.getBoundingClientRect();
+        return b.top <= y && b.bottom > y;
+      });
+    const sync = () => {
+      const b = header.getBoundingClientRect();
+      const y = b.top + b.height / 2;
+      header.toggleAttribute(
+        "data-on-light",
+        hits(lightSections, y) && !hits(darkSections, y),
+      );
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+  }
+
+  // 4. MacBook video: load and play only while on screen
+  wrapper.querySelectorAll("[data-stylist-video]").forEach((video) => {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (video.preload === "none") {
+            video.preload = "auto";
+            video.load();
+          }
+          const p = video.play();
+          if (p && p.catch) p.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(video);
+  });
 };

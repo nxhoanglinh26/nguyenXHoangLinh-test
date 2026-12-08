@@ -1,0 +1,2392 @@
+@use "sass:math";
+
+// =====================================================================
+// Project page: Stylist (UX case study)
+// Source: Figma "Stylist-Code" — desktop frame 1:1416 (1920), mobile 1:2151 (375)
+// Mobile layout is the default; desktop layout starts at 1200px.
+// Desktop sizes scale with the viewport from the 1920 design and stop growing at 1920.
+// =====================================================================
+
+$st-design: 1920;
+$st-dk: 1200px;
+
+@function st-r($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Desktop size: scales with the viewport, capped at the 1920 design size
+@function st-d($px) {
+  @if $px == 0 {
+    @return 0;
+  }
+  @if $px < 0 {
+    @return max(#{math.div($px, $st-design) * 100}vw, #{st-r($px)});
+  }
+  @return min(#{math.div($px, $st-design) * 100}vw, #{st-r($px)});
+}
+
+@mixin st-dk {
+  @media (min-width: $st-dk) {
+    @content;
+  }
+}
+
+// Tenor Sans display/heading styles (uppercase)
+@mixin st-tenor($ms, $ml, $mls, $ds, $dl, $dls) {
+  font-family: "Tenor Sans", serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: st-r($ms);
+  line-height: math.div($ml, $ms);
+  letter-spacing: math.div($mls, $ms) * 1em;
+
+  @include st-dk {
+    font-size: clamp(#{st-r($ms)}, #{math.div($ds, $st-design) * 100}vw, #{st-r($ds)});
+    line-height: math.div($dl, $ds);
+    letter-spacing: math.div($dls, $ds) * 1em;
+  }
+}
+
+// Inter text styles (switch size at the desktop breakpoint)
+@mixin st-inter($ms, $ml, $ds, $dl) {
+  font-family: "Inter", sans-serif;
+  font-size: st-r($ms);
+  line-height: math.div($ml, $ms);
+
+  @include st-dk {
+    font-size: st-r($ds);
+    line-height: math.div($dl, $ds);
+  }
+}
+
+.page-project-stylist {
+  // Figma variables (collection "Color")
+  --color-text-primary: #1a0c07;
+  --color-text-secondary: rgba(26, 12, 7, 0.6);
+  --color-text-muted: rgba(26, 12, 7, 0.3);
+  --color-text-inverse: #ffffff;
+  --color-text-accent: #874c3f;
+  --color-bg-dark: #1a0c07;
+  --color-bg-1: #fef9f4;
+  --color-bg-2: #fef5ec;
+  --color-accent-rust: #7a1d00;
+  --color-border-default: #1a0c07;
+  --color-border-gold: #efc192;
+  --spacing-page-x: #{st-r(20)};
+  --border-width-gold: #{st-r(22)};
+
+  @include st-dk {
+    --spacing-page-x: #{st-d(80)};
+    --border-width-gold: #{st-d(24)};
+  }
+
+  position: relative;
+  overflow: clip;
+  color: var(--color-text-primary);
+  background: var(--color-bg-1);
+
+  main {
+    overflow: clip;
+  }
+
+  main > section {
+    background-color: var(--color-bg-1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption {
+    color: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  // ---------- Header colour over light sections ----------
+  .header {
+    .header__logo path,
+    .header__menu-btn path {
+      transition: fill 0.3s ease, stroke 0.3s ease;
+    }
+
+    .menu-list a {
+      transition: color 0.3s ease;
+    }
+
+    &[data-on-light] {
+      .header__logo path[fill="white"] {
+        fill: var(--color-text-primary);
+      }
+
+      .header__menu-btn path[stroke="white"] {
+        stroke: var(--color-text-primary);
+      }
+
+      .menu-list a {
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  // ---------- Type styles ----------
+  .stylist-type-hero {
+    @include st-tenor(48, 56, -3, 112, 112, -6);
+  }
+  .stylist-type-chapter {
+    @include st-tenor(40, 48, -3, 80, 88, -6);
+  }
+  .stylist-type-stat {
+    @include st-tenor(42, 50, -2, 96, 96, -7);
+  }
+  .stylist-type-h1 {
+    @include st-tenor(28, 36, -1, 56, 64, -3);
+  }
+  .stylist-type-h2 {
+    @include st-tenor(26, 34, -1, 44, 54, -2.5);
+  }
+  .stylist-type-h3 {
+    @include st-tenor(20, 28, -1, 32, 40, -2);
+  }
+  .stylist-type-card {
+    @include st-tenor(18, 26, -1, 28, 32, -1);
+  }
+  .stylist-type-lead {
+    @include st-tenor(18, 26, -1, 28, 42, -1.5);
+  }
+  .stylist-type-h4 {
+    @include st-tenor(17, 25, -1, 22, 30, -1);
+  }
+  .stylist-type-h5 {
+    @include st-tenor(15, 23, -0.5, 18, 24, -0.5);
+  }
+
+  .stylist-eyebrow {
+    @include st-inter(11, 16, 12, 18);
+    display: flex;
+    align-items: center;
+    gap: st-r(8);
+    font-weight: 500;
+    text-transform: uppercase;
+
+    &--accent {
+      color: var(--color-text-accent);
+    }
+  }
+
+  .stylist-eyebrow__dot {
+    flex: none;
+    width: st-r(7);
+    height: st-r(7);
+    background: currentColor;
+  }
+
+  .stylist-type-label {
+    @include st-inter(12, 18, 13, 20);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .stylist-type-body {
+    @include st-inter(14, 22, 15, 24);
+  }
+
+  .stylist-type-body-s {
+    @include st-inter(13, 20, 14, 22);
+  }
+
+  .stylist-type-caption {
+    @include st-inter(12, 18, 13, 20);
+    font-style: italic;
+  }
+
+  .stylist-type-medium {
+    font-weight: 500;
+  }
+
+  .stylist-type-medium-italic {
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .stylist-text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .stylist-text-soft {
+    color: rgba(26, 12, 7, 0.65);
+  }
+
+  .stylist-text-faint {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  // Gold highlighter behind callout text (24px tall per line)
+  .stylist-highlight {
+    background-image: linear-gradient(rgba(239, 193, 146, 0.55), rgba(239, 193, 146, 0.55));
+    background-repeat: no-repeat;
+    background-size: 100% var(--border-width-gold);
+    background-position: 0 50%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  // ---------- Layout helpers ----------
+  .stylist-container {
+    width: 100%;
+    max-width: st-r(1920);
+    margin-inline: auto;
+    padding-inline: var(--spacing-page-x);
+  }
+
+  .stylist-rule {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid rgba(26, 12, 7, 0.15);
+    opacity: 1;
+  }
+
+  .stylist-masked {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .stylist-flower {
+    position: absolute;
+    z-index: 0;
+    height: st-r(745);
+    width: auto;
+    max-width: none;
+    opacity: 0.15;
+    pointer-events: none;
+    filter: blur(10px);
+
+    @include st-dk {
+      height: st-d(745);
+    }
+  }
+
+  .stylist-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(5);
+
+    li {
+      position: relative;
+      padding-left: st-r(12);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: calc(0.5lh - #{st-r(2)});
+        width: st-r(4);
+        height: st-r(4);
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.65;
+      }
+    }
+  }
+
+  .stylist-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: st-r(167);
+    height: st-r(56);
+    color: var(--color-bg-1);
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    background: var(--color-bg-dark);
+    font-family: "Tenor Sans", serif;
+    font-size: st-r(14);
+    line-height: math.div(16, 14);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: var(--color-accent-rust);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-text-primary);
+      outline-offset: st-r(4);
+    }
+  }
+
+  // Shared table (UX barriers, 5 whys)
+  .stylist-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stylist-table__head {
+    padding-bottom: st-r(20);
+    border-bottom: 1px solid rgba(26, 12, 7, 0.15);
+  }
+
+  .stylist-table__row {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+    padding-block: st-r(24);
+    border-bottom: 1px solid rgba(26, 12, 7, 0.15);
+
+    @include st-dk {
+      flex-direction: row;
+      align-items: center;
+      gap: st-d(16);
+      padding-block: st-d(32);
+    }
+
+    &--last {
+      border-bottom: 0;
+    }
+  }
+
+  .stylist-table__title {
+    @include st-dk {
+      flex: none;
+      width: st-d(872);
+      padding-right: st-d(444);
+    }
+  }
+
+  .stylist-table__desc {
+    @include st-dk {
+      width: st-d(528);
+    }
+  }
+
+  .stylist-table__note {
+    margin-top: st-r(12);
+    color: rgba(26, 12, 7, 0.65);
+  }
+
+  // =====================================================================
+  // 01 · Cover  /  23.5 · Closing  /  Chapter dividers
+  // =====================================================================
+  .stylist-cover,
+  .stylist-chapter {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: st-r(20);
+    color: var(--color-text-inverse);
+    text-align: center;
+    overflow: hidden;
+    background: var(--color-bg-dark);
+
+    @include st-dk {
+      padding: st-d(80);
+    }
+  }
+
+  .stylist-cover__bg,
+  .stylist-chapter__bg {
+    position: absolute;
+    inset: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .stylist-cover__title,
+  .stylist-chapter__title {
+    position: relative;
+    z-index: 1;
+    max-width: st-r(335);
+
+    @include st-dk {
+      max-width: st-d(912);
+    }
+  }
+
+  // =====================================================================
+  // 02 · About the project
+  // =====================================================================
+  .stylist-about {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg-1);
+    padding-block: st-r(56);
+
+    @include st-dk {
+      display: flex;
+      min-height: 100vh;
+      padding-block: st-d(80) st-d(60);
+    }
+  }
+
+  .stylist-about__flower {
+    left: st-r(-340);
+    top: st-r(241);
+
+    @include st-dk {
+      left: st-d(-91);
+      top: st-d(498);
+    }
+  }
+
+  .stylist-about__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      flex-direction: row;
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-about__eyebrow {
+    @include st-dk {
+      flex: none;
+      width: st-d(724);
+      height: fit-content;
+      padding-top: st-d(6);
+    }
+  }
+
+  .stylist-about__body {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(40);
+
+    @include st-dk {
+      flex: 1;
+      justify-content: space-between;
+      gap: st-d(40);
+    }
+  }
+
+  .stylist-about__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: st-r(24);
+
+    @include st-dk {
+      gap: st-d(32);
+    }
+  }
+
+  .stylist-about__lead {
+    @include st-dk {
+      padding-right: st-d(131);
+    }
+  }
+
+  .stylist-about__lead-muted {
+    color: var(--color-text-muted);
+  }
+
+  .stylist-about__meta {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      flex-direction: row;
+      align-items: center;
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-about__meta-item {
+    @include st-inter(12, 18, 13, 20);
+    display: flex;
+    gap: st-r(10);
+    text-transform: uppercase;
+
+    @include st-dk {
+      width: st-d(280);
+    }
+
+    dt {
+      font-weight: 500;
+    }
+
+    dd {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-weight: 500;
+    }
+  }
+
+  .stylist-about__meta-note {
+    font-weight: 400;
+    text-transform: none;
+    opacity: 0.5;
+  }
+
+  // =====================================================================
+  // 04 · The number in context
+  // =====================================================================
+  .stylist-context {
+    padding-block: st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+  }
+
+  .stylist-context__inner {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: st-r(32);
+
+    @include st-dk {
+      flex-direction: row;
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-context__media {
+    aspect-ratio: 335 / 419;
+    overflow: hidden;
+
+    @include st-dk {
+      flex: none;
+      width: st-d(872);
+      aspect-ratio: 872 / 1090;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .stylist-context__stats {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      width: st-d(740);
+      padding: st-d(20) 0 0 st-d(108);
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-context__item {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+    padding-block: st-r(20);
+    border-bottom: 1px solid rgba(26, 12, 7, 0.15);
+
+    @include st-dk {
+      padding-block: st-d(28);
+    }
+
+    &:first-child {
+      border-top: 1px solid rgba(26, 12, 7, 0.15);
+    }
+
+    em {
+      font-style: italic;
+    }
+  }
+
+  // =====================================================================
+  // 05 · Mental model
+  // =====================================================================
+  .stylist-mental {
+    padding-block: st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+  }
+
+  .stylist-mental__inner {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(36);
+
+    @include st-dk {
+      align-items: center;
+      gap: st-d(56);
+    }
+  }
+
+  .stylist-mental__header {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(4);
+
+    @include st-dk {
+      width: st-d(904);
+      text-align: center;
+    }
+  }
+
+  .stylist-mental__desc {
+    color: rgba(26, 12, 7, 0.65);
+  }
+
+  .stylist-mental__diagram {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(24);
+
+    @include st-dk {
+      width: st-d(1519);
+      height: st-d(604);
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+    }
+  }
+
+  .stylist-mental__funnel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 601 / 604;
+
+    @include st-dk {
+      position: absolute;
+      left: st-d(446);
+      top: 0;
+      width: st-d(601);
+    }
+  }
+
+  .stylist-mental__layer {
+    position: absolute;
+    left: 0;
+    width: 99.83%;
+    height: 49.67%;
+    object-fit: fill;
+
+    &--1 {
+      top: 0;
+    }
+    &--2 {
+      top: 25.17%;
+    }
+    &--3 {
+      top: 50.33%;
+    }
+  }
+
+  .stylist-mental__connector {
+    position: absolute;
+    top: 25%;
+    height: 49.8%;
+    border-left: 1px solid rgba(26, 12, 7, 0.1);
+
+    &--left {
+      left: 0.83%;
+    }
+    &--right {
+      right: 0.83%;
+    }
+  }
+
+  .stylist-mental__stages {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(20);
+
+    @include st-dk {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      gap: st-d(56);
+      padding-top: st-d(102);
+    }
+  }
+
+  .stylist-mental__stage {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      height: st-d(96);
+    }
+  }
+
+  .stylist-mental__stage-head {
+    display: flex;
+    gap: st-r(7);
+
+    @include st-dk {
+      width: st-d(308);
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: st-r(4);
+      padding-block: 1px;
+    }
+  }
+
+  .stylist-mental__bracket {
+    flex: none;
+    width: st-r(9);
+    border: 1px solid rgba(26, 12, 7, 0.15);
+    border-right: 0;
+  }
+
+  .stylist-mental__trigger {
+    color: rgba(26, 12, 7, 0.65);
+
+    @include st-dk {
+      width: st-d(334);
+    }
+
+    strong {
+      color: var(--color-text-primary);
+    }
+  }
+
+  // =====================================================================
+  // 06 / 12 · Image blocks
+  // =====================================================================
+  .stylist-figure__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 335 / 512;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--06 {
+      @include st-dk {
+        aspect-ratio: 1760 / 968;
+      }
+    }
+
+    &--12 {
+      @include st-dk {
+        aspect-ratio: 1760 / 900;
+      }
+    }
+  }
+
+  // =====================================================================
+  // 07 · Behavioral impact
+  // =====================================================================
+  .stylist-impact {
+    padding-block: st-r(56) st-r(28);
+
+    @include st-dk {
+      padding-block: st-d(120) st-d(60);
+    }
+
+    .stylist-rule {
+      margin-top: st-r(20);
+
+      @include st-dk {
+        margin-top: st-d(32);
+      }
+    }
+  }
+
+  .stylist-impact__header {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  .stylist-impact__title {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(2);
+
+    @include st-dk {
+      width: st-d(1020);
+      gap: st-d(8);
+    }
+  }
+
+  .stylist-impact__line--indent {
+    padding-left: st-r(75);
+
+    @include st-dk {
+      padding-left: 0;
+      text-align: right;
+    }
+  }
+
+  .stylist-impact__intro {
+    @include st-dk {
+      width: st-d(428);
+      padding-bottom: st-d(6);
+    }
+  }
+
+  .stylist-impact__grid {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(20);
+    margin-top: st-r(32);
+
+    @include st-dk {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: st-d(16);
+      row-gap: st-d(64);
+      margin-top: st-d(80);
+    }
+  }
+
+  .stylist-impact__stat {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(4);
+
+    @include st-dk {
+      gap: st-d(4);
+      padding-right: st-d(120);
+    }
+
+    &--row2 {
+      @include st-dk {
+        grid-column: 2;
+      }
+    }
+  }
+
+  // =====================================================================
+  // 08 · UX barriers
+  // =====================================================================
+  .stylist-barriers {
+    padding-block: st-r(28);
+
+    @include st-dk {
+      padding-block: st-d(60);
+    }
+  }
+
+  .stylist-barriers__charts {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+    margin-top: st-r(32);
+
+    @include st-dk {
+      flex-direction: row;
+      gap: st-d(16);
+      margin-top: st-d(40);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+
+      @include st-dk {
+        width: calc(50% - #{st-d(8)});
+      }
+    }
+  }
+
+  // =====================================================================
+  // 09 · Core consequences
+  // =====================================================================
+  .stylist-consequences {
+    position: relative;
+    overflow: hidden;
+    padding-block: st-r(28) st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(60) st-d(120);
+    }
+
+    > .stylist-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: st-r(32);
+
+      @include st-dk {
+        align-items: center;
+        gap: st-d(64);
+      }
+    }
+  }
+
+  .stylist-consequences__title {
+    @include st-dk {
+      align-self: flex-start;
+      width: st-d(872);
+    }
+  }
+
+  .stylist-consequences__card {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      width: st-d(576);
+      gap: st-d(20);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    p {
+      @include st-dk {
+        padding-right: st-d(32);
+      }
+    }
+  }
+
+  // =====================================================================
+  // 11 · User groups (tabs)
+  // =====================================================================
+  .stylist-groups {
+    padding-block: st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+  }
+
+  .stylist-groups__inner {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(28);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: st-d(88);
+    }
+  }
+
+  .stylist-groups__media {
+    position: relative;
+    order: 2;
+    aspect-ratio: 335 / 419;
+    overflow: hidden;
+
+    @include st-dk {
+      order: 0;
+      flex: none;
+      width: st-d(800);
+      aspect-ratio: 800 / 1000;
+    }
+  }
+
+  .stylist-groups__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  .stylist-groups__content {
+    display: contents;
+
+    @include st-dk {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: st-d(872);
+      padding: st-d(20) st-d(148) st-d(20) 0;
+    }
+  }
+
+  .stylist-groups__header {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-groups__tabs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: st-r(2);
+
+    @include st-dk {
+      gap: st-d(4);
+    }
+  }
+
+  // Tab states: default 30% · hover 60% · press 80% · selected 100% · focus underline
+  .stylist-tab {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-primary);
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.08em;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+
+    &[aria-selected="true"] {
+      opacity: 1;
+      cursor: default;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .stylist-groups__panels {
+    order: 3;
+    display: grid;
+
+    @include st-dk {
+      padding-left: st-d(296);
+      width: st-d(724);
+    }
+  }
+
+  .stylist-groups__panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+
+    @include st-dk {
+      width: st-d(428);
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 1px solid rgba(26, 12, 7, 0.3);
+      outline-offset: st-r(8);
+    }
+
+    &.is-entering {
+      animation: stylist-fade-in 0.4s ease both;
+    }
+  }
+
+  .stylist-groups__label {
+    margin-top: st-r(16);
+
+    @include st-dk {
+      margin-top: st-d(24);
+    }
+  }
+
+  // =====================================================================
+  // 13 · Behavioral matrix
+  // =====================================================================
+  .stylist-matrix {
+    padding-block: st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+  }
+
+  .stylist-matrix__inner {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(40);
+
+    @include st-dk {
+      flex-direction: row;
+      align-items: center;
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-matrix__text {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+
+    @include st-dk {
+      flex: none;
+      width: st-d(872);
+      padding-inline: st-d(77);
+      align-items: center;
+      text-align: center;
+      gap: st-d(12);
+    }
+
+    p:last-child {
+      margin-top: st-r(8);
+
+      @include st-dk {
+        margin-top: st-d(28);
+      }
+    }
+  }
+
+  .stylist-matrix__media {
+    aspect-ratio: 335 / 419;
+    overflow: hidden;
+
+    @include st-dk {
+      flex: none;
+      width: st-d(872);
+      aspect-ratio: 872 / 1090;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // =====================================================================
+  // 14 · Quote
+  // =====================================================================
+  .stylist-quote {
+    padding-block: st-r(56);
+    text-align: center;
+
+    @include st-dk {
+      padding-block: st-d(240);
+    }
+  }
+
+  .stylist-quote__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: st-r(28);
+  }
+
+  .stylist-quote__block {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(14);
+
+    @include st-dk {
+      width: st-d(1042);
+    }
+
+    footer {
+      font-size: st-r(13);
+      @include st-dk {
+        font-size: st-r(14);
+      }
+    }
+  }
+
+  // =====================================================================
+  // 15 · Persona
+  // =====================================================================
+  .stylist-persona {
+    position: relative;
+    padding-block: st-r(56);
+    color: var(--color-text-inverse);
+    background: var(--color-bg-dark);
+    overflow: hidden;
+
+    @include st-dk {
+      padding-block: st-d(140) st-d(200);
+    }
+  }
+
+  .stylist-persona__bg {
+    position: absolute;
+    inset: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .stylist-persona__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stylist-persona__title {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(4);
+    margin-top: st-r(22);
+
+    @include st-dk {
+      width: st-d(1020);
+      margin-top: st-d(22);
+    }
+  }
+
+  .stylist-persona__name {
+    @include st-dk {
+      padding-left: st-d(296);
+    }
+  }
+
+  .stylist-persona__meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: st-r(16);
+    margin-top: st-r(20);
+
+    @include st-dk {
+      grid-template-columns: repeat(4, st-d(132));
+      margin-top: st-d(20);
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: st-r(4);
+      padding-top: st-r(8);
+      padding-right: st-r(8);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    dt {
+      @include st-inter(12, 18, 13, 20);
+      font-weight: 400;
+      opacity: 0.65;
+    }
+
+    dd {
+      @include st-inter(13, 20, 14, 22);
+      font-weight: 500;
+    }
+  }
+
+  .stylist-persona__details {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(24);
+    margin-top: st-r(56);
+
+    @include st-dk {
+      align-self: flex-end;
+      width: st-d(576);
+      gap: st-d(28);
+      margin-top: st-d(140);
+    }
+
+    blockquote {
+      @include st-dk {
+        margin-bottom: st-d(4);
+      }
+    }
+  }
+
+  .stylist-persona__block {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+
+    p,
+    ul {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .stylist-type-body-s {
+      @include st-inter(14, 22, 15, 24);
+    }
+  }
+
+  // =====================================================================
+  // 16 · Root cause
+  // =====================================================================
+  .stylist-rootcause {
+    padding-top: st-r(56);
+
+    @include st-dk {
+      padding-top: st-d(120);
+    }
+
+    .stylist-table {
+      margin-top: st-r(20);
+
+      @include st-dk {
+        margin-top: st-d(24);
+      }
+    }
+
+    .stylist-table__row {
+      padding-block: st-r(20);
+
+      @include st-dk {
+        padding-block: st-d(24);
+      }
+    }
+  }
+
+  .stylist-rootcause__title {
+    margin-top: st-r(12);
+
+    @include st-dk {
+      width: st-d(1168);
+      margin-top: st-d(16);
+    }
+  }
+
+  // =====================================================================
+  // 17 · Problem statement
+  // =====================================================================
+  .stylist-problem {
+    padding-block: st-r(56);
+    text-align: center;
+
+    @include st-dk {
+      padding-block: st-d(240);
+    }
+  }
+
+  .stylist-problem__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: st-r(16);
+
+    @include st-dk {
+      gap: st-d(20);
+    }
+
+    h2 {
+      @include st-dk {
+        width: st-d(1376);
+      }
+    }
+  }
+
+  // =====================================================================
+  // 18 · How might we
+  // =====================================================================
+  .stylist-hmw {
+    padding-block: st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+  }
+
+  .stylist-hmw__cards {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+    margin-top: st-r(20);
+
+    @include st-dk {
+      flex-direction: row;
+      align-items: flex-start;
+      margin-top: st-d(32);
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-hmw__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 335 / 419;
+    padding: st-r(24);
+    overflow: hidden;
+    color: var(--color-text-inverse);
+    background: var(--color-bg-dark);
+
+    @include st-dk {
+      flex: 1;
+      aspect-ratio: 576 / 720;
+      padding: st-d(48);
+    }
+
+    &--offset {
+      @include st-dk {
+        margin-top: st-d(184);
+      }
+    }
+
+    > *:not(.stylist-hmw__bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    h3 {
+      @include st-dk {
+        width: st-d(428);
+      }
+    }
+  }
+
+  .stylist-hmw__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stylist-hmw__top {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(14);
+
+    @include st-dk {
+      width: st-d(428);
+    }
+  }
+
+  .stylist-hmw__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: st-r(8);
+  }
+
+  .stylist-hmw__insight {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  // =====================================================================
+  // 20 · Solution hero (MacBook + video)
+  // =====================================================================
+  .stylist-solution-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: st-r(812);
+    padding: st-r(56) st-r(20);
+    overflow: hidden;
+    background: var(--color-bg-2);
+
+    @include st-dk {
+      min-height: st-d(1180);
+      padding: st-d(80);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(254, 245, 236, 0) 0%, #fef5ec 100%);
+      pointer-events: none;
+    }
+  }
+
+  .stylist-solution-hero__bg {
+    position: absolute;
+    inset: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .stylist-solution-hero__flower {
+    z-index: 1;
+    top: st-r(199);
+    filter: blur(20px);
+
+    @include st-dk {
+      top: st-d(627);
+    }
+
+    &--left {
+      left: st-r(-413);
+
+      @include st-dk {
+        left: st-d(-113);
+      }
+    }
+
+    &--right {
+      left: st-r(194);
+      transform: scaleX(-1);
+
+      @include st-dk {
+        left: st-d(1458);
+      }
+    }
+  }
+
+  .stylist-macbook {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    aspect-ratio: 886 / 535;
+
+    @include st-dk {
+      width: st-d(886);
+    }
+  }
+
+  .stylist-macbook__video {
+    position: absolute;
+    z-index: 1;
+    border-radius: 0.6% / 1%;
+    left: 10.24%;
+    top: 2.45%;
+    width: 79.53%;
+    height: 85.5%;
+    object-fit: cover;
+    background: #000;
+  }
+
+  .stylist-macbook__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // =====================================================================
+  // 21 · Solution overview  /  22 · Approach
+  // =====================================================================
+  .stylist-overview {
+    padding-top: st-r(56);
+    background: var(--color-bg-2);
+
+    @include st-dk {
+      padding-top: st-d(120);
+    }
+
+    > .stylist-container:first-child {
+      display: flex;
+      flex-direction: column;
+      gap: st-r(24);
+      padding-bottom: st-r(56);
+
+      @include st-dk {
+        align-items: center;
+        gap: st-d(48);
+        padding-bottom: st-d(120);
+      }
+    }
+  }
+
+  .stylist-overview__title {
+    @include st-dk {
+      width: st-d(1076);
+    }
+  }
+
+  .stylist-overview__images {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: st-d(40);
+    }
+  }
+
+  .stylist-overview__img {
+    width: 100%;
+    object-fit: cover;
+
+    &--1 {
+      aspect-ratio: 404 / 323;
+      @include st-dk {
+        width: st-d(404);
+      }
+    }
+
+    &--2 {
+      aspect-ratio: 335 / 447;
+      @include st-dk {
+        width: st-d(576);
+        aspect-ratio: 576 / 768;
+      }
+    }
+
+    &--3 {
+      aspect-ratio: 335 / 419;
+      @include st-dk {
+        width: st-d(404);
+        aspect-ratio: 404 / 505;
+      }
+    }
+  }
+
+  .stylist-approach {
+    position: relative;
+    padding-block: st-r(56);
+    overflow: hidden;
+    background: var(--color-bg-2);
+
+    @include st-dk {
+      padding-block: st-d(96);
+    }
+  }
+
+  .stylist-approach__flower {
+    left: st-r(-133);
+    top: st-r(-130);
+
+    @include st-dk {
+      left: st-d(-133);
+      top: st-d(322);
+    }
+  }
+
+  .stylist-approach__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      gap: st-d(428);
+    }
+  }
+
+  .stylist-approach__title {
+    @include st-dk {
+      width: st-d(872);
+    }
+  }
+
+  .stylist-approach__desc {
+    color: rgba(26, 12, 7, 0.55);
+
+    @include st-dk {
+      width: st-d(520);
+      margin-left: st-d(1184);
+    }
+  }
+
+  // =====================================================================
+  // 23 · How the solution works
+  // =====================================================================
+  .stylist-works {
+    position: relative;
+    color: var(--color-text-inverse);
+    background: var(--color-bg-dark);
+  }
+
+  .stylist-works__part {
+    position: relative;
+    overflow: hidden;
+
+    > .stylist-container {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  // Background photo with the dark fade at top and bottom
+  .stylist-works__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stylist-works__part--hmw1,
+  .stylist-works__part--gallery {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #1a0c07 0%,
+        rgba(26, 12, 7, 0.5) 25%,
+        rgba(26, 12, 7, 0) 50%,
+        rgba(26, 12, 7, 0.5) 75%,
+        #1a0c07 100%
+      );
+    }
+  }
+
+  .stylist-works__bg--top {
+    height: auto;
+    bottom: auto;
+    aspect-ratio: auto;
+  }
+
+  .stylist-works__bg-bottom {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: max(100%, #{st-r(1920)});
+    max-width: none;
+    transform: translateX(-50%);
+
+    @include st-dk {
+      width: 100%;
+    }
+  }
+
+  .stylist-works__label {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-works__eyebrow {
+    width: fit-content;
+    background: linear-gradient(90deg, #ffc7a5 0%, #1a0c07 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.6;
+  }
+
+  .stylist-works__line {
+    display: block;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .stylist-works__intro {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(8);
+    margin-top: st-r(24);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      width: st-d(1526);
+      margin-top: st-d(28);
+    }
+
+    h3 {
+      @include st-dk {
+        width: st-d(336);
+      }
+    }
+
+    p {
+      @include st-dk {
+        width: st-d(490);
+      }
+    }
+  }
+
+  // 23.1
+  .stylist-works__part--hmw1 {
+    padding-block: st-r(80) st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(260) st-d(120);
+    }
+  }
+
+  .stylist-works__chapter {
+    margin-bottom: st-r(80);
+    text-align: center;
+
+    @include st-dk {
+      width: st-d(912);
+      margin: 0 auto st-d(132);
+    }
+  }
+
+  .stylist-works__journey {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+    margin-top: st-r(56);
+
+    @include st-dk {
+      flex-direction: row;
+      gap: st-d(46);
+      margin-top: st-d(120);
+    }
+  }
+
+  .stylist-works__journey-main {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      width: st-d(1464);
+      padding-top: st-d(20);
+      gap: st-d(22);
+    }
+  }
+
+  .stylist-works__journey-shot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      display: block;
+      height: st-d(1043);
+    }
+  }
+
+  .stylist-works__journey-img {
+    width: 100%;
+
+    @include st-dk {
+      width: st-d(1018);
+    }
+  }
+
+  .stylist-works__detail {
+    width: 100%;
+
+    @include st-dk {
+      position: absolute;
+      left: st-d(888);
+      top: st-d(719);
+      width: st-d(576);
+    }
+  }
+
+  .stylist-works__navbar {
+    display: none;
+
+    @include st-dk {
+      display: block;
+      position: absolute;
+      left: st-d(148);
+      top: st-d(986);
+      width: st-d(871);
+    }
+  }
+
+  .stylist-works__journey-side {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      flex: none;
+      width: st-d(250);
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+
+  // 23.2
+  .stylist-works__part--services {
+    padding-block: st-r(56) st-r(120);
+
+    @include st-dk {
+      padding-block: st-d(120) st-d(667);
+    }
+  }
+
+  .stylist-works__services {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(32);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  .stylist-works__services-text {
+    display: contents;
+
+    @include st-dk {
+      display: flex;
+      flex-direction: column;
+      gap: st-d(220);
+      width: st-d(576);
+    }
+  }
+
+  .stylist-works__sticky {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(12);
+
+    @include st-dk {
+      padding-top: st-d(28);
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-works__phones {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: st-r(32);
+
+    @include st-dk {
+      align-items: flex-start;
+      gap: st-d(56);
+    }
+
+    img {
+      width: st-r(296);
+
+      @include st-dk {
+        width: st-d(296);
+      }
+
+      &:last-child {
+        @include st-dk {
+          margin-top: st-d(1007);
+        }
+      }
+    }
+  }
+
+  .stylist-works__desktop-column {
+    order: 2;
+    width: 100%;
+
+    @include st-dk {
+      width: st-d(1020);
+    }
+  }
+
+  // 23.3
+  .stylist-works__part--product {
+    padding-block: st-r(56) st-r(120);
+
+    @include st-dk {
+      padding-block: st-d(120) st-d(761);
+    }
+  }
+
+  .stylist-works__product-title {
+    text-align: center;
+
+    @include st-dk {
+      width: st-d(743);
+      margin-inline: auto;
+    }
+  }
+
+  .stylist-works__image-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: st-r(12);
+    margin: st-r(20) calc(var(--spacing-page-x) * -1) 0;
+
+    @include st-dk {
+      gap: st-d(16);
+      margin-top: st-d(40);
+    }
+  }
+
+  .stylist-works__row-img {
+    flex: none;
+    object-fit: cover;
+
+    &--1,
+    &--3 {
+      width: st-r(256);
+      aspect-ratio: 672 / 420;
+
+      @include st-dk {
+        width: st-d(672);
+      }
+    }
+
+    &--2 {
+      width: st-r(335);
+      aspect-ratio: 872 / 545;
+
+      @include st-dk {
+        width: st-d(872);
+      }
+    }
+  }
+
+  .stylist-works__shop {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(40);
+    padding-block: st-r(56) st-r(60);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: center;
+      gap: st-d(79);
+      padding-block: st-d(160) st-d(100);
+    }
+  }
+
+  .stylist-works__shop-col--1 {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(20);
+
+    @include st-dk {
+      width: st-d(365);
+      padding-top: st-d(116);
+      gap: st-d(28);
+    }
+
+    h4 {
+      @include st-dk {
+        width: st-d(310);
+      }
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 365 / 720;
+    }
+  }
+
+  .stylist-works__shop-col--2 {
+    align-self: center;
+    width: st-r(296);
+
+    @include st-dk {
+      align-self: flex-start;
+      width: st-d(365);
+      margin-right: st-d(-79);
+    }
+  }
+
+  .stylist-works__shop-col--3 {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(40);
+
+    @include st-dk {
+      justify-content: space-between;
+      align-items: flex-end;
+      width: st-d(655);
+      padding-top: st-d(85);
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 365 / 720;
+
+      @include st-dk {
+        width: st-d(365);
+      }
+    }
+  }
+
+  .stylist-works__note {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(6);
+    padding-top: st-r(24);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    @include st-dk {
+      width: 100%;
+      padding: st-d(31) 0 0 st-d(259);
+    }
+  }
+
+  .stylist-works__screens {
+    width: 100%;
+    margin: st-r(28) auto 0;
+
+    @include st-dk {
+      width: st-d(1168);
+      margin-top: st-d(72);
+    }
+  }
+
+  .stylist-works__part--product .stylist-works__label {
+    margin-top: st-r(60);
+
+    @include st-dk {
+      margin-top: st-d(100);
+    }
+  }
+
+  // 23.4
+  .stylist-works__part--gallery {
+    padding-block: 0 st-r(56);
+
+    @include st-dk {
+      padding-block: st-d(120);
+    }
+
+    .stylist-works__label {
+      margin-top: st-r(56);
+
+      @include st-dk {
+        margin-top: st-d(120);
+      }
+    }
+  }
+
+  .stylist-works__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(20);
+
+    @include st-dk {
+      flex-direction: row;
+      gap: st-d(16);
+    }
+  }
+
+  .stylist-works__gallery-text {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(6);
+    padding-top: st-r(64);
+
+    @include st-dk {
+      width: st-d(428);
+      gap: st-d(8);
+    }
+
+    img {
+      align-self: center;
+      width: st-r(296);
+      margin-top: st-r(22);
+
+      @include st-dk {
+        align-self: flex-start;
+        width: st-d(365);
+        margin-top: st-d(55);
+      }
+    }
+  }
+
+  .stylist-works__gallery-desktop {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(20);
+
+    @include st-dk {
+      align-items: flex-end;
+      width: st-d(1316);
+      gap: st-d(64);
+    }
+
+    > img:first-child {
+      width: 100%;
+
+      @include st-dk {
+        width: st-d(1020);
+      }
+    }
+  }
+
+  .stylist-works__before-after {
+    width: 100%;
+    aspect-ratio: 335 / 543;
+    object-fit: cover;
+
+    @include st-dk {
+      align-self: flex-start;
+      width: st-d(1168);
+      aspect-ratio: 1168 / 543;
+    }
+  }
+
+  .stylist-works__prices {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+    margin-top: st-r(28);
+
+    @include st-dk {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: st-d(54);
+    }
+  }
+
+  .stylist-works__prices-screens {
+    display: flex;
+    flex-direction: column;
+    gap: st-r(16);
+
+    @include st-dk {
+      width: st-d(1316);
+      padding-top: st-d(112);
+      gap: st-d(72);
+    }
+  }
+
+  .stylist-works__price-1 {
+    width: 100%;
+
+    @include st-dk {
+      width: st-d(396);
+    }
+  }
+
+  .stylist-works__price-2 {
+    width: 100%;
+
+    @include st-dk {
+      width: st-d(872);
+      margin-left: st-d(444);
+    }
+  }
+
+  .stylist-works__portrait {
+    width: 100%;
+    aspect-ratio: 335 / 419;
+    object-fit: cover;
+
+    @include st-dk {
+      width: st-d(180);
+      aspect-ratio: 180 / 225;
+      height: fit-content;
+    }
+  }
+}
+
+@keyframes stylist-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(#{st-r(8)});
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-project-stylist {
+    .stylist-tab,
+    .stylist-groups__img,
+    .stylist-groups__panel.is-entering {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+.page-project-stylist .stylist-consequences__flower {
+  left: st-r(107);
+  top: st-r(374);
+
+  @include st-dk {
+    left: st-d(1412);
+    top: st-d(584);
+  }
+}

@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("has-page-preloader");
+      window.__pagePreloaderFallback = window.setTimeout(() => {
+        if (document.body?.classList.contains("page-ready")) return;
+        const preloader = document.querySelector("[data-site-preloader]");
+        const imageReveal = preloader?.querySelector("[data-preloader-image]");
+        const brand = preloader?.querySelector("[data-preloader-brand]");
+        const percent = preloader?.querySelector("[data-preloader-percent]");
+        const revealSelector =
+          document.body?.dataset.page === "home"
+            ? ".header, .sec-hero .hero-top, .sec-hero .hero-mid, .sec-hero .hero-bottom"
+            : ".header, .project-detail-hero__title";
+
+        if (imageReveal) imageReveal.style.clipPath = "inset(0% 0% 0% 0%)";
+        if (brand) brand.style.opacity = "0";
+        if (percent) {
+          percent.textContent = "100%";
+          percent.setAttribute("aria-valuenow", "100");
+        }
+        document.querySelectorAll(revealSelector).forEach((element) => {
+          element.style.removeProperty("opacity");
+          element.style.removeProperty("visibility");
+          element.style.removeProperty("transform");
+        });
+
+        // Hero video: đảm bảo có nguồn và chạy nếu JS chính bị kẹt
+        const v = document.querySelector("[data-hero-video]");
+        if (v) {
+          if (!v.getAttribute("src")) {
+            const d = window.matchMedia("(min-width: 768px)").matches;
+            v.src = d ? v.dataset.srcDesktop : v.dataset.srcMobile;
+          }
+          v.play?.().catch(() => {});
+        }
+
+        if (preloader) {
+          preloader.dataset.complete = "true";
+          window.setTimeout(() => preloader.remove(), 500);
+        }
+        document.body?.classList.add("page-ready");
+      }, 20000);
+    </script>
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Stylist — a Shopify theme for hair salons that sell services and products. UX case study by Ng X Hoang Linh."
+    />
+    <link rel="shortcut icon" href="assets/img/svg/logo.svg" type="favicon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Red+Rose:wght@300;400;500;600;700&family=Tenor+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/stylist/cover-mb.jpg"
+      media="(max-width: 991px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/stylist/cover-des.jpg"
+      media="(min-width: 992px)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <title>
+      Stylist — Shopify Theme for Hair Salons | Ng X Hoang Linh
+    </title>
+  </head>
+  <body data-page="project-detail">
+    <!-- Preloader -->
+    <div
+      class="site-preloader"
+      data-site-preloader
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        class="site-preloader__image"
+        data-preloader-image
+        aria-hidden="true"
+      >
+        <picture>
+          <source
+            media="(min-width: 992px)"
+            srcset="assets/img/stylist/cover-des.jpg"
+          />
+          <img
+            src="assets/img/stylist/cover-mb.jpg"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <img
+        class="site-preloader__brand"
+        data-preloader-brand
+        src="assets/img/svg/Ng%20X%20Ho%C3%A0ng%20Linh.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <p
+        class="site-preloader__percent"
+        data-preloader-percent
+        role="progressbar"
+        aria-label="Page loading progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        0%
+      </p>
+    </div>
+    <div class="page-wrapper page-project-stylist">
+      <!-- ===== HEADER ===== -->
+      <header class="header">
+        <div class="header__fixHeight"></div>
+        <div class="container">
+          <div class="header__wrap">
+            <a href="index.html">
+              <h1 class="header__logo">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="100%"
+                  viewBox="0 0 158 20"
+                  fill="none"
+                >
+                  <path
+                    d="M0 15.748V15.7185C0.115587 15.7185 1.03065 15.5217 1.39667 13.7795L3.77583 2.3622C4.13222 0.620078 3.33275 0.423228 3.27496 0.423228V0.3937H5.57706L12.0114 12.3524L14.0919 2.3622C14.458 0.620078 13.5622 0.423228 13.4947 0.423228V0.3937H15.845V0.423228C15.7198 0.423228 14.8047 0.620078 14.4387 2.3622L11.6165 15.8661L4.17075 2.1063L1.74343 13.7795C1.37741 15.5217 2.28284 15.7185 2.34063 15.7185V15.748H0Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M17.7794 20C15.9782 20 15.0439 19.5276 14.3407 19.5276L14.9957 16.2795H15.0342C14.9668 17.313 15.1306 18.2283 15.5159 18.7598C15.9975 19.3996 17.0185 19.626 17.8276 19.626C18.8582 19.626 19.7059 19.2323 20.332 18.5925C21.2278 17.6673 21.7094 16.2402 21.9887 14.9016L22.5955 11.9685C21.5745 14.2618 20.1104 15.9449 18.1454 15.9449C16.2094 15.9449 14.8801 14.5965 14.8801 12.2638C14.8801 8.48425 17.7024 4.19291 21.1796 4.19291C22.8267 4.19291 23.5877 5.27559 23.761 6.38779L24.1656 4.40945H26.2365L24.0307 15.0295C23.7418 16.437 23.212 17.5 22.4799 18.2677C21.3915 19.4685 19.8407 20 17.7794 20ZM18.7908 15.3937C21.1507 15.3937 23.4432 10.2854 23.4432 6.90945C23.4432 5.60039 22.7593 4.72441 21.5938 4.72441C18.6945 4.72441 16.9318 9.58661 16.9414 12.4803C16.9414 14.2126 17.5771 15.3937 18.7908 15.3937Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M37.9958 15.748V15.7185C38.0054 15.7185 38.6026 15.4823 38.0343 13.9075L36.2138 8.86811L31.4363 14.2815C30.5212 15.315 31.311 15.7283 31.3207 15.7283V15.748H28.6525V15.7185C28.8933 15.7185 30.2804 15.1181 31.6096 13.6122L36.0886 8.52362L33.9599 2.61811C33.276 0.718503 32.3417 0.423228 32.1876 0.423228V0.3937H36.2331V0.423228C36.2138 0.423228 35.6166 0.659448 36.1849 2.23425L37.8128 6.73228L41.9739 1.86024C42.8697 0.816929 42.0991 0.413385 42.0895 0.413385V0.3937H44.7672V0.423228C44.5264 0.423228 43.1201 1.00394 41.8198 2.52953L37.9284 7.07677L40.2594 13.5236C40.9433 15.4232 41.8872 15.7185 42.0317 15.7185V15.748H37.9958Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M51.7529 2.3622C52.1189 0.620078 51.3194 0.423228 51.2616 0.423228V0.3937H55.1338V0.423228C55.0278 0.423228 54.1994 0.620078 53.8431 2.3622L52.7257 7.70669H60.4026L61.5199 2.3622C61.8763 0.620078 61.0768 0.423228 61.0191 0.423228V0.3937H64.9008V0.423228C64.7853 0.423228 63.9665 0.620078 63.6005 2.3622L61.2213 13.7795C60.8649 15.5217 61.6644 15.7185 61.7126 15.7185V15.748H57.8404V15.7185C57.956 15.7185 58.7747 15.5217 59.1408 13.7795L60.3352 8.04134H52.6583L51.4639 13.7795C51.0979 15.5217 51.907 15.7185 51.9551 15.7185V15.748H48.083V15.7185C48.1889 15.7185 49.0173 15.5217 49.3737 13.7795L51.7529 2.3622Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M68.8898 15.9646C65.8749 15.9646 64.3434 13.9764 64.3434 11.4862C64.3434 7.64764 66.9152 4.2126 70.7392 4.2126C73.7541 4.2126 75.2759 6.1811 75.2759 8.6811C75.2759 12.5394 72.7138 15.9646 68.8898 15.9646ZM68.8705 15.6102C71.9528 15.6102 73.2243 10.8071 73.2243 8.17913C73.2243 5.82677 72.2129 4.55709 70.7584 4.55709C67.6761 4.55709 66.4143 9.41929 66.4143 11.9882C66.4143 14.3996 67.4064 15.6102 68.8705 15.6102Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M80.0588 15.9449C78.1227 15.9449 76.7935 14.5965 76.7935 12.2638C76.7935 8.48425 79.6157 4.19291 83.0929 4.19291C84.7401 4.19291 85.501 5.27559 85.6744 6.38779L86.0789 4.40945H88.1499L86.1271 14.1142C86.0019 14.6949 86.0789 15 86.445 15C87.0229 15 87.5334 14.3898 87.6683 14.124H87.6972C87.4467 14.7539 86.4835 15.9055 85.2217 15.9055C84.2873 15.9055 83.8057 15.2953 84.0465 14.1535L84.5089 11.9685C83.4879 14.2618 82.0238 15.9449 80.0588 15.9449ZM80.7042 15.3937C83.064 15.3937 85.3565 10.2854 85.3565 6.90945C85.3565 5.60039 84.6726 4.72441 83.5071 4.72441C80.6078 4.72441 78.8451 9.58661 78.8548 12.4803C78.8548 14.2126 79.4905 15.3937 80.7042 15.3937ZM83.5168 0.462598C83.9984 1.66338 85.1446 2.93307 85.8863 3.2185L85.8478 3.24803C84.7593 3.14961 83.1507 2.42126 82.3127 1.76181L82.332 1.72244L83.4879 0.462598H83.5168Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M91.142 6.26968C91.4791 4.61614 90.6893 4.42913 90.6411 4.42913V4.40945H93.5982L93.0877 6.81102C93.8294 5.52165 95.3417 4.2126 97.4993 4.2126C98.7707 4.2126 99.7436 4.61614 100.196 5.44291C100.524 6.00394 100.61 6.79134 100.418 7.72638L99.0597 14.2323C98.9634 14.6949 99.0212 15 99.3968 15C99.9748 15 100.485 14.3898 100.61 14.124H100.639C100.399 14.7539 99.4257 15.9055 98.1639 15.9055C97.1333 15.9055 96.7769 15.2559 96.9984 14.2126L98.2602 8.15945C98.4143 7.41142 98.4625 6.7126 98.3277 6.16142C98.1157 5.37402 97.5667 4.92126 96.6324 4.92126C94.9853 4.92126 93.3093 6.41732 92.8084 8.18898L91.6236 13.8878C91.2769 15.5315 92.0667 15.7185 92.1149 15.7185V15.748H88.3198V15.7185C88.4257 15.7185 89.2059 15.5315 89.5527 13.8878L91.142 6.26968Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M104.827 20C103.026 20 102.091 19.5276 101.388 19.5276L102.043 16.2795H102.082C102.014 17.313 102.178 18.2283 102.563 18.7598C103.045 19.3996 104.066 19.626 104.875 19.626C105.906 19.626 106.753 19.2323 107.379 18.5925C108.275 17.6673 108.757 16.2402 109.036 14.9016L109.643 11.9685C108.622 14.2618 107.158 15.9449 105.193 15.9449C103.257 15.9449 101.928 14.5965 101.928 12.2638C101.928 8.48425 104.75 4.19291 108.227 4.19291C109.874 4.19291 110.635 5.27559 110.808 6.38779L111.213 4.40945H113.284L111.078 15.0295C110.789 16.437 110.259 17.5 109.527 18.2677C108.439 19.4685 106.888 20 104.827 20ZM105.838 15.3937C108.198 15.3937 110.491 10.2854 110.491 6.90945C110.491 5.60039 109.807 4.72441 108.641 4.72441C105.742 4.72441 103.979 9.58661 103.989 12.4803C103.989 14.2126 104.625 15.3937 105.838 15.3937Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M120.834 2.3622C121.2 0.620078 120.4 0.423228 120.343 0.423228V0.3937H124.215V0.423228C124.109 0.423228 123.281 0.620078 122.924 2.3622L120.217 15.4035H123.839C126.527 15.4035 127.461 12.7756 127.538 12.4606L127.576 12.4705L126.816 15.748H117.164V15.7185C117.27 15.7185 118.098 15.5217 118.455 13.7795L120.834 2.3622Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M130.518 6.25984C130.855 4.61614 130.065 4.42913 130.017 4.42913V4.40945H132.974L130.951 14.1142C130.826 14.6949 130.903 15 131.269 15C131.847 15 132.358 14.3898 132.493 14.124H132.512C132.271 14.7539 131.308 15.9252 130.036 15.9252C129.006 15.9252 128.649 15.2559 128.89 14.0945L130.518 6.25984ZM132.04 3.4252C131.394 3.4252 130.961 2.87401 131.105 2.21457C131.24 1.55512 131.895 1.00394 132.541 1.00394C133.186 1.00394 133.61 1.55512 133.475 2.21457C133.34 2.87401 132.685 3.4252 132.04 3.4252Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M135.954 6.26968C136.292 4.61614 135.502 4.42913 135.454 4.42913V4.40945H138.411L137.9 6.81102C138.642 5.52165 140.154 4.2126 142.312 4.2126C143.583 4.2126 144.556 4.61614 145.009 5.44291C145.336 6.00394 145.423 6.79134 145.23 7.72638L143.872 14.2323C143.776 14.6949 143.834 15 144.209 15C144.787 15 145.298 14.3898 145.423 14.124H145.452C145.211 14.7539 144.238 15.9055 142.976 15.9055C141.946 15.9055 141.589 15.2559 141.811 14.2126L143.073 8.15945C143.227 7.41142 143.275 6.7126 143.14 6.16142C142.928 5.37402 142.379 4.92126 141.445 4.92126C139.798 4.92126 138.122 6.41732 137.621 8.18898L136.436 13.8878C136.089 15.5315 136.879 15.7185 136.927 15.7185V15.748H133.132V15.7185C133.238 15.7185 134.018 15.5315 134.365 13.8878L135.954 6.26968Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M155.525 15.9055C154.494 15.9055 154.137 15.2559 154.359 14.2126L155.611 8.15945C155.775 7.41142 155.823 6.7126 155.688 6.16142C155.476 5.37402 154.937 4.92126 154.003 4.92126C152.356 4.92126 150.67 6.41732 150.169 8.18898L148.975 13.8878C148.637 15.5315 149.427 15.7185 149.475 15.7185V15.748H145.68V15.7185C145.786 15.7185 146.567 15.5315 146.904 13.8878L149.418 1.86024C149.764 0.216535 148.975 0.0295266 148.917 0.0295266V0H151.874L150.448 6.81102C151.19 5.52165 152.702 4.2126 154.87 4.2126C156.141 4.2126 157.104 4.61614 157.557 5.44291C157.884 6.00394 157.971 6.79134 157.778 7.72638L156.42 14.2323C156.324 14.6949 156.382 15 156.757 15C157.335 15 157.846 14.3898 157.971 14.124H158C157.759 14.7539 156.786 15.9055 155.525 15.9055Z"
+                    fill="white"
+                    fill-opacity="0.9"
+                  />
+                </svg>
+              </h1>
+            </a>
+
+            <div class="header__menu">
+              <div class="header__menu-list d-none d-md-block">
+                <ul class="menu-list">
+                  <li><a href="index.html"> Home</a></li>
+                  <li><a href="projects.html" class="is-active">Project</a></li>
+                  <li><a href="#about">About</a></li>
+                  <li><a href="#contact-ft">Contact</a></li>
+                </ul>
+              </div>
+              <button
+                class="header__menu-btn d-md-none"
+                type="button"
+                aria-controls="mobile-navigation"
+                aria-expanded="false"
+                aria-label="Open navigation menu"
+              >
+                <span class="button-icon" aria-hidden="true">
+                  <span class="button-icon__btn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <path
+                        d="M3 7H21"
+                        stroke="white"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M3 12H21"
+                        stroke="white"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M3 17H21"
+                        stroke="white"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div
+        class="project-detail-mobile-nav"
+        id="mobile-navigation"
+        aria-hidden="true"
+        hidden
+      >
+        <nav aria-label="Mobile navigation">
+          <ul class="project-detail-mobile-nav__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="#contact-ft">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <!-- End/Header -->
+
+      <main class="stylist">
+        <!-- 01 · COVER -->
+        <section class="stylist-cover" data-dark>
+          <picture class="stylist-cover__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/cover-des.jpg" />
+            <img src="assets/img/stylist/cover-mb.jpg" alt="" fetchpriority="high" decoding="async" />
+          </picture>
+          <h1 class="stylist-cover__title stylist-type-hero project-detail-hero__title">Stylist theme</h1>
+        </section>
+
+        <!-- 02 · ABOUT THE PROJECT -->
+        <section class="stylist-about" data-light>
+          <img class="stylist-flower stylist-about__flower" src="assets/img/stylist/flower.png" alt="" aria-hidden="true" loading="lazy" />
+          <div class="stylist-container stylist-about__inner">
+            <p class="stylist-eyebrow stylist-about__eyebrow" data-project-reveal>
+              <span class="stylist-eyebrow__dot" aria-hidden="true"></span>About the Project
+            </p>
+            <div class="stylist-about__body">
+              <div class="stylist-about__intro">
+                <p class="stylist-type-lead stylist-about__lead" data-project-reveal>
+                  The Stylist is a commercial Shopify theme, tailored specifically for high-consideration niches operating at the intersection of High-touch Services and Curated E-commerce. While using an upscale Hair Salon boutique as its flagship preset,
+                  <span class="stylist-about__lead-muted">the theme’s modular foundation scales seamlessly into adjacent service-and-product verticals, including Wellness Spas, Artisanal Entremet Bakeries, and Single-Product (Modular Houses).</span>
+                </p>
+                <a class="stylist-btn" href="#" data-project-reveal>View Project</a>
+              </div>
+              <dl class="stylist-about__meta" data-project-reveal>
+                <div class="stylist-about__meta-item">
+                  <dt>Industry:</dt>
+                  <dd><span>Services &amp; Sell goods</span><span class="stylist-about__meta-note">(11-100+ Products)</span></dd>
+                </div>
+                <div class="stylist-about__meta-item">
+                  <dt>Role:</dt>
+                  <dd><span>Research, Design &amp; System</span><span class="stylist-about__meta-note">(From end to end process)</span></dd>
+                </div>
+                <div class="stylist-about__meta-item">
+                  <dt>Timeline:</dt>
+                  <dd><span>Dec. 1 - Jan. 12, 2026</span><span class="stylist-about__meta-note">(About 6 Weeks)</span></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · DIVIDER – BEHAVIORAL MARKET & RESEARCH -->
+        <section class="stylist-chapter" data-dark>
+          <picture class="stylist-chapter__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/divider-research-des.jpg" />
+            <img src="assets/img/stylist/divider-research-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <h2 class="stylist-chapter__title stylist-type-chapter" data-project-reveal>Behavioral Market and Research</h2>
+        </section>
+
+        <!-- 04 · THE NUMBER IN CONTEXT -->
+        <section class="stylist-context" data-light>
+          <div class="stylist-container stylist-context__inner">
+            <figure class="stylist-context__media" data-project-reveal>
+              <img src="assets/img/stylist/context.jpg" alt="Bar chart: Shopify themes per industry. Clothing 272, Beauty 151, Home 124, Food &amp; drink 117, Wellness 52, Services 17 (of 1,395 total, Nov 2026)." loading="lazy" decoding="async" width="872" height="1090" />
+            </figure>
+            <div class="stylist-context__stats">
+              <p class="stylist-eyebrow" data-project-reveal>
+                <span class="stylist-eyebrow__dot" aria-hidden="true"></span>The number in context
+              </p>
+              <ul class="stylist-context__list">
+                <li class="stylist-context__item" data-project-reveal>
+                  <h3 class="stylist-type-h4">17 of 1,395 - Shopify themes built for services (2026)</h3>
+                  <p class="stylist-type-body stylist-text-secondary">Only 17 of 1,395 themes (≈1.2%) sit in the Theme Store’s Services industry, against 272 in Clothing, and none of its 20 feature filters covers booking. Stylist is one of the 17. <em>Source: Shopify Theme Store (Nov 2026).</em></p>
+                </li>
+                <li class="stylist-context__item" data-project-reveal>
+                  <h3 class="stylist-type-h4">&lt;2,92% - Service business in Shopify Beauty Stores</h3>
+                  <p class="stylist-type-body stylist-text-secondary">Out of 351,560+ live Beauty &amp; Fitness stores on Shopify, 79.2% sell pure physical SKUs (63.0% Face/Body Care; 16.2% Hair Products), while service boutiques remain severely underrepresented across 1,374 official themes. <em>Source: Store Leads &amp; Shopify Theme Store Data (Jan 2026).</em></p>
+                </li>
+                <li class="stylist-context__item" data-project-reveal>
+                  <h3 class="stylist-type-h4">53.8% - US salons with no website (2026)</h3>
+                  <p class="stylist-type-body stylist-text-secondary">The highest no-website rate of any industry measured (baseline 42.9%): 59.7% of hair salons have a site, against 37.1% of beauty salons. <em>Source: CUFinder, 462,380 Google Maps listings (2026).</em></p>
+                </li>
+                <li class="stylist-context__item" data-project-reveal>
+                  <h3 class="stylist-type-h4">+57% - Sales with services + products (2024)</h3>
+                  <p class="stylist-type-body stylist-text-secondary">Beauty sellers offering services and products see 57% more annual sales than services-only sellers, and clients typically add 2 retail items at checkout. <em>Source: Square Consumer Survey (2024).</em></p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="stylist-container"><hr class="stylist-rule" /></div>
+
+        <!-- 05 · MENTAL MODEL -->
+        <section class="stylist-mental" data-light>
+          <div class="stylist-container stylist-mental__inner">
+            <header class="stylist-mental__header" data-project-reveal>
+              <h2 class="stylist-type-h1">Mental Model: Overcoming Perceived Aesthetic Risk</h2>
+              <p class="stylist-type-body stylist-mental__desc">Because a client cannot "undo" a haircut or chemical color service, first-time visitors experience heightened Perceived Aesthetic &amp; Social Risk—triggering a distinct 3-stage psychological verification loop before they commit to booking.</p>
+            </header>
+            <div class="stylist-mental__diagram">
+              <div class="stylist-mental__funnel" data-project-reveal aria-hidden="true">
+                <span class="stylist-mental__connector stylist-mental__connector--left"></span>
+                <span class="stylist-mental__connector stylist-mental__connector--right"></span>
+                <img class="stylist-mental__layer stylist-mental__layer--3 stylist-masked" style="-webkit-mask-image: url('assets/img/stylist/funnel-03-mask.png'); mask-image: url('assets/img/stylist/funnel-03-mask.png')" src="assets/img/stylist/funnel-03.jpg" alt="" loading="lazy" />
+                <img class="stylist-mental__layer stylist-mental__layer--2 stylist-masked" style="-webkit-mask-image: url('assets/img/stylist/funnel-02-mask.png'); mask-image: url('assets/img/stylist/funnel-02-mask.png')" src="assets/img/stylist/funnel-02.jpg" alt="" loading="lazy" />
+                <img class="stylist-mental__layer stylist-mental__layer--1 stylist-masked" style="-webkit-mask-image: url('assets/img/stylist/funnel-01-mask.png'); mask-image: url('assets/img/stylist/funnel-01-mask.png')" src="assets/img/stylist/funnel-01.jpg" alt="" loading="lazy" />
+              </div>
+              <ol class="stylist-mental__stages">
+                <li class="stylist-mental__stage">
+                  <div class="stylist-mental__stage-head" data-project-reveal>
+                    <span class="stylist-mental__bracket" aria-hidden="true"></span>
+                    <div>
+                      <p class="stylist-eyebrow stylist-eyebrow--accent">Stage 01</p>
+                      <h3 class="stylist-type-h5">Perceived Risk &amp; Ambiguity (The Psychological Barrier)</h3>
+                    </div>
+                  </div>
+                  <p class="stylist-type-body-s stylist-mental__trigger" data-project-reveal><strong>Behavioral Trigger:</strong> 68% of prospective clients research salons online prior to booking, and 42% judge salon credibility strictly by website quality.</p>
+                </li>
+                <li class="stylist-mental__stage">
+                  <div class="stylist-mental__stage-head" data-project-reveal>
+                    <span class="stylist-mental__bracket" aria-hidden="true"></span>
+                    <div>
+                      <p class="stylist-eyebrow stylist-eyebrow--accent">Stage 02</p>
+                      <h3 class="stylist-type-h5">Tangible Visual Proof (The Trust Transfer)</h3>
+                    </div>
+                  </div>
+                  <p class="stylist-type-body-s stylist-mental__trigger" data-project-reveal><strong>Behavioral Trigger:</strong> Because Editorial Lookbooks, Before/After Galleries, and Stylist Profiles act as tangible visual proxies that neutralize uncertainty.</p>
+                </li>
+                <li class="stylist-mental__stage">
+                  <div class="stylist-mental__stage-head" data-project-reveal>
+                    <span class="stylist-mental__bracket" aria-hidden="true"></span>
+                    <div>
+                      <p class="stylist-eyebrow stylist-eyebrow--accent">Stage 03</p>
+                      <h3 class="stylist-type-h5">Frictionless Commitment &amp; Aftercare (The Conversion)</h3>
+                    </div>
+                  </div>
+                  <p class="stylist-type-body-s stylist-mental__trigger" data-project-reveal><strong>Behavioral Trigger:</strong> 72% of clients expect mobile-first online scheduling, and 81% are more likely to rebook when guided by personalized service.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · IMAGE -->
+        <section class="stylist-figure" data-light>
+          <div class="stylist-container">
+            <picture class="stylist-figure__media stylist-figure__media--06" data-project-reveal>
+              <source media="(min-width: 992px)" srcset="assets/img/stylist/placeholder-06-des.jpg" />
+              <img src="assets/img/stylist/placeholder-06-mb.jpg" alt="" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+        </section>
+
+        <!-- 07 · BEHAVIORAL IMPACT -->
+        <section class="stylist-impact" data-light>
+          <div class="stylist-container">
+            <header class="stylist-impact__header">
+              <h2 class="stylist-impact__title stylist-type-h1" data-project-reveal>
+                <span class="stylist-impact__line">The Behavioral Impact</span>
+                <span class="stylist-impact__line stylist-impact__line--indent">of Frictionless Salon UX</span>
+              </h2>
+              <p class="stylist-type-body stylist-text-secondary stylist-impact__intro" data-project-reveal>Data across beauty and wellness confirms that visual-first, mobile-ready scheduling consistently outperforms static brochure sites and manual phone reservations.</p>
+            </header>
+            <hr class="stylist-rule" />
+            <ul class="stylist-impact__grid">
+              <li class="stylist-impact__stat" data-project-reveal>
+                <p class="stylist-type-stat">61%</p>
+                <p class="stylist-type-body stylist-text-secondary">Digital Booking Divide: Top-decile salons capture 61% of appointments online, more than double the 26% median.</p>
+              </li>
+              <li class="stylist-impact__stat" data-project-reveal>
+                <p class="stylist-type-stat">78%</p>
+                <p class="stylist-type-body stylist-text-secondary">Online-First Clients Come Back: 78% of clients whose first booking was made online return for a second visit</p>
+              </li>
+              <li class="stylist-impact__stat stylist-impact__stat--row2" data-project-reveal>
+                <p class="stylist-type-stat">30%</p>
+                <p class="stylist-type-body stylist-text-secondary">Faster Rebooking: Top-earning salons rebook 30% of clients within 24 hours, three times the 10% average.</p>
+              </li>
+              <li class="stylist-impact__stat" data-project-reveal>
+                <p class="stylist-type-stat">64%</p>
+                <p class="stylist-type-body stylist-text-secondary">Booked After Hours: 64% of bookings fall outside 9-to-5, when no one is at the front desk to answer the phone.</p>
+              </li>
+              <li class="stylist-impact__stat" data-project-reveal>
+                <p class="stylist-type-stat">69%</p>
+                <p class="stylist-type-body stylist-text-secondary">Friction Removes Clients: 69% of salon customers have skipped booking because it was too hard to reach someone.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 08 · UX BARRIERS -->
+        <section class="stylist-barriers" data-light>
+          <div class="stylist-container">
+            <div class="stylist-table">
+              <div class="stylist-table__head" data-project-reveal>
+                <p class="stylist-eyebrow"><span class="stylist-eyebrow__dot" aria-hidden="true"></span>Empirical UX Barriers on Shopify Themes</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-card">Complete Absence of Service Architecture</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">7 Pure-Product Themes (Noteable, Grain, Mediva, Enthusiast, Printing, Tattoo, Karma) have zero service features; 1 Theme (Capture) treats installation merely as a minor product add-on.</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-card">Missing Retail Cross- Sell Ecosystem</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">Service-Only Themes (Workflow, Genius, Sonik, Leap, Aircon) focus solely on service listings and lack integrated retail e-commerce modules.</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-card">Shallow or Missing Service Detail Pages</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">Beyond the 8 themes lacking service structures, <em>Aircon</em> omits service detail pages entirely, <em>Leap</em> offers overly sparse descriptions, and <em>Capture</em> lacks dedicated pages.</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-card">Severe Industry &amp; Aesthetic Mismatch</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">13 Themes target B2B tech (Workflow), marketing (Leap), AC repair (Aircon), cleaning (Genius), dental clinics (Smile), or hard goods. Only Sonik targets beauty/spa—but lacks retail capabilities.</p>
+              </div>
+              <p class="stylist-table__note stylist-type-caption" data-project-reveal>*Note: Audited Across 14 Shopify “Service” Themes</p>
+            </div>
+            <div class="stylist-barriers__charts">
+              <img data-project-reveal src="assets/img/stylist/chart-barriers-1.jpg" alt="Chart: UX barriers found across the 14 audited Shopify service themes" loading="lazy" decoding="async" width="872" height="545" />
+              <img data-project-reveal src="assets/img/stylist/chart-barriers-2.jpg" alt="Chart: service and retail features covered by the 14 audited Shopify service themes" loading="lazy" decoding="async" width="872" height="545" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 · CORE CONSEQUENCES -->
+        <section class="stylist-consequences" data-light>
+          <img class="stylist-flower stylist-consequences__flower" src="assets/img/stylist/flower.png" alt="" aria-hidden="true" loading="lazy" />
+          <div class="stylist-container">
+            <h2 class="stylist-consequences__title stylist-type-h1" data-project-reveal>The core consequences client drop-off and churn (57% difficulty booking)</h2>
+            <div class="stylist-consequences__card">
+              <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/chart-consequences-mask.png'); mask-image: url('assets/img/stylist/chart-consequences-mask.png')" src="assets/img/stylist/chart-consequences.jpg" alt="Chart: reasons clients switch hair care providers. Difficulty scheduling or booking 57%, price 53%, relocation 50%." loading="lazy" decoding="async" width="576" height="461" />
+              <p class="stylist-type-body stylist-text-soft" data-project-reveal>When salons rely on retail-first templates, booking friction becomes the leading reason clients leave. In a survey of 3,011 US and Canadian adults, 57% of those who switched hair care providers cited difficulty scheduling or booking, ahead of price (53%) and relocation (50%) (Source: Square, 2024). And most new clients never come back: only 29% rebook after a first visit (Source: Phorest, 2025, UK/IE).</p>
+              <p class="stylist-type-body stylist-type-medium stylist-text-soft" data-project-reveal><span class="stylist-highlight">Every churned client costs repeat and retail revenue: the 42% of clients who visit more than once a year generate 80% of revenue (Zenoti). A custom fix starts at $1,000 (Shopify, 2026).</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 · DIVIDER – UNDERSTANDING SEGMENTS -->
+        <section class="stylist-chapter" data-dark>
+          <picture class="stylist-chapter__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/divider-segments-des.jpg" />
+            <img src="assets/img/stylist/divider-segments-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <h2 class="stylist-chapter__title stylist-type-chapter" data-project-reveal>Understanding different segments</h2>
+        </section>
+
+        <!-- 11 · USER GROUPS (tabs) -->
+        <section class="stylist-groups" data-light data-stylist-tabs>
+          <div class="stylist-container stylist-groups__inner">
+            <div class="stylist-groups__media" data-project-reveal>
+              <img class="stylist-groups__img is-active" data-tab-image="maya" src="assets/img/stylist/usergroup-maya.jpg" alt="Booking and retail salon: a stylist at work in an upscale salon" loading="lazy" decoding="async" width="800" height="1000" />
+              <img class="stylist-groups__img" data-tab-image="jordan" src="assets/img/stylist/usergroup-jordan.jpg" alt="Portfolio and KOC stylist: a freelance stylist with a signature look" loading="lazy" decoding="async" width="800" height="1000" />
+              <img class="stylist-groups__img" data-tab-image="linda" src="assets/img/stylist/usergroup-linda.jpg" alt="Basic info-only salon: a small neighbourhood salon" loading="lazy" decoding="async" width="800" height="1000" />
+            </div>
+            <div class="stylist-groups__content">
+              <div class="stylist-groups__header" data-project-reveal>
+                <p class="stylist-eyebrow"><span class="stylist-eyebrow__dot" aria-hidden="true"></span>User groups</p>
+                <div class="stylist-groups__tabs" role="tablist" aria-label="User groups">
+                  <button class="stylist-tab stylist-type-h2" type="button" role="tab" id="group-tab-maya" aria-controls="group-panel-maya" aria-selected="true">Book &amp; Retail salons</button>
+                  <button class="stylist-tab stylist-type-h2" type="button" role="tab" id="group-tab-jordan" aria-controls="group-panel-jordan" aria-selected="false" tabindex="-1">Portfolio &amp; KOC Stylists</button>
+                  <button class="stylist-tab stylist-type-h2" type="button" role="tab" id="group-tab-linda" aria-controls="group-panel-linda" aria-selected="false" tabindex="-1">Basic Info-Only</button>
+                </div>
+              </div>
+              <div class="stylist-groups__panels" data-project-reveal>
+                <div class="stylist-groups__panel is-active" role="tabpanel" id="group-panel-maya" aria-labelledby="group-tab-maya" data-tab="maya" tabindex="0">
+                  <p class="stylist-type-body stylist-type-medium">Context:</p>
+                  <p class="stylist-type-body stylist-text-soft">Established hair salons (and spas) that already sell hair-care products, or want to, alongside their services. Many started on Shopify as product stores and later added services, and they want a site as premium as the salon itself.</p>
+                  <p class="stylist-type-body stylist-type-medium stylist-groups__label">Pain-points:</p>
+                  <ul class="stylist-bullets stylist-type-body stylist-text-soft">
+                    <li>Single-track themes: built for retail or services, never both. 0 of 14 Services themes do it.</li>
+                    <li>Services squeezed into products: owners sell services as "digital downloads" or turn shipping off.</li>
+                    <li>No home for stylists or prices: 8 of 14 themes have no service structure; only 4 have a service detail page.</li>
+                    <li>Retail cut off from the visit: 71% of clients want to buy from their salon, but only 33% do.</li>
+                  </ul>
+                </div>
+                <div class="stylist-groups__panel" role="tabpanel" id="group-panel-jordan" aria-labelledby="group-tab-jordan" data-tab="jordan" tabindex="0" hidden>
+                  <p class="stylist-type-body stylist-type-medium">Context:</p>
+                  <p class="stylist-type-body stylist-text-soft">As a freelance stylist with a name in the industry, Jordan wants a website that feels like his own work: artistic and personal, organised by the looks he is known for. He wants clients to see his style at a glance, book him in one place and find the products he trusts.</p>
+                  <p class="stylist-type-body stylist-type-medium stylist-groups__label">Pain-points:</p>
+                  <ul class="stylist-bullets stylist-type-body stylist-text-soft">
+                    <li>Loses track of bookings that arrive through many social channels</li>
+                    <li>Can't group the looks he posts on social media into categories</li>
+                    <li>Watches clients buy recommended products elsewhere online</li>
+                  </ul>
+                </div>
+                <div class="stylist-groups__panel" role="tabpanel" id="group-panel-linda" aria-labelledby="group-tab-linda" data-tab="linda" tabindex="0" hidden>
+                  <p class="stylist-type-body stylist-type-medium">Context:</p>
+                  <p class="stylist-type-body stylist-text-soft">As the owner of a small neighbourhood salon, Linda wants new clients to find her and book without her having to answer the phone mid-cut, so that her chairs stay full. Her salon has a map listing and good reviews, but no real website. Clients call or walk in, and calls she can't answer turn into bookings elsewhere.</p>
+                  <p class="stylist-type-body stylist-type-medium stylist-groups__label">Pain-points:</p>
+                  <ul class="stylist-bullets stylist-type-body stylist-text-soft">
+                    <li>Misses bookings when calls go unanswered</li>
+                    <li>Loses after-hours demand when the salon is closed</li>
+                    <li>Struggles to make a strong first impression with no website</li>
+                    <li>Feels overwhelmed by setting up an online store</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12 · IMAGE -->
+        <section class="stylist-figure" data-light>
+          <div class="stylist-container">
+            <picture class="stylist-figure__media stylist-figure__media--12" data-project-reveal>
+              <source media="(min-width: 992px)" srcset="assets/img/stylist/placeholder-12-des.jpg" />
+              <img src="assets/img/stylist/placeholder-12-mb.jpg" alt="" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+        </section>
+
+        <!-- 13 · BEHAVIORAL MATRIX -->
+        <section class="stylist-matrix" data-light>
+          <div class="stylist-container stylist-matrix__inner">
+            <div class="stylist-matrix__text">
+              <h2 class="stylist-type-h2" data-project-reveal>Behavioral matrix: identify salon core business target</h2>
+              <p class="stylist-type-body stylist-text-soft" data-project-reveal>Salon businesses differ along two independent dimensions: how they sell (booking + retail maturity) and how they show their work (visual proof and service detail).</p>
+              <p class="stylist-type-body stylist-type-medium" data-project-reveal><span class="stylist-highlight">The primary group sits top right, exactly where no current theme reaches</span></p>
+            </div>
+            <figure class="stylist-matrix__media" data-project-reveal>
+              <img src="assets/img/stylist/matrix.jpg" alt="3x3 behavioral matrix: booking and retail maturity against visual proof and service detail. The primary group, Book &amp; Retail salons, sits top right." loading="lazy" decoding="async" width="872" height="1090" />
+            </figure>
+          </div>
+        </section>
+
+        <div class="stylist-container"><hr class="stylist-rule" /></div>
+
+        <!-- 14 · QUOTE -->
+        <section class="stylist-quote" data-light>
+          <div class="stylist-container stylist-quote__inner">
+            <p class="stylist-eyebrow" data-project-reveal><span class="stylist-eyebrow__dot" aria-hidden="true"></span>The feedback from salon business</p>
+            <blockquote class="stylist-quote__block" data-project-reveal>
+              <p class="stylist-type-h3">“As my beauty business has grown, I am now able to offer skincare services and I am having trouble designing my website seamlessly. I want to offer a simple user experience for my customers and clients, however I do not know how to do so”</p>
+              <footer class="stylist-type-body-s stylist-type-medium-italic stylist-text-secondary">IndiaG1, Beauty Business Owner</footer>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- 15 · PERSONA – MAYA -->
+        <section class="stylist-persona" data-dark>
+          <picture class="stylist-persona__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/persona-maya-des.jpg" />
+            <img src="assets/img/stylist/persona-maya-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <div class="stylist-container stylist-persona__inner">
+            <p class="stylist-type-body-s stylist-type-medium-italic stylist-persona__eyebrow" data-project-reveal>Booking &amp; retail salon owner</p>
+            <h2 class="stylist-persona__title stylist-type-chapter" data-project-reveal>
+              <span>Primary Personas</span>
+              <span class="stylist-persona__name">Maya Thompson</span>
+            </h2>
+            <dl class="stylist-persona__meta" data-project-reveal>
+              <div><dt>Gender</dt><dd>Female</dd></div>
+              <div><dt>Age</dt><dd>38</dd></div>
+              <div><dt>Occupation</dt><dd>Salon owner</dd></div>
+              <div><dt>Address</dt><dd>Austin, Texas, US</dd></div>
+            </dl>
+            <div class="stylist-persona__details">
+              <blockquote class="stylist-type-body stylist-type-medium-italic" data-project-reveal>“My salon does two things: great hair and great products. But every theme I try is either a shop or a booking page. I'm not paying a developer thousands to stitch the two together.”</blockquote>
+              <div class="stylist-persona__block" data-project-reveal>
+                <h3 class="stylist-type-body stylist-type-medium">Context:</h3>
+                <p class="stylist-type-body-s">As the owner of a hair salon, Maya wants one website where clients can see her prices and past work, book a service and buy the products she recommends. She already runs a website store, but it was set up for products only: hair-care sales work, and services have nowhere to live. Bookings still arrive through a separate route (phone, DM or a link to another site), so clients who find her shop and clients who book her chair never meet in one place. She posts her best cuts on Instagram, but no page turns that interest into a booking and a sale. What keeps her going: salons that take more bookings online and sell retail alongside services earn noticeably more.</p>
+              </div>
+              <div class="stylist-persona__block" data-project-reveal>
+                <h3 class="stylist-type-body stylist-type-medium">Goals:</h3>
+                <ul class="stylist-bullets stylist-type-body-s">
+                  <li>Show a clear price list, so clients know the cost before they book.</li>
+                  <li>Showcase finished styles and before/after photos as proof of skill.</li>
+                  <li>Introduce each stylist, so clients can choose who does their hair.</li>
+                  <li>Sell aftercare products alongside each service, not only at the chair.</li>
+                </ul>
+              </div>
+              <div class="stylist-persona__block" data-project-reveal>
+                <h3 class="stylist-type-body stylist-type-medium">Pain Points</h3>
+                <ul class="stylist-bullets stylist-type-body-s">
+                  <li>Can’t find a theme that handles booking and retail as two separate paths.</li>
+                  <li>Runs the salon’s services and its shop on separate sites or links.</li>
+                  <li>Struggles to present prices, stylists and before/after work on first sites.</li>
+                  <li>Loses bookings when calls go unanswered or clients want to book after hours.</li>
+                  <li>Faces a high cost for any custom build.</li>
+                </ul>
+              </div>
+              <div class="stylist-persona__block" data-project-reveal>
+                <h3 class="stylist-type-body stylist-type-medium">Behavior</h3>
+                <ul class="stylist-bullets stylist-type-body-s">
+                  <li>Posts finished looks and before/after photos on Instagram.</li>
+                  <li>Sells hair-care products through her product-only website store.</li>
+                  <li>Sends clients to a separate route to book, &amp; misses calls when the salon’s busy.</li>
+                  <li>Recommends and sells aftercare products at the chair.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16 · ROOT CAUSE -->
+        <section class="stylist-rootcause" data-light>
+          <div class="stylist-container">
+            <p class="stylist-eyebrow" data-project-reveal><span class="stylist-eyebrow__dot" aria-hidden="true"></span>Finding root-cause (5 whys method)</p>
+            <h2 class="stylist-rootcause__title stylist-type-h3" data-project-reveal>Core problem: Maya can't turn her product-only website store into 1 place where clients both book a service &amp; buy products. So bookings leak to the phone, DMs and other sites, &amp; clients drift away. Booking difficulty is the #1 reason clients switch salon (57%), &amp; only 29–45% of new clients return.</h2>
+            <div class="stylist-table">
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-h4">Why 01</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">The store has nowhere for services. There is no service menu, stylist profile or service detail page, and any service has to share the product cart. (8 of 14 Services themes have no service structure, and 0 of 14 offer separate booking and retail journeys)</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-h4">Why 02</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">Her theme is built from product templates (product page, collection, cart) and a service has to be set up as a product, with shipping turned off; owners sell services "as digital downloads"</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-h4">Why 03</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">Shopify treats every sellable item as a product, booking is not part of the platform, and very few themes are built for services (no native booking; 17 of 1,395 themes are in the Services category)</p>
+              </div>
+              <div class="stylist-table__row" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-h4">Why 04</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-text-secondary">A salon service is not a product. Clients buy it on <strong>trust</strong>, so they need the price, the person and proof of the work before they commit, &amp; they book a date and time, not a cart item</p>
+              </div>
+              <div class="stylist-table__row stylist-table__row--last" data-project-reveal>
+                <h3 class="stylist-table__title stylist-type-h4">Root-cause</h3>
+                <p class="stylist-table__desc stylist-type-body stylist-type-medium stylist-text-soft"><span class="stylist-highlight">Shopify has no theme built for how a hair salon actually sells: services bought on trust (a clear price, a chosen stylist, proof of past work, then a time slot) alongside retail products, in a look that matches the salon's brand. Existing themes are product-first, so services get squeezed in as products and the two journeys blur together.</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 17 · PROBLEM STATEMENT -->
+        <section class="stylist-problem" data-light>
+          <div class="stylist-container stylist-problem__inner">
+            <p class="stylist-eyebrow" data-project-reveal><span class="stylist-eyebrow__dot" aria-hidden="true"></span>Problem statements</p>
+            <h2 class="stylist-type-h2" data-project-reveal>Although they already sell on Shopify and showcase their work on social media, hair salon owners keep losing bookings to phone calls, DMs and others, because no theme fits how salons sell: product-first themes squeeze services in as products and blur booking and buying into one journey.</h2>
+          </div>
+        </section>
+
+        <div class="stylist-container"><hr class="stylist-rule" /></div>
+
+        <!-- 18 · HOW MIGHT WE -->
+        <section class="stylist-hmw" data-light>
+          <div class="stylist-container">
+            <h2 class="stylist-hmw__title stylist-type-h2" data-project-reveal>How might we</h2>
+            <div class="stylist-hmw__cards">
+              <article class="stylist-hmw__card" data-project-reveal>
+                <img class="stylist-hmw__bg" src="assets/img/stylist/hmw-01.jpg" alt="" loading="lazy" decoding="async" />
+                <div class="stylist-hmw__top">
+                  <p class="stylist-hmw__tags stylist-type-label"><span>HMW 01</span><span aria-hidden="true">•</span><span>Impact high</span><span aria-hidden="true">•</span><span>Feasibility high</span></p>
+                  <p class="stylist-type-body stylist-hmw__insight">When services and products share one store, clients can't tell how to book versus how to buy, and the two journeys blur together</p>
+                </div>
+                <h3 class="stylist-type-h5">How might we make it effortless for every client to get to what they came for, whether that's an appointment or a product?</h3>
+              </article>
+              <article class="stylist-hmw__card stylist-hmw__card--offset" data-project-reveal>
+                <img class="stylist-hmw__bg" src="assets/img/stylist/hmw-02.jpg" alt="" loading="lazy" decoding="async" />
+                <div class="stylist-hmw__top">
+                  <p class="stylist-hmw__tags stylist-type-label"><span>HMW 02</span><span aria-hidden="true">•</span><span>Impact high</span><span aria-hidden="true">•</span><span>Feasibility high</span></p>
+                  <p class="stylist-type-body stylist-hmw__insight">Clients buy a salon service on trust, and they look for proof of skill before they commit.</p>
+                </div>
+                <h3 class="stylist-type-h5">How might we help clients feel confident in a salon stylist skill before they book?</h3>
+              </article>
+              <article class="stylist-hmw__card" data-project-reveal>
+                <img class="stylist-hmw__bg" src="assets/img/stylist/hmw-03.jpg" alt="" loading="lazy" decoding="async" />
+                <div class="stylist-hmw__top">
+                  <p class="stylist-hmw__tags stylist-type-label"><span>HMW 03</span><span aria-hidden="true">•</span><span>Impact high</span><span aria-hidden="true">•</span><span>Feasibility high</span></p>
+                  <p class="stylist-type-body stylist-hmw__insight">Clients want to know what a service costs and includes, and when they can't see it, they call or leave.</p>
+                </div>
+                <h3 class="stylist-type-h5">How might we help clients feel sure of what they'll get, and what they'll pay, before they book?</h3>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 19 · DIVIDER – DESIGN SOLUTION -->
+        <section class="stylist-chapter" data-dark>
+          <picture class="stylist-chapter__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/divider-solution-des.jpg" />
+            <img src="assets/img/stylist/divider-solution-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <h2 class="stylist-chapter__title stylist-type-chapter" data-project-reveal>Design solution</h2>
+        </section>
+
+        <!-- 20 · SOLUTION HERO (MacBook + video) -->
+        <section class="stylist-solution-hero" data-light>
+          <picture class="stylist-solution-hero__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/solution-hero-bg-des.jpg" />
+            <img src="assets/img/stylist/solution-hero-bg-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <img class="stylist-flower stylist-solution-hero__flower stylist-solution-hero__flower--left" src="assets/img/stylist/flower.png" alt="" aria-hidden="true" loading="lazy" />
+          <img class="stylist-flower stylist-solution-hero__flower stylist-solution-hero__flower--right" src="assets/img/stylist/flower.png" alt="" aria-hidden="true" loading="lazy" />
+          <div class="stylist-macbook" data-project-reveal>
+            <video class="stylist-macbook__video" data-stylist-video muted loop playsinline preload="none" poster="assets/img/stylist/solution-hero-poster.jpg" aria-label="Screen recording of the Stylist theme homepage">
+              <source src="assets/img/stylist/solution-hero.mp4" type="video/mp4" />
+            </video>
+            <img class="stylist-macbook__frame stylist-masked" style="-webkit-mask-image: url('assets/img/stylist/macbook-mask.png'); mask-image: url('assets/img/stylist/macbook-mask.png')" src="assets/img/stylist/macbook.jpg" alt="" aria-hidden="true" loading="lazy" />
+          </div>
+        </section>
+
+        <!-- 21 · SOLUTION OVERVIEW -->
+        <section class="stylist-overview" data-light>
+          <div class="stylist-container">
+            <h2 class="stylist-overview__title stylist-type-h2" data-project-reveal>Stylist is a theme for hair salons that gives services and products their own homes on one store.</h2>
+            <div class="stylist-overview__images">
+              <img class="stylist-overview__img stylist-overview__img--1" data-project-reveal src="assets/img/stylist/overview-01.jpg" alt="Stylist theme: service page" loading="lazy" decoding="async" width="404" height="323" />
+              <img class="stylist-overview__img stylist-overview__img--2" data-project-reveal src="assets/img/stylist/overview-02.jpg" alt="Stylist theme: homepage on mobile" loading="lazy" decoding="async" width="576" height="768" />
+              <img class="stylist-overview__img stylist-overview__img--3" data-project-reveal src="assets/img/stylist/overview-03.jpg" alt="Stylist theme: product page" loading="lazy" decoding="async" width="404" height="505" />
+            </div>
+          </div>
+          <div class="stylist-container"><hr class="stylist-rule" /></div>
+        </section>
+
+        <!-- 22 · APPROACH -->
+        <section class="stylist-approach" data-light>
+          <img class="stylist-flower stylist-approach__flower" src="assets/img/stylist/flower.png" alt="" aria-hidden="true" loading="lazy" />
+          <div class="stylist-container stylist-approach__inner">
+            <h2 class="stylist-type-h2 stylist-approach__title" data-project-reveal>Approach element: Organise the site around tasks ("book", "shop"), not around who the visitor is</h2>
+            <p class="stylist-type-body stylist-approach__desc" data-project-reveal>NN/g notes that "web users are task-oriented: they come to a website with a goal in mind," and advises designers to "Prioritize topics and tasks over audience categories." A salon website has two such goals: booking a service and buying a product.</p>
+          </div>
+        </section>
+
+        <!-- 23 · HOW THE SOLUTION WORKS -->
+        <section class="stylist-works" data-dark>
+          <!-- 23.1 · HMW 01 -->
+          <div class="stylist-works__part stylist-works__part--hmw1">
+            <img class="stylist-works__bg" src="assets/img/stylist/hmw01-bg.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="stylist-container">
+              <h2 class="stylist-works__chapter stylist-type-chapter" data-project-reveal>How the solution works in detail</h2>
+              <div class="stylist-works__label" data-project-reveal>
+                <p class="stylist-eyebrow stylist-works__eyebrow">Solution for HMW 01</p>
+                <span class="stylist-works__line" aria-hidden="true"></span>
+              </div>
+              <div class="stylist-works__intro">
+                <h3 class="stylist-type-h3" data-project-reveal>Create task-based paths for clients</h3>
+                <p class="stylist-type-body stylist-text-faint" data-project-reveal>Clients come to a salon website to do one of two things: book an appointment or buy a product. The main navigation separates "Shop" from "Service", and Service has its own sub-menu (All services · Cut and style · Clean &amp; massage · Personal consultation).</p>
+              </div>
+              <div class="stylist-works__journey">
+                <div class="stylist-works__journey-main">
+                  <h4 class="stylist-type-h4" data-project-reveal>Service journey from homepage</h4>
+                  <div class="stylist-works__journey-shot" data-project-reveal>
+                    <img class="stylist-works__journey-img" src="assets/img/stylist/service-journey.jpg" alt="Stylist homepage with the Service menu open" loading="lazy" decoding="async" width="1018" height="679" />
+                    <img class="stylist-works__navbar" src="assets/img/stylist/navbar.png" alt="" aria-hidden="true" loading="lazy" />
+                    <img class="stylist-works__detail" src="assets/img/stylist/detail.jpg" alt="Service sub-menu: All services, Cut and style, Clean &amp; massage, Personal consultation" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+                <figure class="stylist-works__journey-side" data-project-reveal>
+                  <img src="assets/img/stylist/service-card.jpg" alt="Service card from the service listing" loading="lazy" decoding="async" width="250" height="313" />
+                  <figcaption class="stylist-type-body-s stylist-text-faint">Service card listing</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- 23.2 · ALL SERVICES -->
+          <div class="stylist-works__part stylist-works__part--services">
+            <img class="stylist-works__bg stylist-works__bg--top" src="assets/img/stylist/allservices-bg.jpg" alt="" loading="lazy" decoding="async" />
+            <img class="stylist-works__bg-bottom" src="assets/img/stylist/allservices-top.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="stylist-container stylist-works__services">
+              <div class="stylist-works__services-text">
+                <div class="stylist-works__sticky">
+                  <h3 class="stylist-type-h2" data-project-reveal>Theme’s solution: from browsing to booking</h3>
+                  <p class="stylist-type-body stylist-text-faint" data-project-reveal>The All services page takes a client from "what does this salon do?" to "book now" without leaving the page. It opens with the salon's service philosophy and a featured service, then shows the full price menu, grouped into categories such as styling, colour and treatment, with a price beside every service.</p>
+                </div>
+                <div class="stylist-works__phones">
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/iphone-services-01-mask.png'); mask-image: url('assets/img/stylist/iphone-services-01-mask.png')" src="assets/img/stylist/iphone-services-01.jpg" alt="All services page on mobile: service philosophy" loading="lazy" decoding="async" width="296" height="585" />
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/iphone-services-02-mask.png'); mask-image: url('assets/img/stylist/iphone-services-02-mask.png')" src="assets/img/stylist/iphone-services-02.jpg" alt="All services page on mobile: featured service" loading="lazy" decoding="async" width="296" height="585" />
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/iphone-services-03-mask.png'); mask-image: url('assets/img/stylist/iphone-services-03-mask.png')" src="assets/img/stylist/iphone-services-03.jpg" alt="All services page on mobile: price menu" loading="lazy" decoding="async" width="296" height="585" />
+                </div>
+              </div>
+              <img class="stylist-works__desktop-column stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/desktop-column-mask.png'); mask-image: url('assets/img/stylist/desktop-column-mask.png')" src="assets/img/stylist/desktop-column.jpg" alt="All services page on desktop, full length" loading="lazy" decoding="async" width="1020" height="3938" />
+            </div>
+          </div>
+
+          <!-- 23.3 · PRODUCT JOURNEY + HMW 02 -->
+          <div class="stylist-works__part stylist-works__part--product">
+            <img class="stylist-works__bg stylist-works__bg--top" src="assets/img/stylist/product-bg.jpg" alt="" loading="lazy" decoding="async" />
+            <img class="stylist-works__bg-bottom" src="assets/img/stylist/product-top.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="stylist-container">
+              <h3 class="stylist-works__product-title stylist-type-h1" data-project-reveal>Product-first journey for hair care needs</h3>
+              <div class="stylist-works__image-row">
+                <img class="stylist-works__row-img stylist-works__row-img--1" data-project-reveal src="assets/img/stylist/image-row-01.jpg" alt="Stylist shop: hair care collection" loading="lazy" decoding="async" width="672" height="420" />
+                <img class="stylist-works__row-img stylist-works__row-img--2" data-project-reveal src="assets/img/stylist/image-row-02.jpg" alt="Stylist shop: product detail" loading="lazy" decoding="async" width="872" height="545" />
+                <img class="stylist-works__row-img stylist-works__row-img--3" data-project-reveal src="assets/img/stylist/image-row-03.jpg" alt="Stylist shop: cart" loading="lazy" decoding="async" width="672" height="420" />
+              </div>
+              <div class="stylist-works__shop">
+                <div class="stylist-works__shop-col stylist-works__shop-col--1">
+                  <h4 class="stylist-type-h4" data-project-reveal>Experience the shopping journey for hair care</h4>
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/iphone-collection-mask.png'); mask-image: url('assets/img/stylist/iphone-collection-mask.png')" src="assets/img/stylist/iphone-collection.jpg" alt="Collection page on mobile" loading="lazy" decoding="async" />
+                </div>
+                <img class="stylist-works__shop-col stylist-works__shop-col--2 stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/column-02-mask.png'); mask-image: url('assets/img/stylist/column-02-mask.png')" src="assets/img/stylist/column-02.jpg" alt="Product page on mobile, full length" loading="lazy" decoding="async" width="365" height="2103" />
+                <div class="stylist-works__shop-col stylist-works__shop-col--3">
+                  <div class="stylist-works__note" data-project-reveal>
+                    <h5 class="stylist-type-h5">The right product for your hair</h5>
+                    <p class="stylist-type-body-s stylist-text-faint">Every product page answers a client's questions before they reach checkout: the price and current offer, the right size, what the product does and which hair type it suits. Its ingredients and how to use it are one tap away. "Frequently bought together" picks then suggest what to pair it with.</p>
+                  </div>
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/iphone-product-mask.png'); mask-image: url('assets/img/stylist/iphone-product-mask.png')" src="assets/img/stylist/iphone-product.jpg" alt="Product page on mobile: frequently bought together" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="stylist-works__label" data-project-reveal>
+                <p class="stylist-eyebrow stylist-works__eyebrow">Solution for HMW 02</p>
+                <span class="stylist-works__line" aria-hidden="true"></span>
+              </div>
+              <div class="stylist-works__intro">
+                <h3 class="stylist-type-h3" data-project-reveal>Build confidence in the salon's skill</h3>
+                <p class="stylist-type-body stylist-text-faint" data-project-reveal>Clients book a salon on trust, so each service page shows proof before it asks for a booking: a before/after slider, a client testimonial and a four-step walkthrough of the visit. <em>The Work of Art</em> gallery shows the salon's finished looks.</p>
+              </div>
+              <img class="stylist-works__screens stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/screens-mask.png'); mask-image: url('assets/img/stylist/screens-mask.png')" src="assets/img/stylist/screens.jpg" alt="Service detail pages: before/after slider, testimonial and four-step walkthrough" loading="lazy" decoding="async" width="1168" height="2551" />
+            </div>
+          </div>
+
+          <!-- 23.4 · GALLERY + HMW 03 -->
+          <div class="stylist-works__part stylist-works__part--gallery">
+            <img class="stylist-works__bg" src="assets/img/stylist/gallery-bg.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="stylist-container">
+              <div class="stylist-works__gallery">
+                <div class="stylist-works__gallery-text">
+                  <h3 class="stylist-type-h3" data-project-reveal>Proof in every look</h3>
+                  <p class="stylist-type-body stylist-text-faint" data-project-reveal>Clients filter the salon's work by face shape &amp; see looks on faces like their own. Every photo names the service behind it, and a before/after slider shows what one visit can change</p>
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/gallery-mobile-mask.png'); mask-image: url('assets/img/stylist/gallery-mobile-mask.png')" src="assets/img/stylist/gallery-mobile.jpg" alt="The Work of Art gallery on mobile" loading="lazy" decoding="async" width="365" height="1390" />
+                </div>
+                <div class="stylist-works__gallery-desktop">
+                  <img class="stylist-masked" data-project-reveal style="-webkit-mask-image: url('assets/img/stylist/gallery-desktop-mask.png'); mask-image: url('assets/img/stylist/gallery-desktop-mask.png')" src="assets/img/stylist/gallery-desktop.jpg" alt="The Work of Art gallery on desktop, filtered by face shape" loading="lazy" decoding="async" width="1020" height="1030" />
+                  <img class="stylist-works__before-after" data-project-reveal src="assets/img/stylist/before-after.jpg" alt="Before/after slider on a service page" loading="lazy" decoding="async" width="1168" height="543" />
+                </div>
+              </div>
+
+              <div class="stylist-works__label" data-project-reveal>
+                <p class="stylist-eyebrow stylist-works__eyebrow">Solution for HMW 03</p>
+                <span class="stylist-works__line" aria-hidden="true"></span>
+              </div>
+              <div class="stylist-works__intro">
+                <h3 class="stylist-type-h3" data-project-reveal>Experience clear prices, clear steps</h3>
+                <p class="stylist-type-body stylist-text-faint" data-project-reveal>Clients who can't see a price tend to call or leave. The service menu shows every price up front, each service page explains the visit in four steps, and an FAQ answers the usual questions.</p>
+              </div>
+              <div class="stylist-works__prices">
+                <div class="stylist-works__prices-screens">
+                  <img class="stylist-works__price-1" data-project-reveal src="assets/img/stylist/service-05.jpg" alt="Service menu with every price shown" loading="lazy" decoding="async" width="396" height="242" />
+                  <img class="stylist-works__price-2" data-project-reveal src="assets/img/stylist/service-06.jpg" alt="Service page: the visit explained in four steps, and an FAQ" loading="lazy" decoding="async" width="872" height="433" />
+                </div>
+                <img class="stylist-works__portrait" data-project-reveal src="assets/img/stylist/portrait.jpg" alt="" loading="lazy" decoding="async" width="180" height="225" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 23.5 · CLOSING -->
+        <section class="stylist-cover stylist-cover--closing" data-dark>
+          <picture class="stylist-cover__bg">
+            <source media="(min-width: 992px)" srcset="assets/img/stylist/divider-research-des.jpg" />
+            <img src="assets/img/stylist/divider-research-mb.jpg" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <p class="stylist-cover__title stylist-type-hero" data-project-reveal>Stylist theme</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/lib/lenis/lenis.min.js"></script>
+    <script src="assets/lib/greensock/GSAP.min.js"></script>
+    <script src="assets/lib/greensock/ScrollTrigger.min.js"></script>
+    <script src="assets/lib/headroom/headroom.js"></script>
+    <script src="assets/js/function-js.js"></script>
+  </body>
+</html>
