@@ -1447,11 +1447,12 @@ $st-dk: 1200px;
       padding-top: st-d(120);
     }
 
+    // Figma: 48px between header and table wrapper (mobile 40px)
     .stylist-table {
-      margin-top: st-r(20);
+      margin-top: st-r(40);
 
       @include st-dk {
-        margin-top: st-d(24);
+        margin-top: st-d(48);
       }
     }
 

@@ -18418,11 +18418,11 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
 }
 .page-project-stylist .stylist-rootcause .stylist-table {
-  margin-top: 1.25rem;
+  margin-top: 2.5rem;
 }
 @media (min-width: 1200px) {
   .page-project-stylist .stylist-rootcause .stylist-table {
-    margin-top: min((100vw - var(--stylist-sb, 0px)) * 0.0125, 1.5rem);
+    margin-top: min((100vw - var(--stylist-sb, 0px)) * 0.025, 3rem);
   }
 }
 .page-project-stylist .stylist-rootcause .stylist-table__row {
