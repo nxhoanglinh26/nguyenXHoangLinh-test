@@ -1,10 +1,11 @@
 /*
- * Homepage "Bridging Business Goals..." Venn model animation, a ~15s loop that starts
- * once the model scrolls into view:
+ * Homepage "Bridging Business Goals..." Venn model animation. Starts once the model scrolls
+ * into view and loops with no pause, alternating two ~15s passes:
  *  1. the outlines of the two big circles are drawn (trim path) from the point where they meet
- *     at the top, outwards in both directions; their fill fades in once they are closed
- *  2. the orbit is drawn, then a light travels round it
- *  3. after a few seconds the orbit retracts and the circles un-draw back to the start point
+ *     at the top: over the top of the circles on one pass, down through the overlap on the next;
+ *     their fill fades in once they are closed
+ *  2. the orbit is drawn, then a light travels round it exactly twice
+ *  3. the orbit retracts and the circles un-draw back to the start point
  * Meanwhile the orbit tilts and the centre glow breathes. Scrolling back above the section
  * resets the loop. Users who ask for reduced motion get the static, fully drawn model.
  */
@@ -30,42 +31,60 @@
   var orbitLabels = [one(".bm-label--creativity"), one(".bm-label--impact")];
   var dotBack = one(".bm-dot--back");
   var dotFront = one(".bm-dot--front");
-  var dot = { v: 0 }; // 0..1 visibility of the travelling light
+  var DOT_START = Math.PI * 0.5; // front-centre of the orbit
+  var dot = { v: 0, a: DOT_START }; // visibility and angle of the travelling light
 
-  var HIDDEN = { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } };
-  gsap.set([outlines, rings], HIDDEN);
+  gsap.set([outlines, rings], { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
   gsap.set([fills, glow, band], { opacity: 0 });
 
-  function labelsIn(els, at) {
-    loop.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.2, ease: "power2.out" }, at);
-  }
+  var DRAW = 2; // seconds to draw the two circles
+  var LAPS = 2, LAP = 4.5; // the light goes round twice, 4.5s a lap
 
   var loop = gsap.timeline({ paused: true, repeat: -1 });
 
-  // 1. draw the circles: slow at first, then faster
-  loop
-    .to(outlines, { attr: { "stroke-dashoffset": 0 }, duration: 3.2, ease: "power1.in" }, 0)
-    .to(fills, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 2.6)
-    .to(glow, { opacity: 1, duration: 2.4, ease: "sine.inOut" }, 0.8);
-  labelsIn(circleLabels, 3.0);
+  // Each outline path starts and ends at the top meeting point. Dash offset 1 -> 0 draws it
+  // in the path's direction (over the top), -1 -> 0 in the other (down through the overlap).
+  function pass(at, from) {
+    var t = at;
+    function labelsIn(els, when) {
+      loop.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: "power2.out" }, when);
+    }
 
-  // 2. the orbit, then the light
-  loop
-    .to(rings, { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power1.inOut" }, 3.5)
-    .to(band, { opacity: 1, duration: 1, ease: "power1.out" }, 4.1)
-    .to(dot, { v: 1, duration: 0.6 }, 4.9);
-  labelsIn(orbitLabels, 4.5);
+    // 1. the circles
+    loop
+      .fromTo(outlines, { attr: { "stroke-dashoffset": from } }, { attr: { "stroke-dashoffset": 0 }, duration: DRAW, ease: "power1.in" }, t)
+      .to(glow, { opacity: 1, duration: 1.8, ease: "sine.inOut" }, t + 0.4)
+      .to(fills, { opacity: 1, duration: 1, ease: "sine.inOut" }, t + DRAW - 0.4);
+    labelsIn(circleLabels, t + DRAW - 0.2);
 
-  // 3. hold about 5.5s, then reverse: the orbit first, then the circles
-  loop
-    .to(dot, { v: 0, duration: 0.4 }, 10.6)
-    .to([circleLabels, orbitLabels], { opacity: 0, duration: 0.6 }, 10.6)
-    .to(rings, { attr: { "stroke-dashoffset": 1 }, duration: 1.2, ease: "power1.in" }, 10.7)
-    .to(band, { opacity: 0, duration: 0.8 }, 10.9)
-    .to(fills, { opacity: 0, duration: 1, ease: "sine.inOut" }, 11.5)
-    .to(outlines, { attr: { "stroke-dashoffset": 1 }, duration: 2.4, ease: "power1.inOut" }, 11.9)
-    .to(glow, { opacity: 0, duration: 1.8, ease: "sine.inOut" }, 12.3)
-    .to({}, { duration: 0.8 }, 14.3); // short pause before it starts again
+    // 2. the orbit, then two laps of the light
+    t += DRAW + 0.2;
+    loop
+      .to(rings, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power1.inOut" }, t)
+      .to(band, { opacity: 1, duration: 1, ease: "power1.out" }, t + 0.6);
+    labelsIn(orbitLabels, t + 0.9);
+
+    t += 1.4;
+    var laps = LAPS * LAP;
+    loop
+      .fromTo(dot, { a: DOT_START }, { a: DOT_START + LAPS * Math.PI * 2, duration: laps, ease: "none" }, t)
+      .to(dot, { v: 1, duration: 0.5 }, t)
+      .to(dot, { v: 0, duration: 0.5 }, t + laps - 0.5);
+
+    // 3. retract the orbit, then un-draw the circles back to where they started
+    t += laps;
+    loop
+      .to([circleLabels, orbitLabels], { opacity: 0, duration: 0.5 }, t)
+      .to(rings, { attr: { "stroke-dashoffset": 1 }, duration: 1, ease: "power1.in" }, t)
+      .to(band, { opacity: 0, duration: 0.7 }, t + 0.2)
+      .to(fills, { opacity: 0, duration: 0.8, ease: "sine.inOut" }, t + 0.6)
+      .to(outlines, { attr: { "stroke-dashoffset": from }, duration: DRAW, ease: "power1.inOut" }, t + 0.9)
+      .to(glow, { opacity: 0, duration: 1.6, ease: "sine.inOut" }, t + 1.3);
+    return t + 0.9 + DRAW; // the next pass starts straight away
+  }
+
+  var next = pass(0, 1); // over the top
+  pass(next, -1); // down through the overlap
 
   // ambient motion while the orbit is up
   var ambient = [
@@ -91,25 +110,16 @@
   ];
 
   // the light: drawn in front of the circles on the near half of the orbit, behind them on the far half
-  var angle = Math.PI * 0.15;
-  function placeDot(dt) {
-    angle += 0.45 * dt;
-    var x = CX + RX * Math.cos(angle);
-    var y = CY + RY * Math.sin(angle);
-    var front = Math.sin(angle) >= 0;
-    var depth = 0.75 + 0.25 * Math.sin(angle);
+  function placeDot() {
+    var x = CX + RX * Math.cos(dot.a);
+    var y = CY + RY * Math.sin(dot.a);
+    var front = Math.sin(dot.a) >= 0;
+    var depth = 0.75 + 0.25 * Math.sin(dot.a);
     var t = "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + depth.toFixed(3) + ")";
     dotFront.setAttribute("transform", t);
     dotBack.setAttribute("transform", t);
     dotFront.style.opacity = front ? dot.v : 0;
     dotBack.style.opacity = front ? 0 : dot.v * 0.8;
-  }
-
-  var last = 0;
-  function tick(time) {
-    var dt = last ? Math.min(time - last, 0.1) : 0;
-    last = time;
-    placeDot(dt);
   }
 
   /* start when the model scrolls into view; pause everything while the section is off screen */
@@ -122,12 +132,11 @@
     if (on) {
       loop.resume();
       ambient.forEach(function (t) { t.play(); });
-      last = 0;
-      gsap.ticker.add(tick);
+      gsap.ticker.add(placeDot);
     } else {
       loop.pause();
       ambient.forEach(function (t) { t.pause(); });
-      gsap.ticker.remove(tick);
+      gsap.ticker.remove(placeDot);
     }
   }
 
