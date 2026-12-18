@@ -85,7 +85,7 @@
     <!-- link icon font -->
 
     <!-- PAGE STYLE -->
-    <link rel="stylesheet" type="text/css" href="assets/css/main.css?v=home-model-1" />
+    <link rel="stylesheet" type="text/css" href="assets/css/main.css?v=home-model-2" />
 
     <!--[if lt IE 9]>
       <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
@@ -1176,11 +1176,9 @@
                         <stop stop-color="#010001" stop-opacity="0" />
                         <stop offset="1" stop-color="#010001" />
                       </linearGradient>
-                      <radialGradient id="bmDotGlow">
-                        <stop offset="0" stop-color="#FF6A3D" stop-opacity="0.9" />
-                        <stop offset="0.35" stop-color="#E0461C" stop-opacity="0.35" />
-                        <stop offset="1" stop-color="#E0461C" stop-opacity="0" />
-                      </radialGradient>
+                      <clipPath id="bmFrontHalf">
+                        <rect x="0" y="592" width="1494" height="534" />
+                      </clipPath>
                       <filter id="bmBandShadow" x="290" y="572" width="916" height="115" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
                         <feFlood flood-opacity="0" result="bg" />
                         <feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape" />
@@ -1201,9 +1199,9 @@
                     <g class="bm-orbit bm-orbit--back">
                       <g class="bm-tilt">
                         <ellipse class="bm-ring" cx="747.5" cy="592" rx="458.5" ry="95" stroke="url(#bmRingBack)" stroke-opacity="0.1" pathLength="1" />
-                        <g class="bm-dot bm-dot--back">
-                          <circle r="16" fill="url(#bmDotGlow)" />
-                          <circle r="3.5" fill="#FF7A4D" />
+                        <g class="bm-trim" data-trim="orbit">
+                          <ellipse class="bm-trim-glow" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
+                          <ellipse class="bm-trim-line" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
                         </g>
                       </g>
                     </g>
@@ -1230,6 +1228,17 @@
                       </g>
                     </g>
 
+                    <g class="bm-circles">
+                      <g class="bm-trim" data-trim="left">
+                        <circle class="bm-trim-glow" cx="547" cy="592" r="259" pathLength="1" transform="rotate(-90 547 592)" />
+                        <circle class="bm-trim-line" cx="547" cy="592" r="259" pathLength="1" transform="rotate(-90 547 592)" />
+                      </g>
+                      <g class="bm-trim" data-trim="right">
+                        <circle class="bm-trim-glow" cx="948.146" cy="592" r="259" pathLength="1" transform="rotate(-90 948.146 592)" />
+                        <circle class="bm-trim-line" cx="948.146" cy="592" r="259" pathLength="1" transform="rotate(-90 948.146 592)" />
+                      </g>
+                    </g>
+
                     <g class="bm-orbit bm-orbit--front">
                       <g class="bm-tilt">
                         <path
@@ -1241,9 +1250,9 @@
                           fill="url(#bmBand)"
                         />
                         <ellipse class="bm-ring" cx="747.5" cy="592" rx="458.5" ry="95" stroke="url(#bmRingFront)" stroke-opacity="0.5" pathLength="1" />
-                        <g class="bm-dot bm-dot--front">
-                          <circle r="16" fill="url(#bmDotGlow)" />
-                          <circle r="3.5" fill="#FF7A4D" />
+                        <g class="bm-trim" data-trim="orbit" clip-path="url(#bmFrontHalf)">
+                          <ellipse class="bm-trim-glow" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
+                          <ellipse class="bm-trim-line" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
                         </g>
                       </g>
                     </g>
@@ -1905,6 +1914,6 @@
     <script src="assets/lib/xo-components-2/xo-webcomponents.min.js"></script>
 
     <script src="assets/js/function-js.js"></script>
-    <script src="assets/js/business-model.js"></script>
+    <script src="assets/js/business-model.js?v=2"></script>
   </body>
 </html>
