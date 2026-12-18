@@ -1,10 +1,12 @@
 /*
- * Homepage "Bridging Business Goals..." Venn model animation.
- * A: plays once the section scrolls into view (replays if the visitor scrolls back above it and returns)
- * B: continuous loop: light strokes trace the two circles and the orbit (trim path),
- *    the orbit tilts and the centre glow breathes
- * C: cursor parallax on devices with a mouse
- * Users who ask for reduced motion get the static, fully assembled model.
+ * Homepage "Bridging Business Goals..." Venn model animation, a ~15s loop that starts
+ * once the model scrolls into view:
+ *  1. the outlines of the two big circles are drawn (trim path) from the point where they meet
+ *     at the top, outwards in both directions; their fill fades in once they are closed
+ *  2. the orbit is drawn, then a light travels round it
+ *  3. after a few seconds the orbit retracts and the circles un-draw back to the start point
+ * Meanwhile the orbit tilts and the centre glow breathes. Scrolling back above the section
+ * resets the loop. Users who ask for reduced motion get the static, fully drawn model.
  */
 (function () {
   var root = document.getElementById("bmModel");
@@ -14,40 +16,59 @@
 
   var svg = root.querySelector("svg");
   var section = root.closest(".business") || root;
-  var CX = 747.5, CY = 592;
+  var CX = 747.5, CY = 592, RX = 458.5, RY = 95;
 
   function one(sel) { return svg.querySelector(sel); }
   function all(sel) { return svg.querySelectorAll(sel); }
 
+  var outlines = all(".bm-outline");
+  var fills = all(".bm-side .bm-in");
   var rings = all(".bm-ring");
-  var trims = all(".bm-trim");
+  var band = one(".bm-band");
+  var glow = one(".bm-glow");
+  var circleLabels = [one(".bm-label--user"), one(".bm-label--business")];
+  var orbitLabels = [one(".bm-label--creativity"), one(".bm-label--impact")];
+  var dotBack = one(".bm-dot--back");
+  var dotFront = one(".bm-dot--front");
+  var dot = { v: 0 }; // 0..1 visibility of the travelling light
 
-  /* ---------- A: assemble when the section comes into view ---------- */
-  gsap.set(rings, { attr: { "stroke-dasharray": 1, "stroke-dashoffset": 1 } });
+  var HIDDEN = { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } };
+  gsap.set([outlines, rings], HIDDEN);
+  gsap.set([fills, glow, band], { opacity: 0 });
 
-  var intro = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-  intro
-    .from(one(".bm-side--left .bm-in"), { x: -320, opacity: 0, duration: 1.8 }, 0)
-    .from(one(".bm-side--right .bm-in"), { x: 320, opacity: 0, duration: 1.8 }, 0)
-    .from(one(".bm-glow"), { opacity: 0, duration: 1.4, ease: "power1.out" }, 0.9)
-    .to(rings, { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power1.inOut" }, 1.0)
-    .from(one(".bm-band"), { opacity: 0, duration: 1, ease: "power1.out" }, 1.7)
-    .from(all(".bm-label"), { opacity: 0, y: 24, duration: 0.9, stagger: 0.25 }, 2.1)
-    .to(trims, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 2.6);
+  function labelsIn(els, at) {
+    loop.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.2, ease: "power2.out" }, at);
+  }
 
-  ScrollTrigger.create({
-    trigger: root,
-    start: "top 75%",
-    end: "max",
-    // the page's earlier pinned sections are created after this script runs;
-    // refresh this trigger last so their pin spacing is counted
-    refreshPriority: -1,
-    onEnter: function () { intro.play(); },
-    onLeaveBack: function () { intro.pause(0); },
-  });
+  var loop = gsap.timeline({ paused: true, repeat: -1 });
 
-  /* ---------- B: continuous loop ---------- */
-  var loops = [
+  // 1. draw the circles: slow at first, then faster
+  loop
+    .to(outlines, { attr: { "stroke-dashoffset": 0 }, duration: 3.2, ease: "power1.in" }, 0)
+    .to(fills, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 2.6)
+    .to(glow, { opacity: 1, duration: 2.4, ease: "sine.inOut" }, 0.8);
+  labelsIn(circleLabels, 3.0);
+
+  // 2. the orbit, then the light
+  loop
+    .to(rings, { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power1.inOut" }, 3.5)
+    .to(band, { opacity: 1, duration: 1, ease: "power1.out" }, 4.1)
+    .to(dot, { v: 1, duration: 0.6 }, 4.9);
+  labelsIn(orbitLabels, 4.5);
+
+  // 3. hold about 5.5s, then reverse: the orbit first, then the circles
+  loop
+    .to(dot, { v: 0, duration: 0.4 }, 10.6)
+    .to([circleLabels, orbitLabels], { opacity: 0, duration: 0.6 }, 10.6)
+    .to(rings, { attr: { "stroke-dashoffset": 1 }, duration: 1.2, ease: "power1.in" }, 10.7)
+    .to(band, { opacity: 0, duration: 0.8 }, 10.9)
+    .to(fills, { opacity: 0, duration: 1, ease: "sine.inOut" }, 11.5)
+    .to(outlines, { attr: { "stroke-dashoffset": 1 }, duration: 2.4, ease: "power1.inOut" }, 11.9)
+    .to(glow, { opacity: 0, duration: 1.8, ease: "sine.inOut" }, 12.3)
+    .to({}, { duration: 0.8 }, 14.3); // short pause before it starts again
+
+  // ambient motion while the orbit is up
+  var ambient = [
     gsap.to(all(".bm-tilt"), {
       scaleY: 1.22,
       svgOrigin: CX + " " + CY,
@@ -69,95 +90,64 @@
     }),
   ];
 
-  // Trim path: a lit segment travels round each outline while it stretches and shrinks.
-  // The two circles run in opposite directions, so their lights cross in the overlap.
-  var tracks = [
-    { key: "left", period: 9, dir: 1, phase: 0 },
-    { key: "right", period: 9, dir: -1, phase: 0 },
-    { key: "orbit", period: 7, dir: 1, phase: 0.35 },
-  ].map(function (t) {
-    t.paths = svg.querySelectorAll('.bm-trim[data-trim="' + t.key + '"] > *');
-    return t;
-  });
-
-  function frac(v) { return v - Math.floor(v); }
-
-  function drawTrims(time) {
-    for (var i = 0; i < tracks.length; i++) {
-      var t = tracks[i];
-      var head = frac(t.phase + (t.dir * time) / t.period);
-      var len = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin((time / t.period) * Math.PI * 3 + t.phase * 6));
-      var dash = len.toFixed(4) + " " + (1 - len).toFixed(4);
-      // keep the leading end of the segment at "head" whichever way it travels
-      var offset = (-(head - (t.dir > 0 ? len : 0))).toFixed(4);
-      for (var j = 0; j < t.paths.length; j++) {
-        t.paths[j].style.strokeDasharray = dash;
-        t.paths[j].style.strokeDashoffset = offset;
-      }
-    }
+  // the light: drawn in front of the circles on the near half of the orbit, behind them on the far half
+  var angle = Math.PI * 0.15;
+  function placeDot(dt) {
+    angle += 0.45 * dt;
+    var x = CX + RX * Math.cos(angle);
+    var y = CY + RY * Math.sin(angle);
+    var front = Math.sin(angle) >= 0;
+    var depth = 0.75 + 0.25 * Math.sin(angle);
+    var t = "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + depth.toFixed(3) + ")";
+    dotFront.setAttribute("transform", t);
+    dotBack.setAttribute("transform", t);
+    dotFront.style.opacity = front ? dot.v : 0;
+    dotBack.style.opacity = front ? 0 : dot.v * 0.8;
   }
 
-  /* ---------- C: cursor parallax (mouse only) ---------- */
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var layers = [
-    { el: one(".bm-glow"), depth: 0.4 },
-    { el: one(".bm-orbit--back"), depth: 0.7, turn: true },
-    { el: one(".bm-side--left"), depth: 1 },
-    { el: one(".bm-side--right"), depth: 1 },
-    { el: one(".bm-circles"), depth: 1 },
-    { el: one(".bm-orbit--front"), depth: 1.3, turn: true },
-    { el: one(".bm-labels"), depth: 1.5 },
-  ];
-  var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-
-  if (finePointer) {
-    section.addEventListener("mousemove", function (e) {
-      var r = section.getBoundingClientRect();
-      target.x = (e.clientX - r.left) / r.width - 0.5;
-      target.y = (e.clientY - r.top) / r.height - 0.5;
-    });
-    section.addEventListener("mouseleave", function () {
-      target.x = 0;
-      target.y = 0;
-    });
-  }
-
-  function parallax() {
-    cur.x += (target.x - cur.x) * 0.06;
-    cur.y += (target.y - cur.y) * 0.06;
-    for (var i = 0; i < layers.length; i++) {
-      var l = layers[i];
-      var t = "translate(" + (cur.x * 48 * l.depth).toFixed(2) + " " + (cur.y * 24 * l.depth).toFixed(2) + ")";
-      if (l.turn) t += " rotate(" + (cur.x * 5).toFixed(2) + " " + CX + " " + CY + ")";
-      l.el.setAttribute("transform", t);
-    }
-  }
-
-  /* ---------- run the loop only while the section is on screen ---------- */
+  var last = 0;
   function tick(time) {
-    drawTrims(time);
-    if (finePointer) parallax();
+    var dt = last ? Math.min(time - last, 0.1) : 0;
+    last = time;
+    placeDot(dt);
   }
 
-  var running = false;
-  function start() {
-    if (running) return;
-    running = true;
-    loops.forEach(function (t) { t.play(); });
-    gsap.ticker.add(tick);
+  /* start when the model scrolls into view; pause everything while the section is off screen */
+  var entered = false, visible = false, running = false;
+
+  function sync() {
+    var on = entered && visible;
+    if (on === running) return;
+    running = on;
+    if (on) {
+      loop.resume();
+      ambient.forEach(function (t) { t.play(); });
+      last = 0;
+      gsap.ticker.add(tick);
+    } else {
+      loop.pause();
+      ambient.forEach(function (t) { t.pause(); });
+      gsap.ticker.remove(tick);
+    }
   }
-  function stop() {
-    if (!running) return;
-    running = false;
-    loops.forEach(function (t) { t.pause(); });
-    gsap.ticker.remove(tick);
-  }
+
+  ScrollTrigger.create({
+    trigger: root,
+    start: "top 75%",
+    end: "max",
+    // the page's earlier pinned sections are created after this script runs;
+    // refresh this trigger last so their pin spacing is counted
+    refreshPriority: -1,
+    onEnter: function () { entered = true; sync(); },
+    onLeaveBack: function () { entered = false; loop.pause(0); sync(); },
+  });
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
-      entries[0].isIntersecting ? start() : stop();
+      visible = entries[0].isIntersecting;
+      sync();
     }, { rootMargin: "100px 0px" }).observe(section);
   } else {
-    start();
+    visible = true;
   }
 })();

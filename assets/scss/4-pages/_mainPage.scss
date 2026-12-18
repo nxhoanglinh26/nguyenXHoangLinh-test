@@ -810,30 +810,14 @@
 .business .bm-label {
   font-size: 30px;
 }
-.business .bm-trim {
+.business .bm-dot {
   opacity: 0;
 }
-.business .bm-trim-line,
-.business .bm-trim-glow {
+.business .bm-outline {
   fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 0 1;
-}
-.business .bm-trim-line {
-  stroke: #ff6a3d;
-  stroke-width: 3.5;
-}
-.business .bm-trim-glow {
-  stroke: #e0461c;
-  stroke-width: 16;
-  stroke-opacity: 0.16;
-}
-// the back half of the orbit is seen through the gap between the circles: keep it dimmer
-.business .bm-orbit--back .bm-trim-line {
-  stroke-opacity: 0.35;
-}
-.business .bm-orbit--back .bm-trim-glow {
-  stroke-opacity: 0.06;
+  stroke: #cc2b00;
+  stroke-opacity: 0.5;
+  stroke-width: 3;
 }
 @include media-breakpoint-up(md) {
   .business .business__model .img-wrap.model {
@@ -843,11 +827,8 @@
   .business .bm-label {
     font-size: 15px;
   }
-  .business .bm-trim-line {
-    stroke-width: 1.8;
-  }
-  .business .bm-trim-glow {
-    stroke-width: 9;
+  .business .bm-outline {
+    stroke-width: 1.5;
   }
 }
 

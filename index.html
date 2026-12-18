@@ -85,7 +85,7 @@
     <!-- link icon font -->
 
     <!-- PAGE STYLE -->
-    <link rel="stylesheet" type="text/css" href="assets/css/main.css?v=home-model-2" />
+    <link rel="stylesheet" type="text/css" href="assets/css/main.css?v=home-model-4" />
 
     <!--[if lt IE 9]>
       <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
@@ -1176,9 +1176,11 @@
                         <stop stop-color="#010001" stop-opacity="0" />
                         <stop offset="1" stop-color="#010001" />
                       </linearGradient>
-                      <clipPath id="bmFrontHalf">
-                        <rect x="0" y="592" width="1494" height="534" />
-                      </clipPath>
+                      <radialGradient id="bmDotGlow">
+                        <stop offset="0" stop-color="#FF6A3D" stop-opacity="0.9" />
+                        <stop offset="0.35" stop-color="#E0461C" stop-opacity="0.35" />
+                        <stop offset="1" stop-color="#E0461C" stop-opacity="0" />
+                      </radialGradient>
                       <filter id="bmBandShadow" x="290" y="572" width="916" height="115" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
                         <feFlood flood-opacity="0" result="bg" />
                         <feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape" />
@@ -1191,7 +1193,7 @@
                       </filter>
                     </defs>
 
-                    <g class="bm-glow" data-bm-px="0.6">
+                    <g class="bm-glow">
                       <ellipse class="bm-glow-big" cx="747" cy="563" rx="747" ry="563" fill="url(#bmGlowBig)" />
                       <ellipse class="bm-glow-center" cx="747" cy="565" rx="404" ry="297" fill="url(#bmGlowCenter)" />
                     </g>
@@ -1199,14 +1201,14 @@
                     <g class="bm-orbit bm-orbit--back">
                       <g class="bm-tilt">
                         <ellipse class="bm-ring" cx="747.5" cy="592" rx="458.5" ry="95" stroke="url(#bmRingBack)" stroke-opacity="0.1" pathLength="1" />
-                        <g class="bm-trim" data-trim="orbit">
-                          <ellipse class="bm-trim-glow" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
-                          <ellipse class="bm-trim-line" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
+                        <g class="bm-dot bm-dot--back">
+                          <circle r="16" fill="url(#bmDotGlow)" />
+                          <circle r="3.5" fill="#FF7A4D" />
                         </g>
                       </g>
                     </g>
 
-                    <g class="bm-side bm-side--left" data-bm-px="-1">
+                    <g class="bm-side bm-side--left">
                       <g class="bm-in">
                         <path
                           d="M747.778 755.626C700.285 813.833 627.983 851 547 851C403.958 851 288 735.042 288 592C288 448.958 403.958 333 547 333C627.75 333 699.869 369.954 747.368 427.874C710.888 472.44 689 529.414 689 591.5C689 653.818 711.052 710.986 747.778 755.626Z"
@@ -1217,7 +1219,7 @@
                       </g>
                     </g>
 
-                    <g class="bm-side bm-side--right" data-bm-px="1">
+                    <g class="bm-side bm-side--right">
                       <g class="bm-in">
                         <path
                           d="M747.368 755.626C794.862 813.833 867.163 851 948.146 851C1091.19 851 1207.15 735.042 1207.15 592C1207.15 448.958 1091.19 333 948.146 333C867.396 333 795.277 369.954 747.778 427.874C784.258 472.44 806.146 529.414 806.146 591.5C806.146 653.818 784.094 710.986 747.368 755.626Z"
@@ -1228,15 +1230,9 @@
                       </g>
                     </g>
 
-                    <g class="bm-circles">
-                      <g class="bm-trim" data-trim="left">
-                        <circle class="bm-trim-glow" cx="547" cy="592" r="259" pathLength="1" transform="rotate(-90 547 592)" />
-                        <circle class="bm-trim-line" cx="547" cy="592" r="259" pathLength="1" transform="rotate(-90 547 592)" />
-                      </g>
-                      <g class="bm-trim" data-trim="right">
-                        <circle class="bm-trim-glow" cx="948.146" cy="592" r="259" pathLength="1" transform="rotate(-90 948.146 592)" />
-                        <circle class="bm-trim-line" cx="948.146" cy="592" r="259" pathLength="1" transform="rotate(-90 948.146 592)" />
-                      </g>
+                    <g class="bm-outlines">
+                      <path class="bm-outline" d="M747.573 428.14A259 259 0 1 0 346.427 755.86A259 259 0 1 0 747.573 428.14" pathLength="1" />
+                      <path class="bm-outline" d="M747.573 428.14A259 259 0 1 1 1148.719 755.86A259 259 0 1 1 747.573 428.14" pathLength="1" />
                     </g>
 
                     <g class="bm-orbit bm-orbit--front">
@@ -1250,9 +1246,9 @@
                           fill="url(#bmBand)"
                         />
                         <ellipse class="bm-ring" cx="747.5" cy="592" rx="458.5" ry="95" stroke="url(#bmRingFront)" stroke-opacity="0.5" pathLength="1" />
-                        <g class="bm-trim" data-trim="orbit" clip-path="url(#bmFrontHalf)">
-                          <ellipse class="bm-trim-glow" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
-                          <ellipse class="bm-trim-line" cx="747.5" cy="592" rx="458.5" ry="95" pathLength="1" />
+                        <g class="bm-dot bm-dot--front">
+                          <circle r="16" fill="url(#bmDotGlow)" />
+                          <circle r="3.5" fill="#FF7A4D" />
                         </g>
                       </g>
                     </g>
@@ -1914,6 +1910,6 @@
     <script src="assets/lib/xo-components-2/xo-webcomponents.min.js"></script>
 
     <script src="assets/js/function-js.js"></script>
-    <script src="assets/js/business-model.js?v=2"></script>
+    <script src="assets/js/business-model.js?v=4"></script>
   </body>
 </html>
