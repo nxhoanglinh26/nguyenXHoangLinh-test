@@ -1,6 +1,6 @@
 /*
  * Homepage "Bridging Business Goals..." Venn model animation. Starts once the model scrolls
- * into view and loops with no pause, alternating two ~15s passes:
+ * into view and loops with no pause, alternating two ~34s passes:
  *  1. the outlines of the two big circles are drawn (trim path) from the point where they meet
  *     at the top: over the top of the circles on one pass, down through the overlap on the next;
  *     their fill fades in once they are closed
@@ -34,11 +34,36 @@
   var DOT_START = Math.PI * 0.5; // front-centre of the orbit
   var dot = { v: 0, a: DOT_START }; // visibility and angle of the travelling light
 
+  /* the section title rises in line by line, like the other section headings */
+  var title = section.querySelector(".business__title");
+  if (title && typeof SplitText !== "undefined") {
+    gsap.registerPlugin(SplitText);
+    SplitText.create(title, {
+      type: "lines",
+      autoSplit: true, // re-split when fonts load or the width changes
+      onSplit: function (self) {
+        return gsap.from(self.lines, {
+          y: 60,
+          opacity: 0,
+          duration: 1.1,
+          stagger: 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: title,
+            start: "top 85%",
+            toggleActions: "play none none reset",
+            refreshPriority: -1,
+          },
+        });
+      },
+    });
+  }
+
   gsap.set([outlines, rings], { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
   gsap.set([fills, glow, band], { opacity: 0 });
 
   var DRAW = 2; // seconds to draw the two circles
-  var LAPS = 2, LAP = 4.5; // the light goes round twice, 4.5s a lap
+  var LAPS = 2, LAP = 14; // the light goes round twice, 14s a lap
 
   var loop = gsap.timeline({ paused: true, repeat: -1 });
 
