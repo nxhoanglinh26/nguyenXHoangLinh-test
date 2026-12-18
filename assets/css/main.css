@@ -11566,12 +11566,18 @@ xo-carousel .carousel-item {
   text-align: center;
 }
 .project-detail-mobile-nav__list a {
-  color: #f2be61;
-  font-family: "Red Rose", serif;
-  font-size: clamp(2.375rem, 11vw, 3.5rem);
-  line-height: 1;
+  color: #fff;
+  font-family: "Beautique Display", serif;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -0.03em;
   text-decoration: none;
-  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.project-detail-mobile-nav__list a:hover, .project-detail-mobile-nav__list a:active {
+  color: #e53000;
 }
 
 html.mobile-menu-open {
@@ -14403,6 +14409,16 @@ html.has-page-preloader body.page-ready .site-preloader {
 .business .bm-label {
   font-size: 30px;
 }
+/* mobile: label positions taken from the original mobile model (model-mb.svg) */
+.business .bm-lp--user {
+  transform: translate(1.3px, 24.1px);
+}
+.business .bm-lp--business {
+  transform: translate(-0.2px, -31.3px);
+}
+.business .bm-lp--creativity {
+  transform: translate(-71.5px, -15.8px);
+}
 .business .bm-dot {
   opacity: 0;
 }
@@ -14418,6 +14434,9 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
   .business .bm-label {
     font-size: 15px;
+  }
+  .business .bm-lp {
+    transform: none;
   }
   .business .bm-outline {
     stroke-width: 1.5;

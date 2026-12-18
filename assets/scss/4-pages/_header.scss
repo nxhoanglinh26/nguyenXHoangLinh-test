@@ -208,12 +208,20 @@
     text-align: center;
 
     a {
-      color: #f2be61;
-      font-family: "Red Rose", serif;
-      font-size: clamp(rem(38px), 11vw, rem(56px));
-      line-height: 1;
+      color: #fff;
+      font-family: "Beautique Display", serif;
+      font-size: rem(48px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: normal;
+      letter-spacing: -0.03em;
       text-decoration: none;
-      text-transform: uppercase;
+      transition: color 0.2s ease;
+
+      &:hover,
+      &:active {
+        color: #e53000;
+      }
     }
   }
 }

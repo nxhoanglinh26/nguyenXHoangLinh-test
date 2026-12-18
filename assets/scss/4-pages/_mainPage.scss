@@ -810,6 +810,16 @@
 .business .bm-label {
   font-size: 30px;
 }
+// mobile: label positions taken from the original mobile model (model-mb.svg)
+.business .bm-lp--user {
+  transform: translate(1.3px, 24.1px);
+}
+.business .bm-lp--business {
+  transform: translate(-0.2px, -31.3px);
+}
+.business .bm-lp--creativity {
+  transform: translate(-71.5px, -15.8px);
+}
 .business .bm-dot {
   opacity: 0;
 }
@@ -825,6 +835,9 @@
   }
   .business .bm-label {
     font-size: 15px;
+  }
+  .business .bm-lp {
+    transform: none;
   }
   .business .bm-outline {
     stroke-width: 1.5;
