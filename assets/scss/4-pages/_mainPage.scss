@@ -450,8 +450,40 @@
       object-fit: cover;
     }
 
+    // Keep the mockup at 3:2 so the roles row below it doesn't stretch the image
+    > .img-wrap {
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+
     .item-detail-group {
-      display: none;
+      margin-top: rem(16px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: rem(4px) rem(8px);
+      opacity: 0.4;
+
+      .item-detail-item {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+
+        p {
+          color: #fff;
+          font-family: "SVN-Helvetica Now";
+          font-size: rem(14px);
+          font-style: normal;
+          font-weight: 500;
+          line-height: 1.42857; /* 20px */
+        }
+
+        svg {
+          width: rem(8px);
+          height: rem(8px);
+        }
+      }
     }
   }
 
@@ -638,6 +670,31 @@
       font-weight: 400;
       line-height: normal;
       letter-spacing: rem(-6.08px);
+    }
+  }
+
+  // Light background card (Money Lover): dark green text
+  .featured-item--dark-text {
+    .featured-item__ct {
+      small {
+        opacity: 0.6;
+        p {
+          color: #00330e;
+        }
+      }
+      .item-ct-top h3 {
+        color: #00330e;
+      }
+      .item-ct-mid .item-detail-group {
+        opacity: 0.6;
+        .item-detail-item p {
+          color: #00330e;
+        }
+      }
+      .item-ct-bottom,
+      .item-ct-bottom span {
+        color: rgba(0, 51, 14, 0.95);
+      }
     }
   }
 }
