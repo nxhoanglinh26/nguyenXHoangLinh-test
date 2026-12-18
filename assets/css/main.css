@@ -14384,6 +14384,38 @@ html.has-page-preloader body.page-ready .site-preloader {
   }
 }
 
+
+/* Venn model: inline SVG (gradient fills) animated by assets/js/business-model.js */
+.business .business__model .img-wrap.model {
+  display: block;
+  top: -38.45%;
+  left: 50%;
+  width: 153.1%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.business .model-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.business .bm-label {
+  font-size: 30px;
+}
+.business .bm-dot {
+  opacity: 0;
+}
+@media (min-width: 768px) {
+  .business .business__model .img-wrap.model {
+    top: -51.11%;
+    width: 277%;
+  }
+  .business .bm-label {
+    font-size: 15px;
+  }
+}
+
 .achive {
   position: relative;
   height: 720vh;
